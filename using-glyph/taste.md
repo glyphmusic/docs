@@ -15,7 +15,13 @@ Music taste & Daily Mixes**.
 
 **Home › Made for you** shows mixes built for you: *Daily Mix*, *For your mood*,
 *Right now* (fits the time of day) and *Discovery* (new artists close to your
-favourites). Open a mix to play it, or press **Save as playlist** to keep it.
+favourites), and the *Weekly Mix*. Open a mix to play it, or press **Save as
+playlist** to keep it.
+
+The mixes stay the same all day; only *Right now* follows the time of day. The
+*Weekly Mix* stays the same all week. Search for "Today's Mix" to find your
+mixes, or for "Weekly Mix". Search for a style or mood like "chill jazz" and
+Glyph makes a mix for it at once from your music; it stays the same that day.
 
 ## Good or not?
 
