@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- App 0.14.3 / server 0.12.7: document server-saved AI assistant access per area (`/v1/mcp/access`) in the API reference and AI assistants guide.
 - App 0.14.2: the "No connection" bar and offline sheet, and making folders on the phone (new Folders section in Library).
 - App 0.14.0: library folders, "Good or not?", media player seek bar and buttons, 2 minute limit for playing on, and `radii` for plugin looks.
 - Document "Pause when other apps play" and "Play on afterwards" (Android) in the settings reference.

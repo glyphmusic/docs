@@ -93,7 +93,7 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | GET / PATCH | `/v1/profile` | own profile settings (public flag, section order, visible playlists) |
 | GET | `/v1/profiles/:handle` | another user's public profile (signed in) |
 | GET | `/v1/profiles/:handle/images/:sha256` | stored profile or playlist image (accessible for `<img>` tags without auth) |
-| GET / POST / PATCH / DELETE | `/v1/mcp/*`, `/mcp` | server-relay MCP endpoint, OAuth pairing, long-polling (`/v1/mcp/pull`, `/v1/mcp/result`) and session management |
+| GET / POST / PUT / PATCH / DELETE | `/v1/mcp/*`, `/mcp` | server-relay MCP endpoint, OAuth pairing, long-polling (`/v1/mcp/pull`, `/v1/mcp/result`), session management and the saved access per area (`/v1/mcp/access`) |
 
 ## Jam
 

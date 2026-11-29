@@ -69,5 +69,9 @@ You can also create named server tokens and manage **active MCP sessions** on
 the same settings page: see every connected assistant, rename a session or
 revoke its access at any time.
 
+In this mode the access choices (none, read, read and change) are saved on
+the server, so they are the same on all your devices, the phone app included.
+The server also refuses calls they do not allow.
+
 The server only relays calls to your running app; it never sees your library.
 Server owners can turn this off with `glyph remote mcp off`.
