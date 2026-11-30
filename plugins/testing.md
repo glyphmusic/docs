@@ -29,6 +29,34 @@ but no `origin.json` as a **local** plugin.
 Your plugin appears under **Installed** with *local* in its line. Click
 **Use**, or pick its swatch in **Settings › Appearance › Colour theme**.
 
+### Or install it as a .zip
+
+Pack your plugin folder as a `.zip` (the `glyph-plugin.json` at the top of the
+`.zip` or in its one folder, with its `.wasm` and look files). Then do one of
+these:
+
+- drag the `.zip` onto **Settings › Plugins**,
+- click **Install from .zip** at the bottom of **Settings › Plugins**
+  (works on phones too),
+- or drop the `.zip` into the plugins folder: Glyph installs it within a few
+  seconds and removes the `.zip`. If it is broken, it stays and Glyph says why.
+
+Glyph checks everything first (the manifest, the code, every look file) and
+shows the own-risk warning. The plugin shows as *local*. A new `.zip` with the
+same `id` replaces it and keeps its settings.
+
+### Let an AI assistant make it
+
+With **Settings › Integrations › AI assistants** on and plugins allowed, an
+assistant can make a plugin for you and install it on this Glyph:
+
+1. `check_own_plugin`: Glyph checks the plugin and says what is wrong.
+2. `install_own_plugin`: Glyph installs it as a local plugin, at once.
+
+Both take the plugin as `zip_base64` (a base64 `.zip`), as `files` (path ->
+text, binary files as `base64:<data>`) or as `path` (a `.zip` on the device).
+A plugin with code is installed but stays off until you turn it on.
+
 ### The edit loop
 
 Keep the file open in your editor next to Glyph:

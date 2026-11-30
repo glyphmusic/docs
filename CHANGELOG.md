@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- App 0.14.6: document `[data-part="list-glow"]` for plugin looks and installing local plugins from `.zip` files or via AI assistants (`check_own_plugin`, `install_own_plugin`).
 - App 0.14.4: document Weekly Mix, day-stable Daily/theme mixes, and the updated Android "Play on afterwards" behaviour.
 - App 0.14.3 / server 0.12.7: document server-saved AI assistant access per area (`/v1/mcp/access`) in the API reference and AI assistants guide.
 - App 0.14.2: the "No connection" bar and offline sheet, and making folders on the phone (new Folders section in Library).

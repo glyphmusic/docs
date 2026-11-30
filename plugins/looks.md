@@ -271,6 +271,7 @@ Glyph's own class names can change in any version. These stay:
 | `[data-part="tab-bar"]` | the tabs at the bottom (phones) |
 | `[data-part="mini-bar"]` | the small player above the tabs (phones) |
 | `[data-part="now-playing"]` | the full-screen player (phones) |
+| `[data-part="list-glow"]` | the colour wash at the top of playlists, albums and mixes (`display: none` takes it away) |
 
 ### Variables
 
