@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- App 0.15.1 / server 0.13.1 / r-dlp 0.2.4 / companion: every error Glyph shows now has a short code (`GX-AREA-NNN`, for example `gx-play-012`). New Help > Error codes page listing all codes, what they mean and what to do; each help page links the codes of its area. The same catalog is served at `errors.glyph.my` (with `llms.txt`, `errors.json` and an MCP server), and AI assistants can look codes up with `error_lookup` and `error_search`.
+
 - App 0.14.6: document `[data-part="list-glow"]` for plugin looks and installing local plugins from `.zip` files or via AI assistants (`check_own_plugin`, `install_own_plugin`).
 - App 0.14.4: document Weekly Mix, day-stable Daily/theme mixes, and the updated Android "Play on afterwards" behaviour.
 - App 0.14.3 / server 0.12.7: document server-saved AI assistant access per area (`/v1/mcp/access`) in the API reference and AI assistants guide.

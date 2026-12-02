@@ -149,3 +149,14 @@ the next refresh. Installed plugins keep working; they don't need GitHub.
 - Some browsers ask before opening an app; allow it.
 - If Glyph opens but shows "Plugin not found", the catalog doesn't have that id
   yet. Click **Refresh**, or check the plugin page's address.
+
+## Related error codes
+
+See [Error codes — Plugins, Themes & Backgrounds](../help/error-codes.md#plg-plugins-themes-backgrounds) (`GX-PLG-*`), including:
+
+- [`gx-plg-001`](../help/error-codes.md#gx-plg-001) / [`gx-plg-002`](../help/error-codes.md#gx-plg-002) — Catalog unreachable or GitHub rate limit
+- [`gx-plg-004`](../help/error-codes.md#gx-plg-004) / [`gx-plg-005`](../help/error-codes.md#gx-plg-005) — Invalid ZIP, manifest, or WASM module
+- [`gx-plg-007`](../help/error-codes.md#gx-plg-007) / [`gx-plg-009`](../help/error-codes.md#gx-plg-009) — Plugin stopped or network request blocked
+- [`gx-plg-011`](../help/error-codes.md#gx-plg-011) — Invalid theme or stylesheet
+
+Machine-readable list: [errors.glyph.my/area/plg](https://errors.glyph.my/area/plg).

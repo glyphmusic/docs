@@ -126,3 +126,12 @@ npx wrangler d1 export glyph --remote --output backup.sql
 If other people use your server, you hold their personal data. Depending on
 your country you may need a privacy notice and an imprint. See
 [Privacy](../privacy.md) for what is stored.
+
+## Related error codes
+
+* [`gx-auth-010`](../help/error-codes.md#gx-auth-010) — Device limit reached
+* [`gx-auth-017`](../help/error-codes.md#gx-auth-017) / [`gx-auth-018`](../help/error-codes.md#gx-auth-018) — Account required or server not accepting new accounts
+* [`gx-sync-002`](../help/error-codes.md#gx-sync-002) / [`gx-sync-010`](../help/error-codes.md#gx-sync-010) — Account storage full or account backend unavailable
+* [`gx-srv-020`](../help/error-codes.md#gx-srv-020) — Setting controlled by server operator
+
+See [Error codes — Sign-in & Devices](../help/error-codes.md#auth-sign-in-devices) and [Account & Sync](../help/error-codes.md#sync-account-sync).

@@ -109,3 +109,14 @@ sha256sum --check --ignore-missing SHA256SUMS.txt
 
 Releases published before signing started carry no signature; Glyph installs
 them only by hand.
+
+## Related error codes
+
+See [Error codes — Updates](error-codes.md#upd-updates) (`GX-UPD-*`), including:
+
+* [`gx-upd-002`](error-codes.md#gx-upd-002) — App version too old for server (HTTP 426)
+* [`gx-upd-003`](error-codes.md#gx-upd-003) — GitHub release API error or rate limit
+* [`gx-upd-005`](error-codes.md#gx-upd-005) — Managed by OS package manager
+* [`gx-upd-008`](error-codes.md#gx-upd-008) / [`gx-upd-009`](error-codes.md#gx-upd-009) — SHA-256 checksum or minisign signature failed
+
+Machine-readable list: [errors.glyph.my/area/upd](https://errors.glyph.my/area/upd).

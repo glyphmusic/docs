@@ -9,6 +9,7 @@ shows, then the steps that fix it, quickest first.
 
 | Problem | Page |
 | --- | --- |
+| Look up an error code (`gx-...`) shown in Glyph | [Error codes](error-codes.md) |
 | A song does not start, stops, stutters, only plays 30 seconds, no sound | [Playback](playback.md) |
 | Cannot join a Jam, out of sync, *Not available for you*, *Host offline* | [Jam](jam.md) |
 | A speaker or TV is missing or stays silent | [Speakers and TVs](../using-glyph/devices.md#your-device-is-not-showing) |

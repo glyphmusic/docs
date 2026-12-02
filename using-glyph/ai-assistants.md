@@ -75,3 +75,7 @@ The server also refuses calls they do not allow.
 
 The server only relays calls to your running app; it never sees your library.
 Server owners can turn this off with `glyph remote mcp off`.
+
+## Related error codes
+
+See [Error codes — AI Assistants (MCP)](../help/error-codes.md#mcp-ai-assistants-mcp) (`GX-MCP-*`), including [`gx-mcp-001`](../help/error-codes.md#gx-mcp-001) (origin not allowed), [`gx-mcp-002`](../help/error-codes.md#gx-mcp-002) (invalid bearer token), [`gx-mcp-006`](../help/error-codes.md#gx-mcp-006) (tool permission denied), [`gx-mcp-007`](../help/error-codes.md#gx-mcp-007) (relay timeout), and [`gx-mcp-010`](../help/error-codes.md#gx-mcp-010) (OAuth error). Machine-readable list: [errors.glyph.my/area/mcp](https://errors.glyph.my/area/mcp).

@@ -91,3 +91,15 @@ below: albums play even then.
 
 Open the lyrics options and pick another version; Glyph keeps the choice for
 this song. Timing can be shifted there too. See [Lyrics](../using-glyph/lyrics.md).
+
+## Related error codes
+
+See [Error codes](error-codes.md) for every playback and source code (`GX-PLAY-*`, `GX-SRC-*`), including:
+
+* [`gx-play-001`](error-codes.md#gx-play-001) — Stream could not be opened
+* [`gx-play-006`](error-codes.md#gx-play-006) / [`gx-play-007`](error-codes.md#gx-play-007) — No audio output device or output not responding
+* [`gx-play-009`](error-codes.md#gx-play-009) — Audio stream link expired (HTTP 401/403)
+* [`gx-play-012`](error-codes.md#gx-play-012) / [`gx-play-013`](error-codes.md#gx-play-013) — Song could not be loaded or skipped
+* [`gx-src-001`](error-codes.md#gx-src-001) / [`gx-src-002`](error-codes.md#gx-src-002) / [`gx-src-003`](error-codes.md#gx-src-003) — No legal source or YouTube playback failed
+
+Machine-readable lists: [PLAY](https://errors.glyph.my/area/play) · [SRC](https://errors.glyph.my/area/src).

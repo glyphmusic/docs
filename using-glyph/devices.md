@@ -91,3 +91,7 @@ search is involved, so they can be anywhere.
 MPD servers that announce themselves (Zeroconf) appear in the Connect panel.
 Others can be entered by hand under **Settings › Playback › Play on MPD**
 (`host:port` or `password@host:port`).
+
+## Related error codes
+
+See [Error codes — Speakers, Cast & Connect](../help/error-codes.md#dev-speakers-cast-connect) (`GX-DEV-*`), including [`gx-dev-001`](../help/error-codes.md#gx-dev-001) (device offline), [`gx-dev-007`](../help/error-codes.md#gx-dev-007) / [`gx-dev-008`](../help/error-codes.md#gx-dev-008) (AirPlay), [`gx-dev-009`](../help/error-codes.md#gx-dev-009) (Chromecast), [`gx-dev-010`](../help/error-codes.md#gx-dev-010) (UPnP), and [`gx-dev-011`](../help/error-codes.md#gx-dev-011) (MPD). Machine-readable list: [errors.glyph.my/area/dev](https://errors.glyph.my/area/dev).

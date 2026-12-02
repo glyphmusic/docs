@@ -115,3 +115,14 @@ Signed in, Glyph shows the account's library. If you used Glyph without an
 account before, it asked whether to **merge** that data into the account. Chose
 *Use account data only* by mistake? Your old data is still on the computer:
 **Sign out** shows it again.
+
+## Related error codes
+
+See [Error codes — Sign-in & Devices](error-codes.md#auth-sign-in-devices) (`GX-AUTH-*`) and [Account & Sync](error-codes.md#sync-account-sync) (`GX-SYNC-*`), including:
+
+* [`gx-auth-001`](error-codes.md#gx-auth-001) / [`gx-auth-002`](error-codes.md#gx-auth-002) — Signed out or access token expired
+* [`gx-auth-010`](error-codes.md#gx-auth-010) — Device limit reached
+* [`gx-sync-002`](error-codes.md#gx-sync-002) — Account storage full
+* [`gx-sync-005`](error-codes.md#gx-sync-005) / [`gx-sync-007`](error-codes.md#gx-sync-007) / [`gx-sync-008`](error-codes.md#gx-sync-008) — E2E encryption key or salt mismatch
+
+Machine-readable lists: [AUTH](https://errors.glyph.my/area/auth) · [SYNC](https://errors.glyph.my/area/sync).

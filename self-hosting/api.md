@@ -162,3 +162,11 @@ made by whoever sent it:
   dropped before any lookup (`glyph_protocol::trust`). The apps apply the
   same rules to what other people send them (Jam, shared playlists, public
   profiles).
+
+## Error responses and error codes
+
+Every non-2xx JSON response returns `{ "code": "<slug>", "error_code": "GX-AREA-NNN", "message": "..." }` (plus optional `retry_after_s`). Internal companion and OAuth error responses include `"code": "GX-AREA-NNN"`.
+
+* Full directory: [Error codes](../help/error-codes.md)
+* Machine-readable JSON catalog: [errors.glyph.my/errors.json](https://errors.glyph.my/errors.json)
+* Agent MCP server: `https://errors.glyph.my/mcp` (or `/errors/mcp` on your own server)

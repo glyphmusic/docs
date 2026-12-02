@@ -127,3 +127,14 @@ Watchtower pulls new images automatically. By hand:
 ```bash
 docker compose pull && docker compose up -d
 ```
+
+## Related error codes
+
+Companion logs and `/internal/*` JSON errors carry `GX-CMP-NNN` codes (and `r-dlp` errors carry `GX-RDLP-NNN`):
+
+* [`gx-cmp-001`](../help/error-codes.md#gx-cmp-001) / [`gx-cmp-002`](../help/error-codes.md#gx-cmp-002) — `r-dlp` auto-update failed (using verified cache or bundled fallback)
+* [`gx-cmp-003`](../help/error-codes.md#gx-cmp-003) — `r-dlp` SHA-256 or minisign signature verification failed
+* [`gx-cmp-004`](../help/error-codes.md#gx-cmp-004) — Missing or mismatched `YTDLP_SERVICE_TOKEN` on `/internal/*`
+* [`gx-cmp-005`](../help/error-codes.md#gx-cmp-005) / [`gx-cmp-007`](../help/error-codes.md#gx-cmp-007) — Audio/video resolve failed or worker timed out
+
+See [Error codes — Companion](../help/error-codes.md#cmp-companion) and [errors.glyph.my/area/cmp](https://errors.glyph.my/area/cmp).

@@ -59,3 +59,12 @@ The server looks a song up by ISRC first, then by title, artist and duration
 SoundCloud, YouTube; a Deezer preview is the last resort. With `proxy_audio`
 (on by default, always on Cloudflare) audio streams through the server with
 byte ranges, so the app can seek and never sees short-lived provider URLs.
+
+## Related error codes
+
+* [`gx-src-005`](../help/error-codes.md#gx-src-005) / [`gx-src-006`](../help/error-codes.md#gx-src-006) — Upstream provider unavailable or quota reached
+* [`gx-src-008`](../help/error-codes.md#gx-src-008) — Invalid or missing provider API key
+* [`gx-srv-009`](../help/error-codes.md#gx-srv-009) / [`gx-srv-010`](../help/error-codes.md#gx-srv-010) — Server upstream provider unavailable or rate-limited
+* [`gx-srv-021`](../help/error-codes.md#gx-srv-021) — Audio or video proxy stream failed
+
+See [Error codes — Sources & Resolver](../help/error-codes.md#src-sources-resolver) and [errors.glyph.my/area/src](https://errors.glyph.my/area/src).

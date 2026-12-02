@@ -116,3 +116,14 @@ make the host go offline. On a laptop, keep it from sleeping while you host.
 
 That is expected: in a Jam your queue shows the Jam's queue. **Leave Jam**
 brings your own queue back.
+
+## Related error codes
+
+See [Error codes — JAM](error-codes.md#jam-jam-live-sessions) (`GX-JAM-*`), including:
+
+* [`gx-jam-001`](error-codes.md#gx-jam-001) / [`gx-jam-002`](error-codes.md#gx-jam-002) — Invalid Jam code or Jam not found
+* [`gx-jam-003`](error-codes.md#gx-jam-003) / [`gx-jam-004`](error-codes.md#gx-jam-004) — Jam ended or Jam is full
+* [`gx-jam-005`](error-codes.md#gx-jam-005) / [`gx-jam-006`](error-codes.md#gx-jam-006) — Removed from Jam or join request denied
+* [`gx-jam-010`](error-codes.md#gx-jam-010) / [`gx-jam-012`](error-codes.md#gx-jam-012) — Live push fallback or WebSocket timeout
+
+Machine-readable list: [errors.glyph.my/area/jam](https://errors.glyph.my/area/jam).

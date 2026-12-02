@@ -109,3 +109,13 @@ Only a hash is stored. `/v1/health` stays public and reports
 `server_auth_required: true`; the app then asks for the token once and keeps it
 in the system keychain. It never grants admin access or access to another
 user's account. Use HTTPS except on loopback.
+
+## Related error codes
+
+* [`gx-srv-005`](../help/error-codes.md#gx-srv-005) / [`gx-srv-006`](../help/error-codes.md#gx-srv-006) — Rate limit exceeded or temporary abuse block
+* [`gx-srv-007`](../help/error-codes.md#gx-srv-007) — Daily YouTube song limit reached
+* [`gx-srv-008`](../help/error-codes.md#gx-srv-008) — Server queue full or timed out
+* [`gx-auth-019`](../help/error-codes.md#gx-auth-019) / [`gx-auth-021`](../help/error-codes.md#gx-auth-021) — Device/account banned or server access token required
+* [`gx-upd-002`](../help/error-codes.md#gx-upd-002) — App version below `min_app_version` (HTTP 426)
+
+See [Error codes — Server](../help/error-codes.md#srv-server) and [errors.glyph.my/area/srv](https://errors.glyph.my/area/srv).

@@ -55,6 +55,7 @@
 ## Help
 
 * [Overview](help/README.md)
+  * [Error codes](help/error-codes.md)
   * [Playback](help/playback.md)
   * [Jam](help/jam.md)
   * [Accounts and sync](help/accounts-and-sync.md)

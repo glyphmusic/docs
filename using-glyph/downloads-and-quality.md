@@ -88,3 +88,7 @@ time.
 The same page shows how much space covers, lyrics, search data, the audio stream
 cache and downloads take, and clears each one. With a *Cache size limit* older
 files are removed automatically; downloads never are.
+
+## Related error codes
+
+See [Error codes — Downloads](../help/error-codes.md#dl-downloads) (`GX-DL-*`), including [`gx-dl-001`](../help/error-codes.md#gx-dl-001) (download failed), [`gx-dl-005`](../help/error-codes.md#gx-dl-005) (no free downloadable source), [`gx-dl-007`](../help/error-codes.md#gx-dl-007) (corrupted/incomplete file), and [`gx-dl-010`](../help/error-codes.md#gx-dl-010) (failed to move download folder). Machine-readable list: [errors.glyph.my/area/dl](https://errors.glyph.my/area/dl).
