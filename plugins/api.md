@@ -1,16 +1,18 @@
 ---
-description: Reference of everything plugin code can use in Glyph. The WebAssembly interface, every function with its arguments, answers and permission, every event, and the limits.
+description: Reference of everything plugin code can use in Glyph. The interface for scripts and WebAssembly, every function with its arguments, answers and permission, every event, and the limits.
 ---
 
 # API reference
 
 Plugin code talks to Glyph in JSON. This page lists every function and
-event. [Extensions](extensions.md) shows how to build a plugin around them.
+event. Scripts (`main.js`) call the same functions through the `glyph`
+object; see [Scripts](scripts.md). [Extensions](extensions.md) shows how to build a plugin around them.
 
 ## The interface
 
-A plugin is a WebAssembly module (`wasm32`, no WASI). Glyph offers three
-functions in the import module `glyph`:
+A plugin is a script (`main.js`, see [Scripts](scripts.md)) or a WebAssembly
+module (`wasm32`, no WASI). Scripts get the same functions as the `glyph`
+object. WebAssembly modules import three functions from the module `glyph`:
 
 | Import | What it does |
 | --- | --- |
@@ -102,6 +104,10 @@ Glyph keeps their values; your code reads and changes them.
 | `ui.open` | – | `null`. Opens your plugin's settings page. |
 | `ui.search` | `query` | `null`. Runs a search in Glyph, as if typed. |
 | `ui.open_artist` | `name` | `null`. Opens the artist's page. |
+| `ui.open_url` | `url` (https) | `null`. Glyph asks the user first, naming your plugin and the site; the link opens only if they say yes. |
+| `ui.copy` | `text` (up to 10 000 characters) | `null`. Puts the text on the clipboard and shows a short note. |
+| `ui.page` | `title`, `text`, `empty`, `rows` (500 at most) | `null`. Fills your own page (manifest `page`). Each row: `id`, `title`, `subtitle`, `value`, `actions` (4 at most, `[{ "id", "label" }]`). Plain text only. Pressing a button sends a `page` event. |
+| `ui.open_page` | – | `null`. Opens your own page. |
 
 ## Storage and timers
 
@@ -138,6 +144,7 @@ Storage is a JSON object per plugin, kept in `<data>/plugins/<id>/storage.json`
 | `queue.add` | `ref` or `query`, `next` (bool: play next instead of last) | `{ "queued": song, "next" }` |
 | `queue.remove` | `index` | removes one upcoming song, zero-based |
 | `queue.move` | `from`, `to` | reorders upcoming songs, zero-based |
+| `player.skip` | `rules`: `{ "artists": [name], "words": [text], "refs": [ref], "min_s", "max_s", "explicit" }`, or `null` to clear | `null`. Glyph skips matching songs by itself as they come up and shows a short note naming your plugin. Rules stay until the plugin stops; also allowed during a Jam, but only act outside one. |
 
 ## Search · `search`
 
@@ -156,7 +163,10 @@ Storage is a JSON object per plugin, kept in `<data>/plugins/<id>/storage.json`
 | `library.rename_playlist` | `id`, `name` | `{ "id", "name" }` |
 | `library.delete_playlist` | `id` | |
 | `library.add_to_playlist` | `id`, `refs` | |
-| `library.remove_from_playlist` | `id`, `index` | |
+| `library.remove_from_playlist` | `id`, `index`, or `indexes` (a list) | `{ "removed" }` with `indexes` |
+| `library.move_in_playlist` | `id`, `from`, `to` | moves one song, zero-based; own playlists only |
+| `library.dedupe_playlist` | `id` | `{ "removed" }`. Removes songs that are in the playlist twice. |
+| `library.sort_playlist` | `id`, `by` ("title", "artist", "album", "duration", "added"), `desc` (bool) | sorts the playlist; own playlists only |
 | `library.like` / `library.unlike` | `ref` (default: the current song) | `{ "song", "liked" }` |
 | `lyrics.get` | – | `{ "title", "artist", "source", "lyrics" }` of the current song |
 | `stats.get` | `range` ("this_month", "last_month", "year", "all") | `{ "minutes", "plays", "skips", "top_artists": [{ "artist", "minutes", "plays" }], "top_songs": [{ "title", "artist", "minutes", "plays" }] }`; an error while statistics are off |
@@ -223,7 +233,13 @@ Every event has a `type`:
 | `setting` | `id`, `value` | the user changed a non-secret settings row |
 | `credential` | `id`, `configured` | the user saved or removed a secret; never includes its value |
 | `action` | `id` | the user pressed one of your buttons |
-| `menu` | `id`, `song` | the user picked your song menu entry on `song` |
+| `track_end` | `song`, `reason` ("finished", "skipped"), `played_s`, `duration_s` | a song stopped playing, just before `track` · `playback` |
+| `skipped` | `song`, `rule` ("artist", "word", "ref", "length", "explicit") | Glyph skipped a song because of your `player.skip` rules |
+| `queue` | `total` | the queue changed · `playback` |
+| `like` | `song`, `liked` | a song was liked or unliked · `library` |
+| `menu` | `id`, `menu`, and `song`, `playlist` (`{ "id", "name" }`), `artist` (`{ "name" }`) or `album` (`{ "title", "artist" }`) | the user picked one of your menu entries |
+| `command` | `id` | the user ran one of your commands (quick search or its shortcut) |
+| `page` | `action` (`"open"` or a button id), `row` | your page was opened, or a button on it pressed |
 | `timer` | `id` | a timer is due |
 
 New event types may come with new Glyph versions; ignore types you don't

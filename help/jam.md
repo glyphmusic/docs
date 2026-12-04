@@ -66,8 +66,8 @@ this song and joins again with the next one.
 
 * Turn on more sources under **Settings › Playback › Sources**, YouTube above
   all.
-* Check **Settings › Server**: if your server is not reachable, nothing can be
-  found.
+* Check **Settings › Server** (with **Advanced** on): if your server is not
+  reachable, nothing can be found.
 * Songs the host only has on their computer (their own files) never reach
   friends.
 

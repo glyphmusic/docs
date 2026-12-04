@@ -9,11 +9,11 @@ results and caches them. In **direct mode** the app asks every source itself.
 
 ## Switch to direct mode
 
-Clear the address under **Settings › Server**, or in the
+Set the address to `off` under **Settings › Server** (with **Advanced** on), or in the
 [settings file](config-file.md):
 
 ```toml
-server_url = ""
+server_url = "off"
 ```
 
 Accounts, sync, short share links and MCP through the server need a server and

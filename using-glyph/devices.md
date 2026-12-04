@@ -51,6 +51,14 @@ search is involved, so they can be anywhere.
 * A device that is in a [Jam](jam.md) or controlling another device shows
   *Currently in a Jam or controlling another device* and cannot be picked.
 
+### Download on a device
+
+While a song plays, the panel has a section **Download on a device** with all
+your other Glyph devices, also the ones that are offline. Tap one to download
+the playing song there. An offline device gets it as soon as it is online
+again. More ways to do this: [Download on another
+device](downloads-and-quality.md#download-on-another-device).
+
 ## Your device is not showing?
 
 1. **Same network.** The computer and the device must be in the same home
@@ -89,7 +97,7 @@ search is involved, so they can be anywhere.
 ## Play on another computer (MPD)
 
 MPD servers that announce themselves (Zeroconf) appear in the Connect panel.
-Others can be entered by hand under **Settings › Playback › Play on MPD**
+Others can be entered by hand under **Settings › Playback › Play on MPD** (with **Advanced** on)
 (`host:port` or `password@host:port`).
 
 ## Related error codes

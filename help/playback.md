@@ -8,12 +8,12 @@ description: Fixes when a song does not start, stops, stutters, only plays 30 se
 
 Work through these in order and try the song again after each step.
 
-1. **Server.** **Settings › Server** shows whether the server answers. If it
+1. **Server.** **Settings › Server** (with **Advanced** on) shows whether the server answers. If it
    does not, check your internet connection, or set the address to `off` to ask
    the sources directly (see [Direct mode](../using-glyph/direct-mode-and-keys.md)).
 2. **Another song.** If other songs play, only this one is the problem: try the
    same song from another result in search.
-3. **YouTube songs.** Under **Settings › Playback › Sources › YouTube** check
+3. **YouTube songs.** Under **Settings › Playback › Sources › YouTube** (with **Advanced** on) check
    that **Use YouTube and SoundCloud** is on. **YouTube playback** chooses where
    the audio is looked up: *Local* on this computer, or *Server*; when the server
    finds nothing, this computer tries itself. **YouTube extractor** switches
@@ -45,7 +45,7 @@ Mention it when you [ask for help](README.md#still-stuck).
 ## Only 30-second previews
 
 The song was only found on Deezer, which gives previews. Turn on **Use YouTube
-and SoundCloud** under **Settings › Playback › Sources** and move YouTube above
+and SoundCloud** under **Settings › Playback › Sources** (with **Advanced** on) and move YouTube above
 Deezer. On a Cloudflare server YouTube needs the
 [companion](../self-hosting/companion.md); without it, this computer looks the
 song up itself, or choose *Local* for YouTube so it always does.
@@ -54,7 +54,9 @@ song up itself, or choose *Local* for YouTube so it always does.
 
 1. **Volume** in Glyph and in your system.
 2. **Output.** Right-click the volume button: is the right device chosen?
-   *System default* follows when you plug in headphones.
+   *System default* follows when you plug in headphones. If the headphones,
+   Bluetooth box or other output disconnect, Glyph pauses instead of playing
+   out loud from the next speaker (computer and phone).
 3. **Playing somewhere else?** If the Connect panel shows a speaker, TV or
    another Glyph device, the music plays there. Pick *This computer*.
 4. **In a Jam** with *Play the music on this device* off, only the host's

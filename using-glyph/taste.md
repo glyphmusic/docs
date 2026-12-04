@@ -27,8 +27,10 @@ Glyph makes a mix for it at once from your music; it stays the same that day.
 
 **Your taste** opens in the **Easy** view. Press **Start**: Glyph plays songs
 one after another and you answer **Good**, **Not for me** or **Skip**. Good
-songs only shape your taste; they land in no playlist. Everything described
-below is under **Advanced**.
+songs only shape your taste; they land in no playlist. Every 5th song is from a
+genre you never play, so Glyph can find new things you like, and every 7th card
+is an artist to get to know, with three of their songs: tap **More of this** or
+**Less of this**. Everything described below is under **Advanced**.
 
 ## Your taste profile
 
@@ -38,6 +40,9 @@ Open **Your taste** from *Made for you* on Home, from the Library, or with
 * what you are in the mood for right now (for example *Discovery*, *Deep focus*
   or *High energy*) and how much energy and discovery Glyph aims for,
 * your top genres, moods and eras; tap a mood to get more of it,
+* which genres fit each time of day (morning, afternoon, evening, night). Glyph
+  suggests them at that time; skipping a suggestion lowers that genre for that
+  time only.
 * when you listen, how many songs you finish and how varied you listen,
 * **Styles & versions** (Live, Acoustic, Remix, Slowed, Sped up, Lo-Fi, ...):
   tap one to *Prefer*, *Avoid* or reset it,
@@ -61,12 +66,20 @@ mixes and picks from similar listeners. To learn which artists go together, the
 server keeps artist pairs from many listeners, each listener only as a hashed
 id.
 
-Turn off **Settings › Playback › Content › Server-powered Taste engine** to keep
+With **Advanced** on (see [Settings](settings-reference.md)), turn off **Settings › Playback › Content › Server-powered Taste engine** to keep
 everything on this device. Glyph then builds mixes and radio itself. The same
 happens offline and on servers that do not offer it yet.
 
 **Genre, mood & era tags** looks up tags for your top artists, so mixes can be
 grouped by vibe. Switch it off if you do not want that.
+
+With the server Taste engine on, your taste (plays, skips, likes and your start
+picks) syncs with your account and is in your data export. Turn the engine off
+and it stays on the device; when you turn it back on, the changes go up.
+
+**Export** and **Import** under **Settings › Playback › Content** save your taste
+profile as a file and load one (with **Advanced** on). Import also reads a full
+data export from the server.
 
 ## Glyph Drift (beta)
 
@@ -75,8 +88,9 @@ Last.fm. Songs you play to the end lead the way, skipped songs steer it away,
 and it adds a few songs at a time, so it follows your mood. It does not need a
 Last.fm key.
 
-Turn it on under **Settings › Playback › Content › Glyph Drift (beta)**. It
-needs *Music taste & Daily Mixes* on and is not in the web player.
+With **Advanced** on, turn it on under **Settings › Playback › Content › Glyph
+Drift (beta)**. It needs *Music taste & Daily Mixes* on and is not in the web
+player.
 
 ## Settings file
 

@@ -1,5 +1,5 @@
 ---
-description: How extensions add settings pages, sections and song menu entries, hide settings rows and rename Glyph's texts.
+description: How extensions add settings pages, sections, menu entries, commands and their own page, hide settings rows and rename Glyph's texts.
 ---
 
 # Settings, menus and texts
@@ -116,9 +116,44 @@ or `ui.values` and can set them with `ui.set`.
 ```
 
 Up to 10 entries appear in the song menu (right click on a song, or the
-song's sheet on phones), after Glyph's own entries and before *Go to artist*,
-each with a puzzle icon. A click sends `{"type": "menu", "id": "love", "song": …}`.
+song's sheet on phones), after Glyph's own entries, near the bottom of the menu,
+each with a puzzle icon. A click sends `{"type": "menu", "id": "love", "menu": "song", "song": …}`.
 Entries show only while the plugin's code runs.
+
+With `"menu"` an entry goes into another menu (Glyph 0.15.4 or newer):
+
+| `menu` | Shows in | The event has |
+| --- | --- | --- |
+| `song` (default) | the song menu | `song` |
+| `playlist` | the menu of your own playlists | `playlist`: `{ "id", "name" }` |
+| `artist` | the artist menu | `artist`: `{ "name" }` |
+| `album` | the album menu | `album`: `{ "title", "artist" }` |
+
+## Commands
+
+```json
+"commands": [
+  { "id": "sleep_30", "label": { "en": "Sleep timer: 30 minutes", "de": "Schlaf-Timer: 30 Minuten" }, "shortcut": "ctrl+alt+s" }
+]
+```
+
+Up to 20 commands show in the quick search (Ctrl+K) with a puzzle icon and
+your plugin's name. A `shortcut` runs one from anywhere except text fields
+(Glyph's own shortcuts come first). Running one sends `{"type": "command", "id": "sleep_30"}`.
+Glyph 0.15.4 or newer.
+
+## Your own page
+
+```json
+"page": { "title": { "en": "Rules", "de": "Regeln" } }
+```
+
+The plugin gets an entry in the sidebar, above Glyph's own entries (and in the quick search). The page
+shows what your code sends with `ui.page`: a text, then rows with a title,
+a second line, a value and up to 4 buttons. Opening the page sends
+`{"type": "page", "action": "open"}`; a button sends its id as `action` and
+the row's id as `row`. A note under the page says it comes from your plugin.
+Glyph 0.15.4 or newer. Example: [Scripts › Your own page](scripts.md#your-own-page).
 
 ## Hiding Glyph's rows
 

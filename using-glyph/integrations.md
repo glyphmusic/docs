@@ -22,7 +22,8 @@ While Glyph is in the background, the window title follows the playing song.
 **Settings › Integrations › Discord Rich Presence** shows the song, artist,
 album and cover in your Discord profile. It is off by default. Builds that ship
 their own Discord application need nothing else; otherwise enter an application
-ID from the [Discord Developer Portal](https://discord.com/developers/applications).
+ID from the [Discord Developer Portal](https://discord.com/developers/applications). The
+ID field shows with **Advanced** on.
 
 ## Mini player
 

@@ -95,7 +95,8 @@ API keys sync only once the server no longer holds the key.
 ## A privacy alert appeared
 
 Glyph shows an alert when the server did something that only makes sense to
-read your data, and lists it under **Settings › Server › Transparency**. Glyph
+read your data, and lists it under **Settings › Server › Transparency** (the Server page shows with
+**Advanced** on). Glyph
 did not send anything readable because of it. If you do not run the server
 yourself, ask its operator, or sign out and use another server.
 

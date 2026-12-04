@@ -156,14 +156,15 @@ link) does this:
    itself.
 4. **Downloads the code** of a plugin with `main`, from the same commit as
    the manifest (`raw.githubusercontent.com/<repo>/<rev>/<path>/<main>`), at
-   most 16 MiB, and checks that it is a WebAssembly module.
+   most 16 MiB for WebAssembly (it must be a WebAssembly module) or 2 MiB for
+   a script (it must be UTF-8 text).
 5. **Writes the files**, each atomically (temp file, then rename):
 
 ```
 <data>/plugins/midnight-coral/
 ├── glyph-plugin.json   the manifest, exactly as listed
 ├── origin.json         where it came from
-├── code.wasm           the code (extensions with main)
+├── code.*              the code: code.js or code.wasm (extensions with main)
 ├── values.json         the plugin's settings values (once changed)
 └── storage.json        the plugin's own data (once it stores something)
 ```
@@ -374,9 +375,10 @@ pinned to the current commit.
 
 ## 8. How code runs
 
-Each plugin with code runs on its own thread, in **wasmi**, a WebAssembly
-interpreter built into Glyph (no compiler at run time, so it works on phones
-too). Glyph starts code when the plugin is installed, switched on, updated,
+Each plugin with code runs on its own thread. Scripts run in **QuickJS**, a
+JavaScript engine built into Glyph, and WebAssembly runs in **wasmi**, a
+WebAssembly interpreter built into Glyph. Neither needs a compiler at run
+time, so both work on phones too. Glyph starts code when the plugin is installed, switched on, updated,
 reloaded (local plugins) and at start-up; it runs only when the plugin is
 switched on and came from **Listed** or the plugins folder.
 

@@ -34,6 +34,8 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | GET | `/v1/lyrics?title=&artist=&album=&duration=` | lyrics from LRCLIB; duration in seconds |
 | GET | `/v1/similar?artist=&title=` | similar songs (Last.fm) |
 | GET | `/v1/artist?name=` | whole artist page (bio, photo, banner, top songs, discography, similar artists), cached 14 days |
+| POST | `/v1/artist/follow` | follow or unfollow an artist (`name`, `on`), signed in; the answer carries `glyph_fans`, the artist's Glyph follower count |
+| POST | `/v1/artist/follows` | sync the whole followed-artist list of the signed-in account |
 | GET | `/v1/chart` | public popular tracks chart |
 | POST | `/v1/import/spotify` | `{url}` of a public Spotify, Deezer or YouTube playlist, a SoundCloud link (set, likes, tracks, song) or a Last.fm profile |
 | POST | `/v1/cover` | track → `{ url, album }` (cover URL from allowed image hosts plus cached album name) |
@@ -96,8 +98,12 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | PUT / DELETE | `/v1/plugins/sync/:id` | add or change a synced plugin (all devices or chosen ones); delete marks it removed so other devices uninstall it |
 | POST | `/v1/plugins/sync/:id/ack` | this device has applied the entry |
 | PUT / GET / DELETE | `/v1/sync/plugins/:sha256` | packed `.zip` of an own or AI-made plugin; at most 8 MB; counts toward account storage |
-| GET / PATCH | `/v1/profile` | own profile settings (public flag, section order, visible playlists) |
+| GET / PATCH | `/v1/profile` | own profile settings (public flag, section order, visible playlists, `links` and `color`) |
 | GET | `/v1/profiles/:handle` | another user's public profile (signed in) |
+| PUT / DELETE | `/v1/profiles/:handle/follow` | follow or unfollow a profile (signed in) |
+| PUT | `/v1/profile/now` | the song playing now; shown on the profile only while `show_now` is on |
+| PUT | `/v1/profile/artists` | top artists for the profile; shown only while `show_artists` is on |
+| GET | `/v1/favicon?host=` | a linked site's small icon (64 px WebP, kept a week); signed in, so viewers never load the site |
 | GET | `/v1/profiles/:handle/images/:sha256` | stored profile or playlist image (accessible for `<img>` tags without auth) |
 | GET / POST / PUT / PATCH / DELETE | `/v1/mcp/*`, `/mcp` | server-relay MCP endpoint, OAuth pairing, long-polling (`/v1/mcp/pull`, `/v1/mcp/result`), session management and the saved access per area (`/v1/mcp/access`) |
 

@@ -23,6 +23,13 @@ to download the APK and keep it updated.
   at the top to open that playlist, album, Liked Songs or artist.
 * **Bulk remove:** in Liked Songs or your own playlists, tap the select button
   (circle with a check) to pick several songs and remove them in one step.
+* **Output on the phone:** when a Bluetooth box or headphones are connected, the
+  Connect panel lets you pick where music plays: there or on the phone speaker.
+  A newly connected box takes over again, as on Android.
+* **Voice assistants:** Google Assistant, Bixby and other assistants can control
+  Glyph. Say "play my favourite songs by … on Glyph", "play … on Glyph", "play
+  songs like … on Glyph" or "search for … on Glyph". Pause, play and next work
+  by voice too.
 * **Lyrics under cover:** the menu of the full-screen player switches the
   lyric line below the cover on or off.
 * **Swipe the player bar:** swipe left or right on the mini player bar to skip
@@ -63,7 +70,9 @@ Glyph. There are five:
 
 Glyph can notify you on Android when:
 
-* a **new version** of Glyph is ready to install (tap to open the update page),
+* a **new version** of Glyph is ready to install (tap to open the update page).
+  Until you update, a small badge shows on your profile picture and an update
+  card in the side drawer takes you to Settings › About.
 * an **artist you follow** puts out a new album, EP or single (several releases
   at once are grouped into one notification; tap to open the release).
 
@@ -80,7 +89,9 @@ channels directly in Android's app notification settings.
   Playback**, **Media player buttons** swaps "Add to Liked Songs" for Shuffle
   and Repeat.
 * When you lose your connection, the offline bar links straight to
-  **Downloads**. Downloaded songs, local files and cached audio keep playing;
+  **Downloads**, and a sheet lists Downloads and every playlist with downloaded
+  songs, ready to play. The library shows Recently played, Downloads and pinned
+  lists, like on the computer. Downloaded songs, local files and cached audio keep playing;
   previously opened artist pages and albums still show their cached copy.
 
 ## What stays desktop-only

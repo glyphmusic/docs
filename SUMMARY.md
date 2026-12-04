@@ -39,6 +39,7 @@
 * [Overview](plugins/README.md)
   * [Quickstart](plugins/quickstart.md)
   * [Extensions](plugins/extensions.md)
+  * [Scripts (JavaScript)](plugins/scripts.md)
   * [API reference](plugins/api.md)
   * [Services and keys](plugins/services.md)
   * [Settings, menus and texts](plugins/settings-ui.md)

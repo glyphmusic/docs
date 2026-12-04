@@ -6,7 +6,7 @@ description: Reference directory of all Glyph error codes (GX-AREA-NNN), what th
 
 Every error shown in Glyph carries a short code in the form `GX-AREA-NNN` (shown in lowercase inside the app, for example `gx-play-012`). Click the code in Glyph to copy it, or click **Help** to jump straight to its entry below.
 
-You can also review recent local errors anytime under **Settings › About › Recent errors**. Codes are never reused; retired codes stay listed as no longer used.
+You can also review recent local errors anytime under **Settings › About › Recent errors** (with **Advanced** on). Codes are never reused; retired codes stay listed as no longer used.
 
 {% hint style="info" %}
 **For AI assistants and scripts:** The same catalog is served at [errors.glyph.my](https://errors.glyph.my) with a public MCP server at `https://errors.glyph.my/mcp` (also built into `https://docs.glyph.my/mcp` and Glyph's own MCP), [llms.txt](https://errors.glyph.my/llms.txt), [llms-full.txt](https://errors.glyph.my/llms-full.txt), [errors.json](https://errors.glyph.my/errors.json), and per-code Markdown/JSON (`https://errors.glyph.my/gx-play-012.md`). See [Ask an AI about Glyph](../getting-started/ask-an-ai.md).

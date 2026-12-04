@@ -6,12 +6,14 @@ description: Make plugins for Glyph. What a plugin is, how Glyph finds and insta
 
 A Glyph plugin starts with `glyph-plugin.json` in a GitHub repository.
 A **theme** changes colours. An **extension** can replace texts, hide settings
-rows, add settings pages and song menu entries, and run WebAssembly code that
-uses Glyph's playback, library, search, settings and network APIs.
+rows, add settings pages, menu entries, commands and its own page, and run
+code (a plain JavaScript file, or WebAssembly) that uses Glyph's playback,
+library, search, settings and network APIs.
 
 Themes and extensions without code need no toolchain. Put the file in a
 repository, add the topic `glyph-plugin`, and Glyph finds it. Extensions with
-code add a `.wasm` module and need a listing before others can install them.
+code add a `main.js` script or a `.wasm` module and need a listing before
+others can install them.
 Start with the theme below or go straight to [Extensions](extensions.md).
 
 ```json
@@ -76,7 +78,8 @@ commit. It is no review of quality or safety. See [Trust and safety](security.md
 | Page | For |
 | --- | --- |
 | [Quickstart](quickstart.md) | your first theme, start to finish |
-| [Extensions](extensions.md) | your first extension, with or without WebAssembly code |
+| [Extensions](extensions.md) | your first extension, with or without code |
+| [Scripts](scripts.md) | code as plain JavaScript, no build step |
 | [Services and keys](services.md) | user-owned keys, secure storage, Last.fm and server boundaries |
 | [API reference](api.md) | functions, events, permissions and runtime limits |
 | [Settings, menus and texts](settings-ui.md) | controls, sections, song menu entries and text replacements |

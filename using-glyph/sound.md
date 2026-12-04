@@ -10,11 +10,11 @@ YouTube or SoundCloud players.
 | Setting | What it does |
 | --- | --- |
 | Crossfade | 0–20 seconds between songs |
-| Volume level | Loud, Normal or Quiet overall |
+| Volume level | Loud, Normal or Quiet overall (with **Advanced** on) |
 | Normalize volume | gives every song one steady loudness across its whole length |
 | Equalizer | 10 bands, presets, your own curves; share them as code or file |
 | Bass | extra bass below about 90 Hz on top of the equalizer curve |
-| Headroom | lowers the level before the equalizer so strong boosts do not clip |
+| Headroom | lowers the level before the equalizer so strong boosts do not clip (with **Advanced** on) |
 | Output | the system default or a chosen device |
 
 ## Volume levelling (Normalize volume)
@@ -44,7 +44,7 @@ on.
 
 ## Mono, stereo and spatial
 
-**Settings › Playback › Sound** (or right-click the volume button):
+**Settings › Playback › Sound** (with **Advanced** on, or right-click the volume button):
 
 * **Mono** plays everything on both sides.
 * **Stereo** plays songs as they are.
@@ -56,11 +56,11 @@ on.
 
 Glyph can send songs to a [Music Player Daemon](https://www.musicpd.org) on
 another computer and act as its remote. Enter `host:port` (or
-`password@host:port`) under **Settings › Playback**. Sources that only work in an
+`password@host:port`) under **Settings › Playback** (with **Advanced** on). Sources that only work in an
 embedded player keep playing on this computer.
 
 ## Background animation
 
 The glowing background drops to 10 fps while Glyph is not the active window.
-Turn *Save power in the background* off to keep full speed. Its shape and
+Turn *Save power in the background* off (with **Advanced** on) to keep full speed. Its shape and
 strength are under [Appearance](appearance.md).

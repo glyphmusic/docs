@@ -6,8 +6,10 @@ description: Install themes and extensions from GitHub, manage their permissions
 
 **Settings › Plugins** installs themes and extensions made by other people.
 Themes appear next to the built-in ones in **Settings › Appearance › Colour
-theme**. Extensions can change texts and settings, add controls and song menu
-entries, and run code with the permissions shown before installation.
+theme**. Extensions can change texts and settings, add controls, entries in the
+song, playlist, artist and album menus, commands in the quick search (Ctrl+K) and
+their own page, and run code (a script or WebAssembly) with the permissions shown
+before installation.
 
 ## Where plugins come from
 
@@ -96,9 +98,12 @@ works without publishing anything. See [Looks](../plugins/looks.md).
 
 Besides themes, plugins can be **extensions**. They can rename texts, hide
 settings, add their own page under **Settings › Plugins** (it gets a tab next
-to Installed and Browse), add sections to Glyph's settings pages and entries
-to the song menu, and run code: show toasts, react to the song that plays,
-talk to services like Last.fm, change settings.
+to Installed and Browse) or a page in the sidebar above Glyph's own entries,
+add sections to Glyph's settings pages, entries to the song, playlist, artist
+and album menus, and commands with keyboard shortcuts. They can skip songs by
+rule, sort and clean up playlists, and run code (a plain JavaScript file or
+WebAssembly): show toasts, react to the song that plays, talk to services like
+Last.fm, change settings.
 
 - **Before installing**, Glyph lists everything the plugin may do: run code,
   control playback, read or change your library, search, change settings,

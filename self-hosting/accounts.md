@@ -79,6 +79,16 @@ lockouts, with the time left). Keys, updates, logs and handing out the role
 stay with you (the admin password). An admin cannot touch another admin's account.
 `--off` takes the role away; banning the account does too.
 
+## Badges
+
+Profiles show badges next to the name. The admin gives **team**, **plugin** and
+**supporter**; the server gives **early** to accounts made before 1 July 2027.
+
+```bash
+glyph remote accounts badges alice team supporter   # set exactly these
+glyph remote accounts badges alice                  # remove all badges
+```
+
 ## Only signed-in users
 
 ```bash

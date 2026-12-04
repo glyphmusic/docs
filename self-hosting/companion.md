@@ -84,6 +84,8 @@ You only need the companion with a [Cloudflare server](cloudflare.md). A
 * Resolved URLs are cached in memory; audio is streamed, not stored.
 * The Worker can keep audio in R2, so cached songs play even while the companion
   is off.
+* The tunnel runs over HTTP/2 instead of QUIC (since companion 0.5.1). Home
+  routers and Docker Desktop drop idle UDP, and QUIC then hung for seconds.
 * If the machine is off, only YouTube is missing. Every other source keeps working.
 
 ## Switch it off and on
@@ -106,8 +108,9 @@ docker compose exec companion glyph-server companion on
 
 ## r-dlp updates
 
-On every start the companion fetches the latest stable r-dlp release, checks its
-SHA-256 and version and installs it in the cache volume. Offline starts use the
+On every start, and then once an hour, the companion fetches the latest stable
+r-dlp release, checks its SHA-256 and version and installs it in the cache
+volume. It also updates `cloudflared` (since companion 0.5.1). Offline starts use the
 cached or bundled copy. To pick up a new release:
 
 ```bash

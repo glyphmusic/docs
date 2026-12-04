@@ -6,7 +6,7 @@ description: Every field of glyph-plugin.json, every rule Glyph checks, and the 
 
 `glyph-plugin.json` describes a plugin. For a theme, and for an extension
 without code, it *is* the plugin: Glyph needs nothing else. Extensions with
-code add one `.wasm` file. This page lists every field and every rule. The same rules
+code add one `.js` or `.wasm` file. This page lists every field and every rule. The same rules
 run in Glyph, on glyph.my/plugins, in the index CI and in `validate.mjs`, so a
 file that passes one passes all.
 
@@ -245,14 +245,20 @@ the style sheet, and what it may not do: [Looks](looks.md).
 ## Extension fields
 
 All optional, but an extension needs at least one of `main`, `strings`,
-`hide`, `theme` or `look`. `settings`, `menus` and `permissions` need `main`.
+`hide`, `theme` or `look`. `settings`, `menus`, `commands`, `page` and
+`permissions` need `main`.
 
 ### `main`
 
-Path of the plugin's WebAssembly module in the repository, relative to the
-manifest (`plugin.wasm`, `dist/plugin.wasm`). It must end in `.wasm`, start
-with `\0asm` and be at most 16 MiB. Commit the built file: Glyph downloads it
-from the same commit as the manifest and stores it as `code.wasm`. With
+Path of the plugin's code in the repository, relative to the manifest. Either:
+
+- a **script**: `main.js`, plain JavaScript, UTF-8 text, at most 2 MiB. No
+  build step. Needs `"min_app": "0.15.4"`. See [Scripts](scripts.md).
+- a **WebAssembly module**: `plugin.wasm`, `dist/plugin.wasm`. It must start
+  with `\0asm` and be at most 16 MiB. Commit the built file.
+
+Glyph downloads it from the same commit as the manifest and stores it as
+`code.js` or `code.wasm`. With
 `main`, the plugin installs only from **Listed**. See [Extensions](extensions.md).
 
 ### `permissions`
@@ -290,7 +296,29 @@ texts](settings-ui.md#settings).
 
 ### `menus`
 
-Up to 10 song menu entries, each `{ "id", "label", "menu": "song" }`.
+Up to 10 menu entries, each `{ "id", "label", "menu" }`. `menu` is `song`
+(the default), `playlist` (your own playlists), `artist` or `album`. The last
+three need `"min_app": "0.15.4"`. Picking one sends a `menu` event.
+
+### `commands`
+
+Up to 20 commands, each `{ "id", "label", "shortcut" }`. They show in the
+quick search (Ctrl+K) with your plugin's name. `shortcut` is optional, like
+`ctrl+shift+l`: `ctrl` (Cmd on macOS), `alt` and `shift`, then `a`-`z`,
+`0`-`9` or `f1`-`f12`. Shift alone is not allowed, and Glyph's own shortcuts
+win. Running one sends a `command` event. Needs `"min_app": "0.15.4"`.
+
+```json
+"commands": [
+  { "id": "sleep_30", "label": { "en": "Sleep timer: 30 minutes", "de": "Schlaf-Timer: 30 Minuten" }, "shortcut": "ctrl+alt+s" }
+]
+```
+
+### `page`
+
+Your own page in the sidebar: `{ "title": "Rules" }` (1-30 characters).
+Your code fills it with `ui.page` and gets a `page` event when it opens or a
+button on it is pressed. Needs `"min_app": "0.15.4"`.
 
 ## Rules
 
@@ -316,8 +344,9 @@ The complete list, with the message `validate.mjs` and the index CI print:
 | a theme has nothing else | `a theme has colours only; use "kind": "extension" for more` |
 | extensions use schema 2 | `extensions need "schema": 2` |
 | an extension does something | `an extension needs code ("main"), "strings", "hide" or a "theme"` |
-| `main` is a .wasm path | `main must be the path of a .wasm file in the repo` |
-| settings, menus, permissions come with code | `settings, menus and permissions need code ("main")` |
+| `main` is a .js or .wasm path | `main must be the path of a .wasm or .js file in the repo` |
+| settings, menus, commands, a page, permissions come with code | `settings, menus, commands, a page and permissions need code ("main")` |
+| new parts need a new Glyph | `commands needs Glyph 0.15.4: set "min_app" to "0.15.4" or higher` |
 | permissions are known | `permissions are a list of: playback, library, search, settings, network, audio, lyrics_provider` |
 | hosts are host names | `network takes up to 20 host names like api.example.com or *.example.com` |
 | `network` permission ⇔ hosts | `the network permission and the "network" hosts go together` |
@@ -333,8 +362,10 @@ The complete list, with the message `validate.mjs` and the index CI print:
 | select options | `settings.….…: needs 1-50 options, each with a value and a label` |
 | defaults fit | `settings.….…: default must be …` |
 | link urls | `settings.….…: needs an https url` |
-| menu entries | `menus: id "…" must be unique, …` / `menus.…: needs a label of 1-40 characters` |
-| the code exists (index CI, `validate.mjs` on local files) | `main: … does not exist (build the plugin first)` / `the code is not a WebAssembly module` |
+| menu entries | `menus: id "…" must be unique, …` / `menus.…: needs a label of 1-40 characters` / `menus.…: menu must be one of song, playlist, artist, album` |
+| commands | `commands: id "…" must be unique, …` / `commands.…: needs a label of 1-60 characters` / `commands.…: shortcut must be like ctrl+shift+l …` / `commands: the shortcut … is used twice` |
+| page | `page: needs a title of 1-30 characters` |
+| the code exists (index CI, `validate.mjs` on local files) | `main: … does not exist (build the plugin first)` / `the code is not a WebAssembly module` / `the script is not UTF-8 text` |
 | `accent` is a colour | `theme.accent must be a colour like #ff8a3d` |
 | `glow` is three colours | `theme.glow must be three colours like [...] (dark, middle, bright)` |
 | `base` is a colour | `theme.base must be a colour like #050302` |

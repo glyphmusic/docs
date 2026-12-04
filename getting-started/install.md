@@ -16,9 +16,19 @@ or listen straight in your browser at **[glyph.my/web](https://glyph.my/web)**.
 | Linux x64 | `glyph-<version>-linux-x64.deb` / `.rpm` | `glyph-<version>-x86_64-unknown-linux-gnu.tar.gz` |
 | Linux arm64 | `glyph-<version>-linux-arm64.deb` / `.rpm` | `glyph-<version>-aarch64-unknown-linux-gnu.tar.gz` |
 | Android (preview) | `glyph-<version>-android.apk` | |
+| Wear OS (preview) | `glyph-<version>-wearos.apk` | |
+| Google Play bundles | `glyph-<version>-play-aab.zip` (signed phone and watch `.aab` files) | |
 
 Every release lists the SHA-256 of each file in `SHA256SUMS.txt` along with its
 signature in `SHA256SUMS.txt.minisig`.
+
+## Wear OS (preview)
+
+Glyph for Wear OS 3 and newer is a watch app that controls Glyph on your phone
+or computer over Wi-Fi, LTE or Bluetooth. It has device selection, volume with
+the bezel or crown, and a watch-face Tile. The file is `glyph-<version>-wearos.apk`;
+connection problems are listed under
+[Error codes — Android & Wear OS](../help/error-codes.md#mob-android-wear-os).
 
 ## Web player
 
@@ -38,7 +48,8 @@ background, with controls in the notification.
 2. Open the file and allow your browser or file manager to install apps when
    Android asks.
 
-Glyph is not in the Play Store yet. Since 0.6.0 the app updates itself:
+Glyph is not in the Play Store yet; each release does include the `.aab` bundles
+for Google Play. Since 0.6.0 the app updates itself:
 **Settings › About** downloads the new APK, checks it and hands it to Android's
 installer. The first time, Android asks you to allow Glyph to install apps.
 You can also install the APK of the new version over the old one by hand; your

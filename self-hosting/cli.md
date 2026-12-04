@@ -234,6 +234,7 @@ The last login is the default server. `glyph remote use <url>` picks another,
 | `glyph remote accounts revoke <handle> [device]` | sign out one device, or all of them |
 | `glyph remote accounts admin <handle> [--off]` | admin role: the account sees the server dashboard in the app |
 | `glyph remote accounts reset-profile <handle> [--avatar] [--banner]` | remove the account's profile picture and/or banner (default: both) |
+| `glyph remote accounts badges <handle> [team] [plugin] [supporter]` | set the badges shown on the profile; no names removes them all. The `early` badge is given automatically |
 | `glyph remote logs [-n 100] [--follow]` | recent log lines |
 | `glyph remote update [--apply]` | look for a server update, `--apply` installs it |
 

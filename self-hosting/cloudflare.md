@@ -88,6 +88,10 @@ glyph update cli
 glyph update server --worker-config glyph-cloudflare/wrangler.json
 ```
 
+Every deploy first applies the new database migrations (`wrangler d1 migrations
+apply GLYPH_DB --remote`), so a new server version with new tables needs no
+extra step.
+
 ## Related error codes
 
 Common codes on Cloudflare deployments:

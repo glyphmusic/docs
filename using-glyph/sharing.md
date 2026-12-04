@@ -16,7 +16,8 @@ Right-click and choose **Share**.
 Opening a `glyph.my/p/...` link in a browser opens the
 [web player](web-player.md) (`/web/p/<id>`) with the song, album or playlist
 ready to play, save to your library or open in the app (link previews in chat
-apps still show the rich card). Its songs are also plain audio files:
+apps still show the rich card). The card shows your playlist's own picture in
+big and the colour of your theme (with server 0.13.3 or newer). Its songs are also plain audio files:
 `yt-dlp <link>` downloads them, and other players can add them. Whoever opens
 the link needs no account. Turn Glyph links off under
 **Settings › Account › Overview › Glyph links when sharing**.

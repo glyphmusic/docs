@@ -44,12 +44,13 @@ description, the colours, and a link to your repository.
 
 Everything below applies, plus:
 
-- **Commit the built `.wasm`** at the path `main` names. Glyph downloads that
-  file from the same commit as the manifest; it never builds anything.
+- **Commit the code** at the path `main` names: a script (`main.js`, no build)
+  or the built `.wasm`. Glyph downloads that file from the same commit as the
+  manifest; it never builds anything.
 - **Get listed.** Code installs only from **Listed**, so the topic alone
   shows your plugin but nobody can install it. The index CI checks that the
-  `.wasm` exists at the pinned commit, starts with `\0asm` and is at most
-  16 MiB.
+  file exists at the pinned commit: a `.wasm` must start with `\0asm` and be
+  at most 16 MiB, a `.js` must be UTF-8 text and at most 2 MiB.
 - **New permissions slow updates down.** An update that adds a permission or
   a host waits for each user to agree, even with automatic updates on. Ask
   for what you need in the first version, and no more.
@@ -63,6 +64,11 @@ Plugins under **Listed** come from `index.json` in
 means: the manifest passed the rules, and Glyph installs exactly the commit you
 named. It is no review of quality or safety (see [Trust and safety](security.md)).
 For plugins with code, this is required for installation from the catalog.
+
+Check your plugin first on [glyph.my/plugins/check](https://glyph.my/plugins/check).
+It runs the same rules as the CI on your repository, and once everything
+passes, its **Submit to the list** button opens GitHub with the file below
+filled in for your latest commit.
 
 To get listed, open a pull request on glyphmusic/plugins that adds one file,
 `plugins/<id>.json`:

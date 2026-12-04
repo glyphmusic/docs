@@ -60,7 +60,7 @@ Scroll over the **seek bar** to jump forward (up) or back (down), and over the
 **volume** to make it louder or quieter. This works in the player bar and in
 Now Playing.
 
-| Setting (**Settings › About › Shortcuts**) | Choices | Default |
+| Setting (**Settings › About › Shortcuts**, with **Advanced** on) | Choices | Default |
 | --- | --- | --- |
 | Mouse wheel on the seek bar | off, 1, 5, 10, 15 or 30 seconds per notch | 5 s |
 | Mouse wheel on the volume | off, 1, 2, 5 or 10 % per notch | 5 % |

@@ -65,7 +65,7 @@ The queue has three parts:
 Click any song in the queue to continue from there, or drag a song to move it. **Save queue as playlist**
 (the button at the top of the queue) makes a new playlist from it. When the queue ends, radio
 can continue with similar songs (needs a Last.fm key on the server or in your
-settings), or [Glyph Drift](taste.md#glyph-drift-beta) if you turned it on. They are based on the last few songs, join the end of the queue (so
+settings), or [Glyph Drift](taste.md#glyph-drift-beta) if you turned it on (with **Advanced** on). They are based on the last few songs, join the end of the queue (so
 *Previous* still goes back into the list) and leave out what just played.
 
 A song that cannot play is skipped with a short note; after five in a row Glyph
@@ -86,9 +86,11 @@ Liked Songs** empties it after asking you first.
 If a song plays or downloads the wrong version (a cover, a live take, another
 song), open its menu and pick **Not the right one?**. Glyph shows other
 versions: listen to a 30-second preview, refine the search (for example
-*official audio* or *acoustic*) and press **Use & download**. Your choice is
-saved for you and downloaded right away. The match only changes for everyone
-once enough listeners pick the same version.
+*official audio* or *acoustic*) and press **Use & download**. If you have not downloaded the song, the button says
+**Use this version** and only saves the choice. Your choice is saved with your
+account and used on all your devices. A song you had downloaded is downloaded
+again in the new version. The match only changes for everyone once enough
+listeners pick the same version.
 
 ## Radio
 

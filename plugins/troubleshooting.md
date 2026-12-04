@@ -69,7 +69,8 @@ local plugin.
 - **Did it stop?** Its line says *stopped*; the detail view names the reason.
   "not a valid WebAssembly module": build for `wasm32-unknown-unknown`, not
   `wasm32-wasip1` (Glyph offers no WASI imports, so a module that imports
-  `wasi_snapshot_preview1` can't start). "took too long": an event used up its
+  `wasi_snapshot_preview1` can't start). For a script (`main.js`), the error
+  is in the plugin's log. "took too long": an event used up its
   budget; look for a loop that never ends. Switch it off and on to retry.
 - **Where is its log?** On the detail view, for local plugins.
 - **Does a call answer with an error?** It names what's missing: a permission

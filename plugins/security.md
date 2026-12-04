@@ -70,8 +70,8 @@ Code is a different matter, so it gets stricter rules:
   pinned to a commit and a maintainer merged it. The topic alone is not
   enough. Plugins in your own plugins folder (local) also run: you put them
   there.
-- **A sandbox.** The code runs in a WebAssembly interpreter inside Glyph, on
-  its own thread. It has no access to files, the system, other programs or
+- **A sandbox.** The code runs inside Glyph, on its own thread: a script in a
+  JavaScript engine (QuickJS), WebAssembly in an interpreter (wasmi). It has no access to files, the system, other programs or
   Glyph's memory. The only way out is a JSON call to Glyph, and Glyph answers
   only what the plugin's permissions allow.
 - **Permissions shown before install.** "Run its own code", "Control playback

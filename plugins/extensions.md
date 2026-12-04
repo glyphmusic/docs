@@ -1,5 +1,5 @@
 ---
-description: Extensions change more than colours. Rename texts, hide and add settings, add song menu entries, and run code that controls playback, the library, search, settings and talks to the web.
+description: Extensions change more than colours. Rename texts, hide and add settings, add menu entries, commands and their own page, and run code that controls playback, the library, search, settings and talks to the web.
 ---
 
 # Extensions
@@ -13,7 +13,11 @@ A theme changes colours. An **extension** can change almost everything else:
 | bring colours, like a theme | `theme` | no |
 | add its own page under **Settings › Plugins** | `settings` (page `own`) | yes |
 | add sections to Glyph's settings pages, after a row of your choice | `settings` (page `playback`, `appearance`, …) | yes |
-| add entries to the song menu | `menus` | yes |
+| add entries to the song, playlist, artist and album menus | `menus` | yes |
+| add commands to the quick search (Ctrl+K), with a keyboard shortcut | `commands` | yes |
+| add its own page in the sidebar | `page` | yes |
+| skip songs by artist, words, length or explicit | `player.skip` (permission `playback`) | yes |
+| sort, clean up and reorder playlists | permission `library` | yes |
 | control playback and the queue, see what plays | permission `playback` | yes |
 | read and change playlists and likes, read lyrics and listening stats | permission `library` | yes |
 | search music | permission `search` | yes |
@@ -22,11 +26,15 @@ A theme changes colours. An **extension** can change almost everything else:
 | read the spectrum and change the local equalizer | permission `audio` | yes |
 | supply lyrics for the current song | permission `lyrics_provider` | yes |
 | ask for the user's own service keys | secret text rows; [setup guide](services.md) | yes |
-| show toasts, open an artist or a search, keep its own data, set timers | always | yes |
+| show toasts, open an artist or a search, keep its own data, set timers, copy text, open a link (after the user says yes) | always | yes |
 
-Code is a **WebAssembly module**. You write it in Rust, Zig, C, AssemblyScript,
-TinyGo or anything else that compiles to `wasm32` without WASI. One `.wasm`
-runs on Windows, macOS, Linux and Android.
+Code is either a **script** or a **WebAssembly module**. Both run on
+Windows, macOS, Linux and Android, in the same sandbox, with the same API.
+
+- **Script** (`main.js`): plain JavaScript, no build step. The easiest way to
+  start. See [Scripts](scripts.md).
+- **WebAssembly** (`.wasm`): Rust, Zig, C, AssemblyScript, TinyGo or anything
+  else that compiles to `wasm32` without WASI.
 
 ## A first extension without code
 

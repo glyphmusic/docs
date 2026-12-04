@@ -71,9 +71,18 @@ Yes, on Cloudflare or your own machine. Start with the
 </details>
 
 <details>
+<summary>Where is the statistics page, or an option I cannot find?</summary>
+
+Some pages and options are hidden by default to keep Glyph simple. Turn on the
+**Advanced** switch in the settings sidebar to show them. The
+[settings reference](using-glyph/settings-reference.md) marks each option that
+needs it.
+</details>
+
+<details>
 <summary>How do I report a bug?</summary>
 
 Open an issue on [GitHub](https://github.com/glyphmusic/apps/issues/new).
-**Settings › About › Support › Copy diagnostic info** adds version and system details
+**Settings › About › Support › Copy diagnostic info** (with **Advanced** on) adds version and system details
 without keys or personal data.
 </details>

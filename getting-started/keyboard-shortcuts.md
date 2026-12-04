@@ -63,6 +63,10 @@ The A-B loop repeats one part of a song, for example to learn a passage.
 | `Ctrl+Q` | quit |
 | `Ctrl+Alt+P` | open **Settings › Plugins**, where plugin looks are paused: works even when a look hides the rest |
 
+Plugins can add their own commands with a shortcut too (for example a sleep
+timer). Those work outside text fields, and Glyph's own shortcuts always win.
+See [Plugins](../using-glyph/plugins.md).
+
 ## Fixed keys
 
 | Keys | Does |
@@ -84,7 +88,7 @@ Keys without `Ctrl`, `Alt` or `Cmd` only work while no text field is focused.
 | Right-click a player button | more options, see [First steps](first-steps.md#handy-controls) |
 
 Change the wheel steps, or switch them off, under **Settings › About ›
-Shortcuts**.
+Shortcuts** (with **Advanced** on).
 
 ## Text fields
 

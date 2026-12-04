@@ -19,7 +19,7 @@ colour you most want people to see.
 
 | Place | What uses it |
 | --- | --- |
-| Titlebar | the `glyph` logo |
+| Titlebar | the glints (the `0` marks) of the `glyph` logo; the rest of the logo takes the text colour |
 | Song lists | number and title of the playing song, the small playing-bars icon |
 | Hearts | a liked song's heart |
 | Player bar | seek and volume bars while you hover or drag them, the playing indicator |

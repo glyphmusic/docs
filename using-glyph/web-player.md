@@ -67,7 +67,7 @@ protocols require the installed app ([Install](../getting-started/install.md)):
   selection
 * Local YouTube extraction (`r-dlp` / `yt-dlp`) and full SoundCloud streams
 * [Speakers and TVs](devices.md) (Chromecast, AirPlay, UPnP/DLNA, Sonos, MPD)
-* [Plugins](plugins.md) (themes with looks and WebAssembly extensions)
+* [Plugins](plugins.md) (themes with looks, scripts and WebAssembly extensions)
 * Local HTTP MCP server (`127.0.0.1`), Discord Rich Presence, system tray and
   autostart
 

@@ -90,6 +90,9 @@ checked the request's destination:
 }
 ```
 
+Scripts pass the same `credentials` object to `glyph.fetch`
+(see [Scripts](scripts.md)).
+
 For header-based services, use `credentials.headers`, for example
 `{ "headers": { "x-api-key": "api_key" } }` inside `credentials`. Values
 are the complete header contents; Glyph does not automatically prepend a

@@ -34,7 +34,8 @@ your profile stay readable, because the server shows them). No IP addresses.
 
 ## What the server can see
 
-**Settings › Server › Transparency** lists, for the server you use, what its
+**Settings › Server › Transparency** (the Server page shows with **Advanced** on)
+lists, for the server you use, what its
 operator can see: your library (encrypted or not), API keys, what you search
 and play, your profile, control between your devices, Jam, AI assistant
 requests and technical data such as your IP address. Glyph works this out from
@@ -51,14 +52,25 @@ You can add a photo and a banner and choose which playlists and recently played
 songs others see. Profiles are only visible to signed-in users, and private by
 default.
 
+Your profile can also show a *Listening now* card (the song you play right
+now) and your top artists. Each has its own switch under **Settings › Account › Profile**,
+and you can move every section up or down. Other people see your section order.
+A *Top songs* card shows your most played songs; it has its own switch under
+**Settings › Account › Profile**, too.
+
+People can follow each other from a profile, and a profile shows followers and
+following. Badges next to the name show **Glyph team**, **plugin maker** and
+**supporter** (given by the Glyph team) and **early user** (accounts made before
+1 July 2027).
+
 ## Listening stats
 
-Off by default (**Settings › Playback › Content**). When on, Glyph counts
+On by default (**Settings › Playback › Content**). Glyph counts
 listening time, plays and skips and shows your top artists and songs per month,
 year or all time, plus when you listen. Signed in, all your devices add up.
 Turning stats off deletes them.
 
-**Your year in Glyph**: with stats on, the statistics page offers a recap of the
+**Your year in Glyph**: with stats on, and the statistics page open (it needs **Advanced** on), the page offers a recap of the
 year (and of last year): listening time, your top artist, favourite hour, day
 and month, top artists and songs. Save the top songs as a playlist or share
 them as a link.

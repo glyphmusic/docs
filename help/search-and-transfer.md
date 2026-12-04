@@ -8,12 +8,12 @@ description: Fixes when search finds nothing, a link does not open, a transfer m
 
 1. **"Check server and keys in Settings."** The server did not answer. Look at
    **Settings › Server**.
-2. **The server is busy or blocked by a source.** Under **Settings › Playback ›
-   Sources**, set **Search** to *Local*: this computer then asks the sources
+2. **The server is busy or blocked by a source.** Under **Settings › Playback**, set
+   **Playback & search** to *This device*: this computer then asks the sources
    itself. See [Search and sources](../using-glyph/search-and-sources.md).
 3. **No YouTube results.** On a Cloudflare server YouTube needs the
    [companion](../self-hosting/companion.md); while it is off, only YouTube is
-   missing. In *Local* mode Glyph uses r-dlp, or yt-dlp if you chose it.
+   missing. With YouTube set to *Local*, Glyph uses r-dlp, or yt-dlp if you chose it.
 4. **Too narrow.** `"quoted words"` and
    [operators](../using-glyph/search-and-sources.md#search-operators) only match
    exactly. Remove them to see more.

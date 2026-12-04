@@ -18,9 +18,9 @@ Everything here is under **Settings › Appearance**.
 | ASCII effects | text and pictures decode in, loading placeholders shimmer as ASCII |
 | Mini player | a slim bar or a card with a big cover |
 | Performance | **Full effects** or **Performance mode** (see below) |
-| Animations | **Graphics card (GPU)** or **Processor (CPU)** draws the background (see below) |
-| Save power in the background | the glow runs at 10 fps while Glyph is not the active window |
-| Startup animation | streams of light form the logo when Glyph starts |
+| Animations | **Graphics card (GPU)** or **Processor (CPU)** draws the background (see below). With **Advanced** on. |
+| Save power in the background | the glow runs at 10 fps while Glyph is not the active window. With **Advanced** on. |
+| Startup animation | streams of light form the logo when Glyph starts. With **Advanced** on. |
 
 ## Background visualizer
 
@@ -90,7 +90,7 @@ own choice; it is not synced.
 When GPU rendering starts, Glyph runs a quick self-check against the processor's
 result. If a graphics driver draws a black or broken frame, Glyph switches to
 **Processor (CPU)** automatically, tells you, and locks GPU mode on that device
-until you click **Try again** under **Settings › Appearance › Animations**.
+until you click **Try again** under **Settings › Appearance › Animations** (with **Advanced** on).
 
 Both look the same, and the change takes effect at once. It works together
 with performance mode. Each device keeps its own choice; it is not synced.

@@ -32,7 +32,7 @@ bans.
 | playlists you show on your profile, readable (the server shows them) | |
 | profile picture, banner and what you chose to show | |
 | your background pictures and synced plugins (with **Sync across devices** on), counted toward your storage | |
-| listening statistics, only if you turned them on | |
+| listening statistics, on by default; turning them off deletes them | |
 
 Not synced: recently played, play counts, lyrics offsets, downloaded files, the
 server address and other device-specific settings, such as shortcuts and your
@@ -51,7 +51,8 @@ account has no password the server keeps that key, so a lost device never
 loses the library; the server could then read it. Setting a password replaces
 the key with one the server never sees.
 
-**Settings › Server › Transparency** shows what the server you use can see:
+**Settings › Server › Transparency** (the Server page shows with **Advanced** on)
+shows what the server you use can see:
 your library, API keys, what you search and play (the server needs it to
 answer), your profile, control between your devices, Jam, AI assistant requests
 and technical data such as your IP address. Glyph works this out from what it
@@ -64,7 +65,8 @@ With the [server-powered Taste engine](using-glyph/taste.md#server-or-only-this-
 on (the default), the app sends taste signals to the server: top and skipped
 artists and the last songs of the session. The server keeps a shared map of
 which artists go together, with each listener only as a hashed id. Turn it off
-under **Settings › Playback › Content** to keep your taste on your device.
+under **Settings › Playback › Content** (with **Advanced** on) to keep your taste
+on your device.
 
 When you report the right version of a song (**Not the right one?**), the
 server stores the vote with a hashed listener id, so one person cannot change a
@@ -74,7 +76,13 @@ match alone.
 
 Profiles are only visible to signed-in users. Playlists and recently played
 songs appear only when you turn them on under **Settings › Account › Profile**.
-Turning *recently played* off deletes it on the server.
+Turning *recently played* off deletes it on the server. The song you play right
+now (*Listening now*) and your top artists appear on your profile only while
+their own switches are on.
+
+When you add a website link to your profile, the server fetches that site's
+small icon, so people who view your profile never contact the site. The icon
+request needs you to be signed in.
 
 ## Export and delete
 

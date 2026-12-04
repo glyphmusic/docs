@@ -72,7 +72,8 @@ Shortcut names: `play`, `seek_back`, `seek_forward`, `prev`, `next`,
 `settings`, `plugins`, `feedback`, `quit`. Keys are written like
 `ctrl-shift-z`, `alt-1`, `f11` or `space`; change them more easily under **Settings › About › Shortcuts**.
 
-An empty `server_url` switches to direct mode: the app asks the sources itself
+`server_url = "off"` switches to direct mode (an empty address means the public
+Glyph server): the app asks the sources itself
 with your own API keys. See
 [config.example.toml](https://github.com/glyphmusic/apps/blob/main/config.example.toml)
 for every option.

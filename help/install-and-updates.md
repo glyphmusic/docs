@@ -45,7 +45,7 @@ Start it from a terminal to see the error:
   and ALSA.
 * **Blank window, flickering or black background**: WebKitGTK's GPU compositing
   can fail on some graphics drivers. Switch **Settings › Appearance ›
-  Animations** to **Processor (CPU)** (or start with
+  Animations** (with **Advanced** on) to **Processor (CPU)** (or start with
   `WEBKIT_DISABLE_DMABUF_RENDERER=1 ./glyph`).
 * **No sound**: Glyph plays through ALSA; with PipeWire or PulseAudio install
   their ALSA plugin (`pipewire-alsa` or `pulseaudio-alsa`).

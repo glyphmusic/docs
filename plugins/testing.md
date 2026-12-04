@@ -100,7 +100,8 @@ plugins/
     └── plugin.wasm
 ```
 
-Local plugins run their code without being listed. The loop:
+Local plugins run their code without being listed. A script (`"main": "main.js"`)
+needs no build: edit the file and click **Reload**. For WebAssembly, the loop:
 
 1. build (`cargo build --release --target wasm32-unknown-unknown`) and copy
    the `.wasm` into the folder (a symlink or a build script saves the copy),
@@ -138,8 +139,8 @@ node validate.mjs https://raw.githubusercontent.com/you/glyph-midnight-coral/HEA
 
 A valid file prints a summary with its colours (as coloured blocks in a
 terminal that supports it). For extensions it lists code, permissions, hosts,
-settings, menus and texts, and checks that the `.wasm` `main` points to exists
-next to a local manifest and is a WebAssembly module:
+settings, menus and texts, and checks that the `main` file (`.js` or `.wasm`)
+exists next to a local manifest and is UTF-8 text or a WebAssembly module:
 
 ```
 ✓ glyph-plugin.json: Midnight Coral 1.0.0 (id midnight-coral, theme)

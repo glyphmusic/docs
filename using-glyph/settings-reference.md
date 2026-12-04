@@ -16,11 +16,14 @@ marked *device* stay on this computer; the others
 
 {% hint style="info" %}
 **Advanced switch:** by default Glyph hides pages and options most people rarely
-need (`Server`, `Integrations`, `Backup & share`, the `Playback › Sources` tab,
-and options such as Spatial audio, Equalizer headroom, Cache size limit, Update
-channel, Startup animation, Background power saving and mouse-wheel steps). Turn
-on the **Advanced** switch in the settings sidebar to show everything. It stays
-on this device.
+need (the `Server` page, the `Playback › Sources` tab, the statistics page, and
+options such as Volume level, Play on MPD, Skip songs that can't play, Search
+longer, Glyph Drift, the Taste engine and tag rows, Equalizer headroom, Cache
+size limit, Update channel, Animations, Startup animation, Save power in the
+background, mouse-wheel steps, Copy diagnostic info and the Backup & share file
+options). Each option below that needs it says **Advanced**. Turn on the
+**Advanced** switch in the settings sidebar to show everything. It stays on this
+device.
 {% endhint %}
 
 ## Overview
@@ -42,30 +45,31 @@ filter.
 | Download quality | The same for new downloads; High saves FLAC where the source has it. |
 | Crossfade | 0–20 seconds of overlap between songs (not for the YouTube or SoundCloud players). |
 | Audio output | The system default (follows when it changes) or a chosen device. *Device* |
-| Volume level | Loud, Normal or Quiet overall. |
+| Volume level | Loud, Normal or Quiet overall. **Advanced.** |
 | Normalize volume | Every song at the same loudness. |
-| Play on MPD | Send songs to a Music Player Daemon; enter `host:port`. See [Sound](sound.md#play-on-another-computer-mpd). *Device* |
+| Play on MPD | Send songs to a Music Player Daemon; enter `host:port`. See [Sound](sound.md#play-on-another-computer-mpd). *Device* **Advanced.** |
 | Network devices | Look for Chromecast, UPnP/DLNA, Sonos, MPD and AirPlay devices. See [Play on speakers and TVs](devices.md). *Device* |
-| Sound | Mono, Stereo or Spatial. See [Sound](sound.md#mono-stereo-and-spatial). |
+| Sound | Mono, Stereo or Spatial. See [Sound](sound.md#mono-stereo-and-spatial). **Advanced.** |
 
 ### Content
 
 | Option | What it does |
 | --- | --- |
 | Shuffle | *Smart* spreads artists and plays songs you just heard last; *True random* gives every order the same chance. |
-| Skip songs that can't play | Automatically skips a song that cannot be played instead of stopping (on by default). |
-| Search longer | Tries more videos and alternate search wordings before marking a song as not found (app only). |
+| Skip songs that can't play | Automatically skips a song that cannot be played instead of stopping (on by default). **Advanced.** |
+| Search longer | Tries more videos and alternate search wordings before marking a song as not found (app only). **Advanced.** |
 | Pause when other apps play | Android only, on by default. Glyph pauses when another app starts playing sound, like a YouTube video or a voice message. |
 | Play on afterwards | Android only, on by default. After a short sound (a voice message, a navigation prompt), Glyph plays on. After a video or a music app (like Spotify), and when the other sound played longer than 2 minutes, it stays paused until you press play. |
 | Media player buttons | Android only. The extra buttons in the phone's media player: *Add to Liked Songs* or *Shuffle + Repeat*. |
-| Listening statistics | Off by default. Counts listening time, plays, top artists and songs; turning it off deletes them. See [Accounts, sync and stats](accounts.md). |
+| Listening statistics | On by default. Counts listening time, plays, top artists and songs; turning it off deletes them. The statistics page itself (menus and search) shows with **Advanced** on. See [Accounts, sync and stats](accounts.md). |
 | Hide explicit songs | Leaves out songs marked explicit and YouTube songs without a rating (**?**). |
 | Radio when the queue ends | Keeps playing similar songs (needs Last.fm on the server or your own key). |
-| Glyph Drift (beta) | When the queue ends, keeps going from Glyph's own taste instead of Last.fm. Needs *Music taste & Daily Mixes*. Off by default (app only). See [Taste](taste.md#glyph-drift-beta). |
+| Glyph Drift (beta) | When the queue ends, keeps going from Glyph's own taste instead of Last.fm. Needs *Music taste & Daily Mixes*. Off by default (app only). **Advanced.** See [Taste](taste.md#glyph-drift-beta). |
 | Song suggestions | Shows *Recommended* songs under your playlists and on the home page. Off: no suggestions. |
 | Music taste & Daily Mixes | Learns your taste from plays, replays, skips and likes for Home, Daily Mixes, radio and search. On by default. See [Taste](taste.md). |
-| Server-powered Taste engine | The Glyph server helps with recommendations and mixes (on by default). Off: everything stays on this device. |
-| Genre, mood & era tags | Looks up tags for your top artists, so mixes and your taste profile can group music by vibe. |
+| Server-powered Taste engine | The Glyph server helps with recommendations and mixes (on by default). Off: everything stays on this device. **Advanced.** |
+| Genre, mood & era tags | Looks up tags for your top artists, so mixes and your taste profile can group music by vibe. **Advanced.** |
+| Taste file | Export your taste profile as a file, or import one. **Advanced.** |
 | Your taste profile | Opens the **Your taste** page. |
 | Hidden artists | Artists you hid with *Don't show this artist* (artist page menu); they do not show in search and radio. Show them again here. |
 
@@ -100,7 +104,7 @@ More in [Now Playing and the player bar](now-playing.md).
 | Equalizer | On or off. Works on songs Glyph plays itself, not on the YouTube or SoundCloud players. |
 | Preset | Built-in presets (Bass Boost, Rock, Vocal, …) and the ones you saved. |
 | Bass | Extra bass below about 90 Hz, −12 to +12 dB. |
-| Headroom | 0 to −12 dB before the equalizer, so boosts do not clip. |
+| Headroom | 0 to −12 dB before the equalizer, so boosts do not clip. **Advanced.** |
 | Share | Copy or import a curve as a code, export or import a `.glyph-eq` file. |
 | The curve | Drag a point up or down (±12 dB); double-click a point to put it back to 0. |
 | Reset to flat · Delete preset · Save as preset | Below the curve. |
@@ -122,9 +126,9 @@ More in [Sound](sound.md).
 | ASCII effects | Text and pictures decode in, placeholders shimmer. |
 | Mini player | Bar or Card. |
 | Performance | **Full effects** or **Performance mode** (lighter background and effects). *Device* |
-| Animations | **Graphics card (GPU)** or **Processor (CPU)** for the moving background, with *Try again* after a GPU fallback. *Device* |
-| Save power in the background | 10 fps glow while Glyph is not the active window. |
-| Startup animation | Light streams form the logo at start. |
+| Animations | **Graphics card (GPU)** or **Processor (CPU)** for the moving background, with *Try again* after a GPU fallback. *Device* **Advanced.** |
+| Save power in the background | 10 fps glow while Glyph is not the active window. **Advanced.** |
+| Startup animation | Light streams form the logo at start. **Advanced.** |
 
 More in [Appearance](appearance.md).
 
@@ -137,7 +141,7 @@ passkey or a pairing code). Signed in, it has four tabs. See
 | Tab | Options |
 | --- | --- |
 | Overview | Handle (change once every 30 days), sync status and *Sync now*, *Library & API keys* (end-to-end encryption status), account storage usage bar, *Glyph links when sharing* (see [Sharing](sharing.md)), *Sign out*. |
-| Profile | Profile picture (square), banner (3:1), *Public profile*, *Show recently played*, profile section order, and which playlists appear on your profile. |
+| Profile | Profile picture (square), banner (3:1), *Public profile*, *Show recently played*, *Listening now* and top artists switches, profile section order (other people see it too), and which playlists appear on your profile. |
 | Devices | Pairing code (approve a new device), every signed-in device with *Remove* and *Sign out all*, device limit. |
 | Security | Set or change the password, add a passkey, make a recovery code, delete the account. |
 
@@ -156,7 +160,7 @@ Desktop only, all *device*.
 | Option | What it does |
 | --- | --- |
 | Start with your computer | Opens Glyph when you sign in to the computer. |
-| On autostart | *Window* opens Glyph as usual; *Background* waits in the system tray (macOS: hidden, open it from the Dock). |
+| On autostart | *Window* opens Glyph as usual; *Background* waits in the system tray (macOS: hidden, open it from the Dock). **Advanced.** |
 | Offer copied music links | When you copy a song or playlist link in another app, Glyph asks if it should add it. |
 
 ## Notifications
@@ -173,7 +177,7 @@ Android only, all *device*. See [Android app](mobile.md#notifications).
 | Option | What it does |
 | --- | --- |
 | Discord Rich Presence | Shows the playing song in your Discord profile. |
-| Discord application ID | Your own Discord app, for its name and pictures. |
+| Discord application ID | Your own Discord app, for its name and pictures. **Advanced.** |
 | AI assistants (MCP) | Lets assistants such as Claude control Glyph: *On this computer* or *Through the server*, the address and token, and what they may do. See [AI assistants](ai-assistants.md). *Device* |
 
 ## Plugins
@@ -194,7 +198,7 @@ Plugins are made by other people; installing one is at your own risk. See
 | Option | What it does |
 | --- | --- |
 | Storage usage | Cache (covers, lyrics, search data, audio stream cache) and downloads, shown apart. *Clear cache* frees the cache and keeps your offline downloads. With **Advanced** on, tick single kinds to clear. |
-| Cache size limit | 250 MB to 10 GB or no limit. Older cache files go first; downloads are never removed automatically. *Device* |
+| Cache size limit | 250 MB to 10 GB or no limit. Older cache files go first; downloads are never removed automatically. *Device* **Advanced.** |
 | Data saver | Small covers, home feeds at most every 12 hours, slower sync, one download at a time. *Device* |
 | Download folder | Where downloads are saved; *Change…* moves them along, *Default* back to Glyph's folder. *Device* |
 | “Show in folder” after downloads | A button on the message of a finished download. *Device* |
@@ -214,8 +218,8 @@ JSON, M3U, XSPF, TXT) or by service. See [Transfer music](transfer-music.md).
 | Option | What it does |
 | --- | --- |
 | Copy as code | All shareable settings as one line of text. |
-| Save as file | The same as a `.json` file. |
-| Paste a code · Open a file | Apply settings from a code or a file. |
+| Save as file | The same as a `.json` file. **Advanced.** |
+| Paste a code · Open a file | Apply settings from a code or a file. *Open a file* is **Advanced.** |
 | Previous settings | Undo the last import. |
 
 API keys, the server address and *device* options are never included. See
@@ -225,9 +229,9 @@ API keys, the server address and *device* options are never included. See
 
 | Tab | Options |
 | --- | --- |
-| Version & updates | Version, *Check for updates*, *Install updates automatically*, Channel (**Stable** gets tested versions, **Latest** gets every new version first), *Introduction* (reopen the welcome tour), *Feature guide* (a short tour of hidden tools: wrong song, lyrics sync, A-B loop and Zen Mode, taste mixes, Now Playing views, plugins and AI assistants, Jam and Connect), *Guided tooltips* (show the first-time hints on Home and Now Playing again), *Recent errors* (the last error codes, kept on this device only). In the web player also *Install as app*. See [Install and updates](../help/install-and-updates.md). |
-| Support | *Send feedback* (a short note that opens a filled-in GitHub issue), *Shake to send feedback* (phones), Report a problem (GitHub), Copy diagnostic info (no keys, no personal data), Docs, GitHub repository, Data folder (desktop). |
-| Shortcuts | Every keyboard shortcut and mouse gesture; click one to change its key. Also *Mouse wheel on the seek bar* (off, 1, 5, 10, 15 or 30 seconds per notch, default 5) and *Mouse wheel on the volume* (off, 1, 2, 5 or 10 % per notch, default 5). Desktop only, *device*. See [Keyboard shortcuts](../getting-started/keyboard-shortcuts.md). |
+| Version & updates | Version, *Check for updates*, *Install updates automatically*, Channel (**Stable** gets tested versions, **Latest** gets every new version first; **Advanced**), *Introduction* (reopen the welcome tour), *Feature guide* (a short tour of hidden tools: wrong song, lyrics sync, A-B loop and Zen Mode, taste mixes, Now Playing views, plugins and AI assistants, Jam and Connect), *Guided tooltips* (show the first-time hints on Home and Now Playing again), *Recent errors* (the last error codes, kept on this device only). In the web player also *Install as app*. See [Install and updates](../help/install-and-updates.md). |
+| Support | *Send feedback* (a short note that opens a filled-in GitHub issue), *Shake to send feedback* (phones), Report a problem (GitHub), Docs, and with **Advanced** on: Copy diagnostic info (no keys, no personal data), GitHub repository, Data folder (desktop). |
+| Shortcuts | Every keyboard shortcut and mouse gesture; click one to change its key. Also *Mouse wheel on the seek bar* (off, 1, 5, 10, 15 or 30 seconds per notch, default 5) and *Mouse wheel on the volume* (off, 1, 2, 5 or 10 % per notch, default 5). Desktop only, *device*. Both wheel rows are **Advanced**. See [Keyboard shortcuts](../getting-started/keyboard-shortcuts.md). |
 
 ## Only in the settings file
 

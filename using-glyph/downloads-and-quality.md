@@ -21,6 +21,22 @@ allow downloads can be saved. The playing song downloads with the button in
 * Signed in, the *list* of downloads syncs; each device downloads the files
   itself.
 
+### Download on another device
+
+Signed in, you can start a download on another computer or phone of your
+account, for example from your phone onto your computer at home.
+
+* **Right-click** the download button of a playlist, album or selection (on a
+  phone: **press and hold** it). A small menu shows **This computer** (or
+  **This phone**) and your other devices. Pick one.
+* For one song: open its menu and choose **Download on another device**.
+* In the [devices panel](devices.md#download-on-a-device), **Download on a
+  device** downloads the song playing now on the device you tap.
+* If that device is **offline**, Glyph says so, and the download waits in your
+  account. It starts there by itself as soon as the device is online again.
+* Downloads follow your account: once the other device has the songs, your
+  other devices download them too (see the last point above).
+
 ### When you have no internet
 
 After a few seconds without a connection, a thin **No connection** bar shows
@@ -66,6 +82,13 @@ only after several fast transfers. While streaming it can switch during a song,
 which may cause a short pause. Downloads choose once when they start. A manual
 choice is always kept.
 
+## Songs ahead of time
+
+With the Glyph server, the next 5 songs in your queue are prepared ahead of time
+(the source is found and the first seconds are loaded), so *Next* and clicks in
+the queue start at once. Downloaded songs are skipped. Under **Data saver**
+nothing is loaded ahead.
+
 ## Parallel downloads
 
 Up to five songs download at the same time. These two options exist only in the
@@ -80,13 +103,13 @@ download_adaptive = true   # slow connection: 1, normal: up to 3, fast: the maxi
 ## Data saver
 
 **Settings › Cache & Storage › Data saver** loads small covers, refreshes the
-home feeds at most every 12 hours, syncs less often and downloads one song at a
-time.
+home feeds at most every 12 hours, syncs less often, downloads one song at a
+time and does not load the next queue songs ahead.
 
 ## Cache and storage
 
 The same page shows how much space covers, lyrics, search data, the audio stream
-cache and downloads take, and clears each one. With a *Cache size limit* older
+cache and downloads take, and clears each one. With a *Cache size limit* (with **Advanced** on) older
 files are removed automatically; downloads never are.
 
 ## Related error codes

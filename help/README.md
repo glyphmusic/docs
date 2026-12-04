@@ -20,7 +20,8 @@ shows, then the steps that fix it, quickest first.
 
 ## First, try these
 
-1. **Check the server.** **Settings › Server** shows whether the server answers.
+1. **Check the server.** **Settings › Server** shows whether the server answers
+   (the Server page shows with **Advanced** on).
    Most "nothing works" problems are a server that is not reachable.
 2. **Restart Glyph.** Running [transfers](../using-glyph/transfer-music.md)
    continue after a restart.
@@ -30,7 +31,7 @@ shows, then the steps that fix it, quickest first.
 ## Glyph uses a lot of disk space
 
 **Settings › Cache & Storage** shows what takes space and clears covers, lyrics,
-the stream cache and search data. A *Cache size limit* removes old files
+the stream cache and search data. A *Cache size limit* (with **Advanced** on) removes old files
 automatically. Downloads are never removed by the limit.
 
 ## Still stuck?
@@ -39,7 +40,7 @@ automatically. Downloads are never removed by the limit.
 your phone) opens a short form. Write what happened; Glyph opens a GitHub issue
 with your text, the version and the platform already filled in.
 
-**Settings › About › Support › Copy diagnostic info** copies version and system
+**Settings › About › Support › Copy diagnostic info** (with **Advanced** on) copies version and system
 details without keys or personal data. Paste it into a
 [GitHub issue](https://github.com/glyphmusic/apps/issues/new) together with what
 you did and what you expected.

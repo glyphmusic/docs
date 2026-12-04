@@ -52,7 +52,7 @@ See [Limits and protection](../self-hosting/limits.md).
 
 The server lets eight requests work at the same time, the rest wait up to 15
 seconds. Add your own [API keys](../self-hosting/providers-and-keys.md) for
-sources with tight quotas, or let users switch **Search** to *Local*.
+sources with tight quotas, or let users set **Playback & search** to *This device*.
 
 ## Radio, similar artists or some sources are missing
 
