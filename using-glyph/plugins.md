@@ -62,10 +62,13 @@ install. The link behind it is `glyph://plugin/<id>`, so you can share it too.
   the same repository publishes one. Glyph checks when it starts and when you
   open the page, at most once an hour. Turned off, **Update to …** appears next
   to the plugin instead.
-- Plugins are stored on this device in the `plugins` folder of Glyph's data
-  folder (**Settings › About › Support › Data folder**). They are not synced.
-  If you pick a plugin theme and sync your settings, devices without that
-  plugin use the default theme.
+- Plugins are stored in the `plugins` folder of Glyph's data folder
+  (**Settings › About › Support › Data folder**).
+- **Sync across devices** (on a plugin's page, on by default when signed in)
+  installs the plugin on all your signed-in devices and keeps it updated
+  there. Your own `.zip` plugins sync too; they count toward your account
+  storage. Turn it off to keep a plugin only on this device. A device that is
+  offline gets the plugin when it comes back online.
 
 ## Looks
 

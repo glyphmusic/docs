@@ -37,6 +37,7 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | GET | `/v1/chart` | public popular tracks chart |
 | POST | `/v1/import/spotify` | `{url}` of a public Spotify, Deezer or YouTube playlist, a SoundCloud link (set, likes, tracks, song) or a Last.fm profile |
 | POST | `/v1/cover` | track → `{ url, album }` (cover URL from allowed image hosts plus cached album name) |
+| POST | `/v1/cover/img?size=low\|medium\|high` | track → the cover as a JPEG (200, 512 or 1000 px). The server downloads the big picture once, makes all three sizes and keeps them cached; album in `x-glyph-album` |
 | POST | `/v1/youtube/hint` | share a found YouTube video id for a song, so other apps find it faster (`youtube_hints`) |
 | POST | `/v1/match/alternatives` | other versions of a song, ranked, with 30-second previews (`wrong_song`) |
 | POST | `/v1/match/report` | report the right version; the shared match only changes once enough listeners agree (`wrong_song`) |
@@ -90,6 +91,11 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | POST | `/v1/sync/push` | send changed items |
 | GET | `/v1/sync/pull?since=&limit=` | items newer than a revision |
 | GET | `/v1/sync/export` | all items as JSON (end-to-end encrypted items stay encrypted) |
+| PUT / GET / DELETE | `/v1/sync/backgrounds/:name` | the account's background pictures; `name` is the first 16 hex characters of the picture's SHA-256 plus `.png`, `.jpg` or `.webp`; at most 4 MB; counts toward account storage |
+| GET | `/v1/plugins/sync` | synced plugins of the account, with installs and removals waiting for a device |
+| PUT / DELETE | `/v1/plugins/sync/:id` | add or change a synced plugin (all devices or chosen ones); delete marks it removed so other devices uninstall it |
+| POST | `/v1/plugins/sync/:id/ack` | this device has applied the entry |
+| PUT / GET / DELETE | `/v1/sync/plugins/:sha256` | packed `.zip` of an own or AI-made plugin; at most 8 MB; counts toward account storage |
 | GET / PATCH | `/v1/profile` | own profile settings (public flag, section order, visible playlists) |
 | GET | `/v1/profiles/:handle` | another user's public profile (signed in) |
 | GET | `/v1/profiles/:handle/images/:sha256` | stored profile or playlist image (accessible for `<img>` tags without auth) |

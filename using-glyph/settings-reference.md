@@ -25,7 +25,8 @@ on this device.
 
 ## Overview
 
-A quick summary of the most-used controls: account card, Equalizer and Data
+A quick summary of the most-used controls: account card, *Playback & search*
+(see below), Equalizer and Data
 saver switches, colour theme, text size, language, streaming quality, output
 device, volume levelling, YouTube extractor, shuffle style, radio and explicit
 filter.
@@ -36,6 +37,7 @@ filter.
 
 | Option | What it does |
 | --- | --- |
+| Playback & search | One choice for where searches, YouTube playback and recommendations run: *Glyph server* (fast, no API keys) or *This device* (direct and private). *Custom* shows when you set them apart. With **Advanced** on, each one is set on its own under *Sources* and *Content*. |
 | Streaming quality | Auto, Low, Standard or High for songs that stream. See [Quality](downloads-and-quality.md#quality). |
 | Download quality | The same for new downloads; High saves FLAC where the source has it. |
 | Crossfade | 0–20 seconds of overlap between songs (not for the YouTube or SoundCloud players). |
@@ -112,10 +114,10 @@ More in [Sound](sound.md).
 | Language | Interface language; empty follows the system. |
 | Text size | Small, Normal, Large or Extra large. *Device* |
 | Background visualizer | *Automatic (per song)*, Beam, Band, Sunrise, Horizon, or **Solid** (with its own colour picker). |
-| Background picture | Your own picture (or one from a plugin) instead of the glow, with *Darken* and *Blur*. *Device* |
+| Background picture | Your own picture (or one from a plugin) instead of the glow, with *Darken*, *Blur* and *Text contrast* (Auto, Light or Dark). Signed in, your pictures sync to all your devices. |
 | Glow strength | How strongly the glow shows. |
 | Music reaction | How strongly the glow moves with the music. |
-| Show covers as ASCII art | Draws covers through the ASCII ramp. |
+| Show covers as ASCII art | Draws covers through the ASCII ramp, in lists, folders and Now Playing. |
 | Colour theme | Accent and background colours; [plugins](plugins.md) add more. |
 | ASCII effects | Text and pictures decode in, placeholders shimmer. |
 | Mini player | Bar or Card. |
@@ -180,7 +182,7 @@ All *device*.
 
 | Tab | Options |
 | --- | --- |
-| Installed | Your plugins: switch off, update, remove; *Update automatically*; the plugins folder for plugin makers. |
+| Installed | Your plugins: switch off, update, remove; *Update automatically*; the plugins folder for plugin makers. On a plugin's page, *Sync across devices* (signed in). |
 | Browse | The catalog: *Listed* plugins and *Community* plugins from GitHub, with details before you install. |
 | One tab per plugin | Settings a plugin adds. |
 
@@ -191,7 +193,7 @@ Plugins are made by other people; installing one is at your own risk. See
 
 | Option | What it does |
 | --- | --- |
-| Storage usage | Space taken by covers, downloads, lyrics, search data and the audio stream cache; tick kinds and *Clear cache*. |
+| Storage usage | Cache (covers, lyrics, search data, audio stream cache) and downloads, shown apart. *Clear cache* frees the cache and keeps your offline downloads. With **Advanced** on, tick single kinds to clear. |
 | Cache size limit | 250 MB to 10 GB or no limit. Older cache files go first; downloads are never removed automatically. *Device* |
 | Data saver | Small covers, home feeds at most every 12 hours, slower sync, one download at a time. *Device* |
 | Download folder | Where downloads are saved; *Change…* moves them along, *Default* back to Glyph's folder. *Device* |
@@ -223,7 +225,7 @@ API keys, the server address and *device* options are never included. See
 
 | Tab | Options |
 | --- | --- |
-| Version & updates | Version, *Check for updates*, *Install updates automatically*, Channel (**Stable** gets tested versions, **Latest** gets every new version first), *Introduction* (reopen the welcome tour). In the web player also *Install as app*. See [Install and updates](../help/install-and-updates.md). |
+| Version & updates | Version, *Check for updates*, *Install updates automatically*, Channel (**Stable** gets tested versions, **Latest** gets every new version first), *Introduction* (reopen the welcome tour), *Feature guide* (a short tour of hidden tools: wrong song, lyrics sync, A-B loop and Zen Mode, taste mixes, Now Playing views, plugins and AI assistants, Jam and Connect), *Guided tooltips* (show the first-time hints on Home and Now Playing again), *Recent errors* (the last error codes, kept on this device only). In the web player also *Install as app*. See [Install and updates](../help/install-and-updates.md). |
 | Support | *Send feedback* (a short note that opens a filled-in GitHub issue), *Shake to send feedback* (phones), Report a problem (GitHub), Copy diagnostic info (no keys, no personal data), Docs, GitHub repository, Data folder (desktop). |
 | Shortcuts | Every keyboard shortcut and mouse gesture; click one to change its key. Also *Mouse wheel on the seek bar* (off, 1, 5, 10, 15 or 30 seconds per notch, default 5) and *Mouse wheel on the volume* (off, 1, 2, 5 or 10 % per notch, default 5). Desktop only, *device*. See [Keyboard shortcuts](../getting-started/keyboard-shortcuts.md). |
 

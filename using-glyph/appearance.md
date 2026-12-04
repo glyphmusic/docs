@@ -13,7 +13,7 @@ Everything here is under **Settings › Appearance**.
 | Background visualizer | the shape of the glow behind the app (see below) |
 | Glow strength | how strongly the glow shows behind the interface |
 | Music reaction | how strongly the glow moves with the music |
-| Show covers as ASCII art | draws covers through the ASCII ramp |
+| Show covers as ASCII art | draws covers through the ASCII ramp: in lists, folders and Now Playing |
 | Colour theme | accent colour and background while no song brings its own colours; [plugins](plugins.md) add more |
 | ASCII effects | text and pictures decode in, loading placeholders shimmer as ASCII |
 | Mini player | a slim bar or a card with a big cover |
@@ -48,8 +48,13 @@ Put your own picture behind Glyph instead of the glow:
 - [Plugins](plugins.md) can bring pictures too; they show the plugin's name
   below them and go away with the plugin.
 
-Pictures stay on this device and are not synced. In the browser player they
-are kept in the browser.
+- **Text contrast**: *Auto* switches the text between light and dark to fit
+  how bright the picture is; *Light* and *Dark* keep one.
+
+Signed in, your pictures are saved with your account (needs server 0.13.2 or
+newer) and show up on all your devices. They count toward your account
+storage, up to 4 MB per picture. Signed out, they stay on this device; in the
+browser player they are kept in the browser.
 
 ## Text size
 

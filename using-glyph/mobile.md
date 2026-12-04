@@ -25,6 +25,8 @@ to download the APK and keep it updated.
   (circle with a check) to pick several songs and remove them in one step.
 * **Lyrics under cover:** the menu of the full-screen player switches the
   lyric line below the cover on or off.
+* **Swipe the player bar:** swipe left or right on the mini player bar to skip
+  a song, or swipe up to open Now Playing and the lyrics.
 * **Shake to send feedback:** shake your phone to open **Send feedback**. Tick
   **Don't show again** in it, or switch it off under **Settings › About ›
   Support › Shake to send feedback**.
@@ -43,6 +45,19 @@ to download the APK and keep it updated.
 * **Open with Glyph:** opening an MP3, FLAC, OGG, M4A, AAC, WAV or MKA file
   with Glyph opens the same sheet. Songs added this way keep playing from the
   file.
+
+## Home screen widgets
+
+Press and hold an empty spot on your home screen, tap **Widgets** and pick
+Glyph. There are five:
+
+| Widget | Shows |
+| --- | --- |
+| **Player** | song, cover and the play controls |
+| **Mini player** | song with play and next |
+| **Cover** | the cover with play and next |
+| **Liked Songs** | plays your Liked Songs in one tap |
+| **Playlists** | Liked Songs, your playlists and a search button |
 
 ## Notifications
 

@@ -31,11 +31,15 @@ bans.
 | synced items: liked songs, playlists, artists, albums, searches, download list, settings and API keys, **end-to-end encrypted** | audio |
 | playlists you show on your profile, readable (the server shows them) | |
 | profile picture, banner and what you chose to show | |
+| your background pictures and synced plugins (with **Sync across devices** on), counted toward your storage | |
 | listening statistics, only if you turned them on | |
 
 Not synced: recently played, play counts, lyrics offsets, downloaded files, the
 server address and other device-specific settings, such as shortcuts and your
 music folders.
+
+To find lyrics, the app also asks LyricsPlus directly with the song's title,
+artist, album and length. LyricsPlus is run by other people, not by Glyph.
 
 [Local files](using-glyph/local-files.md) are read on your computer only and
 never uploaded. As for any song, their title and artist are used to look up

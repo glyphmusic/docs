@@ -62,7 +62,7 @@ The queue has three parts:
 | Up next | songs you added with *Play next* or *Add to queue*; they always come first |
 | Next from: *playlist* | the rest of the list you started |
 
-Click any song in the queue to continue from there. **Save queue as playlist**
+Click any song in the queue to continue from there, or drag a song to move it. **Save queue as playlist**
 (the button at the top of the queue) makes a new playlist from it. When the queue ends, radio
 can continue with similar songs (needs a Last.fm key on the server or in your
 settings), or [Glyph Drift](taste.md#glyph-drift-beta) if you turned it on. They are based on the last few songs, join the end of the queue (so

@@ -7,9 +7,15 @@ description: Search, play, like and collect songs, and the right-click menus of 
 On a fresh install, Glyph opens with a short **first start**. It asks which
 artists or songs you like, then helps you make your first playlist right away
 (give it a name, tick songs Glyph picked for you or search for others), then
-lets you pick speed (full effects or performance mode) and a colour theme. At
-the end your new playlist opens. You can reopen it any time under
-**Settings › About › Introduction**.
+lets you pick speed (full effects or performance mode) and a colour theme. It
+ends with **You're all set**: start listening, bring your playlists over, or
+take the **Feature guide**, a short tour of Glyph's hidden tools. You can
+reopen both any time under **Settings › About** (*Introduction* and *Feature
+guide*).
+
+The first time you use Glyph, short hints point out the player bar, search,
+the library and settings (on phones also the swipe gestures). **Settings ›
+About › Guided tooltips** shows them again.
 
 1. **Search.** Press `Ctrl+K` (or click Search) and type a song, an artist or
    even a line of the lyrics. Pasting a playlist or song link adds or imports it.

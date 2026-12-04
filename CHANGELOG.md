@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- App 0.15.3 / server 0.13.3: profiles with following, badges, links, a "Listening now" card and a profile colour, link previews with the playlist's picture and theme colour, and the new Glyph mark.
+- App 0.15.2 / server 0.13.2: word-synced lyrics from LyricsPlus, 0.1 s timing steps and the lyrics editor (Lyrics); the Feature guide, first-time hints and "You're all set" page (First steps, settings reference); background pictures that sync with the account and *Text contrast* (Appearance, privacy); the *Playback & search* choice, the Storage cache and *Clear cache*, ASCII covers in lists and Now Playing; dragging songs in the queue; swiping the player bar on phones; `/v1/sync/backgrounds/:name` in the API reference.
+- App 0.15.0 / server 0.13.0: Android home screen widgets (Android app), *Sync across devices* for plugins (Plugins, settings reference, privacy) and the plugin sync routes `/v1/plugins/sync*` and `/v1/sync/plugins/:sha256` in the API reference.
 - App 0.15.1 / server 0.13.1 / r-dlp 0.2.4 / companion: every error Glyph shows now has a short code (`GX-AREA-NNN`, for example `gx-play-012`). New Help > Error codes page listing all codes, what they mean and what to do; each help page links the codes of its area. The same catalog is served at `errors.glyph.my` (with `llms.txt`, `errors.json` and an MCP server), and AI assistants can look codes up with `error_lookup` and `error_search`.
 
 - App 0.14.6: document `[data-part="list-glow"]` for plugin looks and installing local plugins from `.zip` files or via AI assistants (`check_own_plugin`, `install_own_plugin`).
