@@ -8,7 +8,9 @@ A Glyph plugin starts with `glyph-plugin.json` in a GitHub repository.
 A **theme** changes colours. An **extension** can replace texts, hide settings
 rows, add settings pages, menu entries, commands and its own page, and run
 code (a plain JavaScript file, or WebAssembly) that uses Glyph's playback,
-library, search, settings and network APIs.
+library, search, settings and network APIs. A **plugin** (kind `plugin`) does
+both in one manifest, with its own icon, and can mark songs in lists. A
+**bundle** installs several plugins together.
 
 Themes and extensions without code need no toolchain. Put the file in a
 repository, add the topic `glyph-plugin`, and Glyph finds it. Extensions with
@@ -67,8 +69,8 @@ work](how-it-works.md) explains every step.
 
 | Section in Glyph | Where it comes from | What you do | What can be installed |
 | --- | --- | --- | --- |
-| **Community** | any GitHub repository with the topic `glyph-plugin` and a valid `glyph-plugin.json` at its root | add the topic | themes and extensions without code |
-| **Listed** | `index.json` in [glyphmusic/plugins](https://github.com/glyphmusic/plugins), built from pull requests | open a pull request that pins your version | themes and extensions, including code |
+| **Community** | any GitHub repository with the topic `glyph-plugin` and a valid `glyph-plugin.json` at its root | add the topic | themes, and extensions and plugins without code |
+| **Listed** | `index.json` in [glyphmusic/plugins](https://github.com/glyphmusic/plugins), built from pull requests | open a pull request that pins your version | themes, extensions, plugins and bundles, including code |
 
 "Listed" means the manifest passed the rules and the version is pinned to a
 commit. It is no review of quality or safety. See [Trust and safety](security.md).
@@ -79,7 +81,7 @@ commit. It is no review of quality or safety. See [Trust and safety](security.md
 | --- | --- |
 | [Quickstart](quickstart.md) | your first theme, start to finish |
 | [Extensions](extensions.md) | your first extension, with or without code |
-| [Scripts](scripts.md) | code as plain JavaScript, no build step |
+| [Scripts](scripts.md) | code as plain JavaScript, no build step; a title bar button and marks on songs |
 | [Services and keys](services.md) | user-owned keys, secure storage, Last.fm and server boundaries |
 | [API reference](api.md) | functions, events, permissions and runtime limits |
 | [Settings, menus and texts](settings-ui.md) | controls, sections, song menu entries and text replacements |

@@ -4,10 +4,13 @@ description: Synced lyrics that follow each word, choosing another version, fixi
 
 # Lyrics
 
-Synced lyrics come from LRCLIB and LyricsPlus (versions from Apple Music,
-Musixmatch and Spotify). The current line stays in the middle of the view,
-moves smoothly and lights up as it is sung. When a version has a time for each
-word (*word-synced*), each word lights up on its own.
+Synced lyrics come from LRCLIB, lrc.red and LyricsPlus (versions from Apple
+Music, Musixmatch and Spotify). Apple Music lyrics come first when there are
+some, then other word-synced lyrics, then lyrics with only line times. The
+current line stays in the middle of the view and lights up as it is sung. When
+a version has a time for each word (*word-synced*), each word lights up on its
+own; when it only knows when each line starts, the whole line lights up at
+once.
 
 The lyrics options (the source button above the lyrics) show where the lyrics
 come from and whether they are *word-synced*, *synced* or *plain text*.
@@ -16,7 +19,8 @@ come from and whether they are *word-synced*, *synced* or *plain text*.
 
 Open the lyrics options and pick another **version**. Glyph lists every
 candidate it finds, word-synced, synced and plain, and remembers your choice
-for that song.
+for that song. Glyph saves the versions it finds, so the list opens at once;
+it looks them up again in the background once a day (not under Data Saver).
 
 ## Timing
 
@@ -33,6 +37,9 @@ missing lines or write lyrics for a song that has none:
 * **Stamp time** puts the current play time in front of the line with the
   cursor and jumps to the next line, so you can tap along while the song plays.
 * `Ctrl+S` or **Save** saves. Glyph keeps your lyrics for that song.
+
+An AI assistant connected to Glyph can also write lyrics for a song, see
+[AI assistants](ai-assistants.md).
 
 ## Views
 

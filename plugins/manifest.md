@@ -6,7 +6,9 @@ description: Every field of glyph-plugin.json, every rule Glyph checks, and the 
 
 `glyph-plugin.json` describes a plugin. For a theme, and for an extension
 without code, it *is* the plugin: Glyph needs nothing else. Extensions with
-code add one `.js` or `.wasm` file. This page lists every field and every rule. The same rules
+code add one `.js` or `.wasm` file. A **plugin** (kind `plugin`) can do the
+work of a theme and an extension in one file, and a **bundle** installs
+several plugins together. This page lists every field and every rule. The same rules
 run in Glyph, on glyph.my/plugins, in the index CI and in `validate.mjs`, so a
 file that passes one passes all.
 
@@ -62,6 +64,41 @@ An extension with code (fields explained under [Extension fields](#extension-fie
 }
 ```
 
+A plugin that brings colours, a look and code in one manifest (needs
+`"schema": 3`):
+
+```json
+{
+  "schema": 3,
+  "id": "saved-badge",
+  "name": "Saved Badge",
+  "version": "1.0.0",
+  "author": "your-name",
+  "min_app": "0.15.5",
+  "kind": "plugin",
+  "icon": "icon.png",
+  "theme": { "accent": "#ff7a6b" },
+  "look": { "spacing": 0.85 },
+  "main": "main.js",
+  "permissions": ["songs"],
+  "page": { "title": "Saved", "topbar": true, "icon": "download" }
+}
+```
+
+A bundle:
+
+```json
+{
+  "schema": 3,
+  "id": "starter-pack",
+  "name": "Starter Pack",
+  "version": "1.0.0",
+  "min_app": "0.15.5",
+  "kind": "bundle",
+  "bundle": [{ "id": "sakura" }, { "id": "glyph-rules", "repo": "glyphmusic/plugins" }]
+}
+```
+
 ## File
 
 | Rule | |
@@ -86,9 +123,10 @@ https://raw.githubusercontent.com/glyphmusic/plugins/main/schema/glyph-plugin.sc
 ### `schema`
 
 Optional, default `1`. The version of the manifest format: `1` for themes,
-`2` for extensions (a theme may say `2` too). Glyph shows a manifest with a
-higher number as **Needs a newer Glyph** instead of failing; Glyph versions
-before extensions do the same with `2`. `0` is invalid.
+`2` for extensions (a theme may say `2` too), `3` for the kinds `plugin` and
+`bundle`. Glyph shows a manifest with a higher number as **Needs a newer
+Glyph** instead of failing; Glyph versions before extensions do the same with
+`2`. `0` is invalid.
 
 ### `id`
 
@@ -159,7 +197,9 @@ Shown in the details. Add a matching `LICENSE` file to the repository.
 Optional. The oldest Glyph version your plugin works with, as a semantic
 version (`0.7.0`). Older Glyph versions show the plugin as **Needs a newer
 Glyph**. Themes rarely need this; extensions that use a function added in a
-later Glyph should set it.
+later Glyph should set it. Everything new in schema 3 (the kinds `plugin` and
+`bundle`, `icon`, `look.spacing`, `page.topbar`, the `songs` permission)
+needs `"min_app": "0.15.5"`.
 
 ### `max_app`
 
@@ -184,9 +224,49 @@ Required. What the plugin is:
 - `"theme"`: colours (`theme`) and optionally a [`look`](#look), nothing else.
 - `"extension"`: anything below (needs `"schema": 2`). An extension may bring a
   `theme` and a `look` too.
+- `"plugin"`: everything in one manifest: theme colours, a look, code
+  (`main`), settings, menus, commands, a page and an icon. It works like
+  `"extension"`, but needs `"schema": 3`.
+- `"bundle"`: a list of other plugins that are installed together (needs
+  `"schema": 3`). See [`bundle`](#bundle).
+
+`"theme"` and `"extension"` keep working as before.
 
 Glyph shows unknown kinds as **Needs a newer Glyph**, so new kinds can appear
 without breaking older apps.
+
+### `icon`
+
+Optional, for every kind (needs `"min_app": "0.15.5"`). The plugin's own
+picture: the path of a file in the repository, next to the manifest.
+
+- `.png` (square, 32 to 1024 pixels), `.webp` or `.svg` (no `<script>`)
+- at most 256 KB
+
+Glyph shows it in the store, in the plugin list, on the plugin's sidebar entry
+and on its title bar button (see [`page`](#page)).
+
+### `bundle`
+
+Required when `kind` is `"bundle"`, and only then. A list of 1 to 20 plugins,
+each `{ "id", "repo" }`. `id` is another plugin's id; `repo` (`owner/name`) is
+optional and picks the listing when two have the same id.
+
+```json
+"bundle": [{ "id": "sakura" }, { "id": "glyph-rules", "repo": "glyphmusic/plugins" }]
+```
+
+A bundle has nothing else: no `main`, `theme`, `look`, `settings` or
+`permissions`. Those live in the plugins it lists.
+
+- Installing the bundle installs each listed plugin from the catalog. Each one
+  has its own checks. Code from a repository that nobody checked is still
+  refused.
+- A bundle inside a bundle is skipped.
+- The install warning lists the code and the permissions of **all** plugins
+  the bundle brings.
+- Removing the bundle also removes the plugins it installed itself. Plugins you
+  had before stay.
 
 ### `theme`
 
@@ -219,6 +299,8 @@ colours. All fields are optional, but give at least one.
 | `app_icon` | path of your own app icon: a square `.png`, 64 to 1024 pixels, at most 1 MB. Glyph 0.13.6 or newer. |
 | `radius` | corner roundness from `0` (square) over `1` (Glyph's) to `2` (very round). |
 | `radii` | corner roundness of single parts, like `radius`: `covers`, `buttons`, `fields`, `cards`, `menus`, `dialogs`, `player`. Parts not named follow `radius`. Glyph 0.14.0 or newer. |
+| `spacing` | space between and inside things: `0.5` (tight) over `1` (Glyph's) to `2` (airy). It scales all padding, margins and gaps. Glyph 0.15.5 or newer. |
+| `spacings` | space of single parts, like `spacing` (each 0.5 to 2): `page`, `rows`, `grids`, `cards`, `sidebar`, `player`, `menus`, `dialogs`, `buttons`, `fields`, `settings`. Parts not named follow `spacing`. A part Glyph does not know needs a newer Glyph. Glyph 0.15.5 or newer. |
 | `backgrounds` | up to 8 pictures (`.png`, `.jpg`, `.webp`, at most 8 MB each), paths in the repository. They show up in **Settings › Appearance › Background picture**. |
 | `css` | path of a style sheet (`.css`, at most 128 KB) for the whole interface. |
 | `assets` | up to 40 files the style sheet may use with `url()`: fonts (`.woff2`, `.woff`, `.ttf`, `.otf`) and pictures (`.png`, `.jpg`, `.webp`, `.gif`, `.svg`), at most 2 MB each. |
@@ -244,8 +326,8 @@ the style sheet, and what it may not do: [Looks](looks.md).
 
 ## Extension fields
 
-All optional, but an extension needs at least one of `main`, `strings`,
-`hide`, `theme` or `look`. `settings`, `menus`, `commands`, `page` and
+All optional, but an extension (or a `"plugin"`) needs at least one of `main`,
+`strings`, `hide`, `theme` or `look`. `settings`, `menus`, `commands`, `page` and
 `permissions` need `main`.
 
 ### `main`
@@ -264,7 +346,8 @@ Glyph downloads it from the same commit as the manifest and stores it as
 ### `permissions`
 
 What the code may use, from `playback`, `library`, `search`, `settings`,
-`network`, `audio`, `lyrics_provider`. Each one is listed in the install warning. A permission Glyph does
+`network`, `audio`, `lyrics_provider`, `songs` (needs `"min_app": "0.15.5"`).
+Each one is listed in the install warning. A permission Glyph does
 not know yet makes the plugin **Needs a newer Glyph**. The functions behind
 each permission are in the [API reference](api.md#permissions).
 
@@ -320,6 +403,18 @@ Your own page in the sidebar: `{ "title": "Rules" }` (1-30 characters).
 Your code fills it with `ui.page` and gets a `page` event when it opens or a
 button on it is pressed. Needs `"min_app": "0.15.4"`.
 
+| Field | Meaning |
+| --- | --- |
+| `title` | the name in the sidebar, 1 to 30 characters |
+| `topbar` | `true` puts a button in the title bar, beside the status marks. It opens the page. Your code can show a short status next to it with `ui.status`. Default `false`. |
+| `icon` | a Glyph icon name (like `"radio"`) for that button and the sidebar entry. Empty: the plugin's own [`icon`](#icon), else a puzzle piece. |
+
+`topbar` and `icon` need `"min_app": "0.15.5"`.
+
+```json
+"page": { "title": "Saved", "topbar": true, "icon": "download" }
+```
+
 ## Rules
 
 The complete list, with the message `validate.mjs` and the index CI print:
@@ -327,7 +422,7 @@ The complete list, with the message `validate.mjs` and the index CI print:
 | Rule | Message |
 | --- | --- |
 | the file is one JSON object | `the file must contain one JSON object` |
-| `schema` is 1 or 2 (or missing) | `schema must be 1 (themes) or 2 (extensions)` |
+| `schema` is 1, 2 or 3 (or missing) | `schema must be 1, 2 or 3` |
 | `id` format | `id must be 2-40 characters of a-z, 0-9 and single dashes (not at the start or end)` |
 | `id` is not the template's | `give the plugin its own id ("change-me" is the template's)` |
 | `name` 1–40 characters | `name must be 1-40 characters` |
@@ -339,15 +434,22 @@ The complete list, with the message `validate.mjs` and the index CI print:
 | `max_app` format | `max_app must be a version like 0.14.2, 0.14 or 0.14.x` |
 | `max_app` not below `min_app` | `min_app must not be newer than max_app` |
 | `changes` ≤ 300 characters | `changes may have at most 300 characters` |
-| `kind` is known | `kind must be one of: theme, extension (got …)` |
+| `kind` is known | `kind must be one of: theme, extension, plugin, bundle (got …)` |
 | theme object present | `a theme plugin needs a "theme" object` |
 | a theme has nothing else | `a theme has colours only; use "kind": "extension" for more` |
-| extensions use schema 2 | `extensions need "schema": 2` |
-| an extension does something | `an extension needs code ("main"), "strings", "hide" or a "theme"` |
+| extensions use schema 2 or 3 | `extensions need "schema": 2` |
+| plugins and bundles use schema 3 | `"kind": "plugin" needs "schema": 3` / `bundles need "schema": 3` |
+| a bundle only lists plugins | `a bundle only lists plugins ("bundle"); put colours, a look or code in one of them` |
+| bundle list | `a bundle lists 1 to 20 plugins` / `bundle: each plugin only once` / `bundle: repo must be like owner/name` |
+| only bundles have `bundle` | `only a "kind": "bundle" lists other plugins in "bundle"` |
+| `icon` is a picture file | `icon must be the path of a .png, .webp or .svg file in the repo` |
+| `look.spacing` and `look.spacings` | `look.spacing must be a number from 0.5 to 2` / `look.spacings: "…" is not a part (…)` |
+| `page.topbar` and `page.icon` | `page.topbar must be true or false` / `page.icon must be an icon name like "radio"` |
+| an extension does something | `an extension needs code ("main"), "strings", "hide", a "theme" or a "look"` |
 | `main` is a .js or .wasm path | `main must be the path of a .wasm or .js file in the repo` |
 | settings, menus, commands, a page, permissions come with code | `settings, menus, commands, a page and permissions need code ("main")` |
 | new parts need a new Glyph | `commands needs Glyph 0.15.4: set "min_app" to "0.15.4" or higher` |
-| permissions are known | `permissions are a list of: playback, library, search, settings, network, audio, lyrics_provider` |
+| permissions are known | `permissions are a list of: playback, library, search, settings, network, audio, lyrics_provider, songs` |
 | hosts are host names | `network takes up to 20 host names like api.example.com or *.example.com` |
 | `network` permission ⇔ hosts | `the network permission and the "network" hosts go together` |
 | text keys | `strings: "…" is not a valid text key` |

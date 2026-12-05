@@ -38,8 +38,9 @@ Not synced: recently played, play counts, lyrics offsets, downloaded files, the
 server address and other device-specific settings, such as shortcuts and your
 music folders.
 
-To find lyrics, the app also asks LyricsPlus directly with the song's title,
-artist, album and length. LyricsPlus is run by other people, not by Glyph.
+To find lyrics, the app also asks LyricsPlus and lrc.red directly with the
+song's title, artist, album, length and ISRC (a public song code). Both are run
+by other people, not by Glyph.
 
 [Local files](using-glyph/local-files.md) are read on your computer only and
 never uploaded. As for any song, their title and artist are used to look up

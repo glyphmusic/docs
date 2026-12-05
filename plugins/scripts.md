@@ -1,5 +1,5 @@
 ---
-description: Write Glyph plugins as plain JavaScript. No compiler, no build step. The glyph object, events, commands, menus, your own page and skip rules, with a full example.
+description: Write Glyph plugins as plain JavaScript. No compiler, no build step. The glyph object, events, commands, menus, your own page, a title bar button, marks on songs and skip rules, with full examples.
 ---
 
 # Scripts
@@ -95,7 +95,8 @@ glyph.onAction("refresh", () => { /* a button in your settings */ });
 glyph.onSetting("enabled", (e) => { /* e.value */ });
 glyph.onMenu("block", (e) => { /* e.song, e.playlist, e.artist or e.album */ });
 glyph.onCommand("sleep", () => { /* quick search or its shortcut */ });
-glyph.onPage((e) => { /* e.action: "open" or a button id, e.row */ });
+glyph.onPage((e) => { /* e.action: "open", a button id or a data-action, e.row */ });
+glyph.onSongs((e) => { /* e.songs: the songs a list shows (permission songs) */ });
 ```
 
 All events and their fields: [API reference › Events](api.md#events).
@@ -156,6 +157,139 @@ glyph.onPage((e) => {
 ```
 
 Call `ui.page` again any time: an open page updates at once.
+
+A page can also show free content with `html` (headings, text, lists, tables
+and buttons). Put `data-action="id"` on a tag and a click on it sends you a
+`page` event with that `action`:
+
+```js
+glyph.ui.page({ html: '<h2>Now</h2><button data-action="refresh">Refresh</button>' });
+glyph.onPage((e) => { if (e.action === "refresh") update(); });
+```
+
+Glyph rewrites the HTML into safe tags first; the list is in
+[API reference › Page HTML](api.md#page-html).
+
+## A button in the title bar
+
+Set `"topbar": true` in [`page`](manifest.md#page) (needs Glyph 0.15.5) and
+your plugin gets a button in the title bar, beside the status marks. It opens
+your page. Show a short status next to it with `glyph.ui.status`:
+
+```js
+glyph.ui.status("Live");                                        // a short text
+glyph.ui.status({ text: "3", icon: "play", color: "accent", tip: "3 songs played" });
+glyph.ui.status(null);                                          // nothing
+```
+
+The text looks like a tag and has up to 24 characters.
+
+### Example: a counter in the title bar
+
+`glyph-plugin.json`:
+
+```json
+{
+  "schema": 3,
+  "id": "play-counter",
+  "name": "Play Counter",
+  "version": "1.0.0",
+  "min_app": "0.15.5",
+  "kind": "plugin",
+  "main": "main.js",
+  "permissions": ["playback"],
+  "page": { "title": "Played", "topbar": true, "icon": "play" }
+}
+```
+
+`main.js`:
+
+```js
+let count = 0;
+
+function show() {
+  glyph.ui.page({
+    title: "Played",
+    html: "<h2>" + count + " songs</h2><button data-action=\"reset\">Start again</button>",
+  });
+}
+
+glyph.on("track", (e) => {
+  if (!e.song) return;
+  count++;
+  glyph.ui.status({ text: String(count), icon: "play", tip: count + " songs played" });
+});
+
+glyph.onPage((e) => {
+  if (e.action === "open") show();
+  if (e.action === "reset") { count = 0; glyph.ui.status(null); show(); }
+});
+```
+
+Every new song adds one to the number beside the button. Click the button to
+open the page, and **Start again** to count from zero.
+
+## Mark songs
+
+With the `songs` permission (needs Glyph 0.15.5) your plugin can read song
+details (`downloaded`, `cover`, `source`, `isrc`, `link`) and change how songs
+look in lists: a badge on the cover, a tag next to the title, your own text, a
+colour, or hide a song.
+
+```js
+const song = glyph.songs.info(ref);              // a song, or null
+glyph.songs.mark(ref, { tag: "Mine" });          // one song
+glyph.songs.mark([ref1, ref2], { dim: true });   // many songs
+glyph.songs.mark(ref, null);                     // take the mark away
+glyph.songs.clear();                             // all marks and rules
+glyph.onSongs((e) => { /* e.songs: what a list shows now */ });
+```
+
+A **rule** marks every song that fits, now and later. You need no event for
+it:
+
+```js
+glyph.songs.rules([
+  { when: { explicit: true }, deco: { dim: true } },
+  { when: { artists: ["Some Artist"], max_s: 60 }, deco: { hide: true } },
+]);
+```
+
+All decoration fields and rule parts: [API reference › Mark
+songs](api.md#mark-songs--songs).
+
+### Example: a "Saved" badge on downloaded songs
+
+`glyph-plugin.json`:
+
+```json
+{
+  "schema": 3,
+  "id": "saved-badge",
+  "name": "Saved Badge",
+  "version": "1.0.0",
+  "min_app": "0.15.5",
+  "kind": "plugin",
+  "main": "main.js",
+  "permissions": ["songs"]
+}
+```
+
+`main.js`:
+
+```js
+glyph.songs.rules([
+  {
+    when: { downloaded: true },
+    deco: { badge: { text: "Saved", icon: "download", at: "top-left" } },
+  },
+]);
+```
+
+That is all. Every downloaded song gets a **Saved** badge on its cover, in
+every list.
+Styling the badge more (`color`, `background`), or adding HTML, is in the
+API reference.
 
 ## Skip rules
 

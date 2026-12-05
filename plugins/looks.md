@@ -37,7 +37,8 @@ Every field is described in the [manifest reference](manifest.md#look).
 
 Set [`min_app`](manifest.md#min_app) to the newest version your look needs:
 `0.12.11` for a look at all, `0.13.6` if it uses `app_icon`, an own font file,
-`mono`, `home`, `sidebar`, `tabs`, `sidebar_position` or `splash`. An older
+`mono`, `home`, `sidebar`, `tabs`, `sidebar_position` or `splash`, and `0.15.5`
+if it uses `spacing` or `spacings`. An older
 Glyph ignores parts it doesn't know and would install the plugin without
 them, so the index check refuses a lower `min_app`.
 
@@ -223,6 +224,31 @@ dialogs, toasts) and `player` (player bar, mini player, Now Playing). Parts
 not named follow `radius`. Glyph 0.14.0 or newer; older versions ignore
 `radii` and use `radius` only.
 
+## Space
+
+`spacing` scales all the space in the interface: padding, margins and gaps.
+`1` is Glyph's, `0.5` is tight (half the space), `2` is airy (twice the
+space). Sizes of text, covers and icons stay as they are. It works like
+`radius`.
+
+`spacings` sets single parts on their own, with the same `0.5` to `2` scale,
+like `radii`:
+
+```json
+"spacing": 0.9,
+"spacings": { "rows": 0.6, "sidebar": 1.3 }
+```
+
+Parts: `page`, `rows` (song and list rows), `grids` (shelves and tiles),
+`cards`, `sidebar`, `player` (player bar, mini player, Now Playing), `menus`
+(menus, tooltips), `dialogs` (sheets, dialogs, toasts), `buttons`, `fields`
+and `settings`. Parts not named follow `spacing`. A part name Glyph does not
+know makes the plugin need a newer Glyph.
+
+Your own style sheet is not scaled. It can read the factor as
+`var(--space-k)` (on `:root`): `padding: calc(12px * var(--space-k))`.
+Glyph 0.15.5 or newer.
+
 ## Icons
 
 `icons` replaces Glyph's icons by name: `"heart": "icons/heart.svg"`. Glyph
@@ -272,6 +298,16 @@ Glyph's own class names can change in any version. These stay:
 | `[data-part="mini-bar"]` | the small player above the tabs (phones) |
 | `[data-part="now-playing"]` | the full-screen player (phones) |
 | `[data-part="list-glow"]` | the colour wash at the top of playlists, albums and mixes (`display: none` takes it away) |
+| `[data-part="plugin-page"]` | a plugin's own page (the `ui.page` content) |
+| `[data-part="plugin-topbar"]` | a plugin's title bar button, with its status |
+| `[data-part="song-deco-cover"]` | what a plugin puts on a cover: the badge and its HTML |
+| `[data-part="song-deco-title"]` | what a plugin puts next to a title: the tag, its own title text and HTML |
+| `[data-part="song-deco-row"]` | what a plugin puts on a song row: its HTML |
+
+The last three are made by plugins with the `songs` permission (see
+[Mark songs](api.md#mark-songs--songs)). A plugin that is both a look and a
+script can style its own marks with the CSS classes it sets (`class` in a
+decoration) in its style sheet.
 
 ### Variables
 
@@ -288,6 +324,7 @@ Set them on `:root`. The most useful ones:
 | `--danger`, `--ok`, `--warn` | red, green, yellow |
 | `--radius` | corner radius |
 | `--gap` | space between panels |
+| `--space-k` | the factor of `spacing` (1 = Glyph's) |
 | `--page-x`, `--page-top` | page margins |
 | `--titlebar-h`, `--player-h` | heights of the titlebar and the player bar |
 | `--xs`, `--sm`, `--md`, `--lg` | text sizes |

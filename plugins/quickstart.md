@@ -130,7 +130,9 @@ the new version for everyone who has your theme, unless they turned off
 ## Next
 
 Want more than colours? [Extensions](extensions.md) rename texts, add
-settings and song menu entries, and run code.
+settings and song menu entries, and run code. A plugin with `"kind": "plugin"`
+can bring your colours, a look and code in one manifest, and a bundle installs
+several plugins together (see [Manifest reference](manifest.md#kind)).
 
 
 - Get your theme under **Listed**: [Publish and update](publishing.md#get-listed)

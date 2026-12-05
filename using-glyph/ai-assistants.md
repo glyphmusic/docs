@@ -20,7 +20,7 @@ apply:
 
 | Area | Read | Write |
 | --- | --- | --- |
-| Playback and search | what plays, the queue, recent songs, online/network devices, lyrics, search, recommendations, new releases, similar artists, albums, the Jam | play, pause, skip, seek, volume, shuffle, repeat, edit queue, start radio, sleep timer, switch or play on another device, play an album, start, join or leave a Jam, open a page in Glyph, mini player, rename a device |
+| Playback and search | what plays, the queue, recent songs, online/network devices, lyrics, search, recommendations, new releases, similar artists, albums, the Jam | play, pause, skip, seek, volume, shuffle, repeat, edit queue, start radio, sleep timer, switch or play on another device, play an album, start, join or leave a Jam, open a page in Glyph, mini player, rename a device, write lyrics |
 | Playlists and likes | your playlists, followed artists, liked songs, saved albums, hidden artists, downloads | create, rename, delete and edit playlists (order, description, cover, copy, merge, remove doubles), like/unlike songs, follow/unfollow artists, save albums, hide artists, clear the history, download (also on another device), delete downloads, make share links |
 | Settings | your Glyph settings, equalizer presets and how much space Glyph uses | change those settings, save or delete equalizer presets, clear the cache |
 | Listening statistics | your statistics (when they are on) | – |
@@ -45,6 +45,7 @@ What an assistant can do, by area. It only sees the tools you allow.
 * `get_recommendations`, `new_releases`, `similar_artists`, `get_album`: find music.
 * `list_devices`, `play_on_device`, `select_device`, `rename_device`: your devices.
 * `jam_status`, `jam_start`, `jam_join`, `jam_stop`, `jam_invite_link`: the [Jam](jam.md).
+* `set_lyrics`: writes the lyrics of a song (plain, or timed per line or per word). They stay that song's lyrics and show right away. `get_lyrics` with `timed` gives the timed lyrics and the song length.
 * `open_page`: opens a page in Glyph (home, search, library, a playlist, an artist, an album, a profile, settings). `mini_player`: shows or hides the mini player.
 
 **Playlists and likes**

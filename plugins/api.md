@@ -59,6 +59,7 @@ the permission. Unknown functions answer `unknown function <name>`.
 | `network` | `net.fetch` to the hosts in the manifest's `network` list |
 | `audio` | `audio.spectrum`, `audio.equalizer`, `audio.set_equalizer` |
 | `lyrics_provider` | `lyrics.publish` |
+| `songs` | `songs.*` (song details, marks and rules for songs in lists), the `songs_shown` event. Needs `"min_app": "0.15.5"`. |
 
 ## Songs
 
@@ -72,9 +73,19 @@ Functions and events describe songs like this:
   "album": "Album",
   "duration_s": 213,
   "explicit": false,
-  "liked": true
+  "liked": true,
+  "downloaded": true,
+  "cover": "https://…/cover.jpg",
+  "source": "YouTube",
+  "isrc": "USRC17607839",
+  "link": "https://…"
 }
 ```
+
+`downloaded` is `true` when the song is saved on this device. `downloading` is
+there only while it downloads: a number from 0 to 1, or `null` while the size
+is not known yet. `cover`, `source`, `isrc` and `link` are empty when Glyph
+does not know them. These fields need Glyph 0.15.5.
 
 `ref` (source and id; treat it as an opaque string) names the song in later calls (`player.play_song`, `queue.add`,
 `library.add_to_playlist`, …). Any song an answer or event mentioned can be
@@ -106,8 +117,28 @@ Glyph keeps their values; your code reads and changes them.
 | `ui.open_artist` | `name` | `null`. Opens the artist's page. |
 | `ui.open_url` | `url` (https) | `null`. Glyph asks the user first, naming your plugin and the site; the link opens only if they say yes. |
 | `ui.copy` | `text` (up to 10 000 characters) | `null`. Puts the text on the clipboard and shows a short note. |
-| `ui.page` | `title`, `text`, `empty`, `rows` (500 at most) | `null`. Fills your own page (manifest `page`). Each row: `id`, `title`, `subtitle`, `value`, `actions` (4 at most, `[{ "id", "label" }]`). Plain text only. Pressing a button sends a `page` event. |
+| `ui.page` | `title`, `text`, `empty`, `rows` (500 at most), `html` (64 KB at most) | `null`. Fills your own page (manifest `page`). Each row: `id`, `title`, `subtitle`, `value`, `actions` (4 at most, `[{ "id", "label" }]`). Rows are plain text. `html` adds free content, see [Page HTML](#page-html). Pressing a button sends a `page` event. |
 | `ui.open_page` | – | `null`. Opens your own page. |
+| `ui.status` | `text`, or `{ "text", "icon", "color", "tip" }`; `null` or empty clears it | `null`. Sets what shows beside your title bar button: `text` looks like a tag (24 characters at most), `icon` is a Glyph icon name, `color` is `#rgb`, `#rrggbb`, `#rrggbbaa` or `"accent"`, `tip` (200 characters) shows on hover. Needs `"page": { "topbar": true }` in the manifest. |
+
+### Page HTML
+
+`ui.page` can show free content with `html`, for example
+`"<h2>Now</h2><button data-action=\"refresh\">Refresh</button>"`. Glyph does
+not use your HTML as it is. It reads it and writes it out again with safe
+tags only (see [Song HTML](#song-html) for the idea). A page may use:
+
+- the song tags: `span`, `div`, `b`, `i`, `u`, `s`, `em`, `strong`, `small`,
+  `mark`, `sup`, `sub`, `br`, `img`
+- and more: `p`, `h1` to `h4`, `ul`, `ol`, `li`, `hr`, `blockquote`, `code`, `pre`,
+  `table`, `thead`, `tbody`, `tr`, `th`, `td`, `section`, `header`, `footer`,
+  `button`
+
+Attributes are the same as in song HTML, plus `data-action="id"` on any tag
+(`a-z`, `0-9`, `_` and `-`). Clicking that tag sends your plugin a `page`
+event: `{ "type": "page", "action": "id", "row": "" }`. At most 64 KB. Anything
+not allowed (a `<script>`, a link, an `onclick`) is an error that `ui.page`
+returns to your code.
 
 ## Storage and timers
 
@@ -186,7 +217,7 @@ values that belong to one device.
 | --- | --- |
 | `general` | `language` ("" = system, "en", "de", …) |
 | `providers` | `enabled`, `priority`, `youtube_daily_searches` |
-| `visuals` | `intensity`, `music_reactivity`, `ascii_covers`, `startup_animation`, `ascii_effects`, `theme` ("ember", "plugin:<id>", …), `throttle_unfocused` |
+| `visuals` | `intensity`, `music_reactivity`, `ascii_covers`, `startup_animation`, `ascii_effects`, `theme` ("ember", "plugin:<id>", …), `throttle_unfocused`, `inline_tips` (true: setting explanations show as small text under the label on desktop too, instead of an (i) you hover) |
 | `audio` | `crossfade_s`, `quality`, `download_quality`, `level`, `normalize`, `hide_explicit`, `eq_enabled`, `eq_preset`, `eq_gains` (10 values, -12 to 12 dB) |
 | `playback`, `player`, `lists`, `stats`, `integrations`, `updates` | as in a settings file |
 | `eq_presets` | the user's own equalizer presets |
@@ -221,6 +252,78 @@ policy cannot be changed by plugins.
 - Requests come from the user's device with the user agent
   `Glyph/<version> (plugin)`; no cookies are kept.
 
+## Mark songs · `songs`
+
+Plugins with the `songs` permission can read the details of songs in Glyph's
+lists and change how songs look there: a badge on the cover, a tag next to the
+title, their own text, a colour, or hide the song. Needs `"min_app": "0.15.5"`.
+
+| Function | Arguments | Answer |
+| --- | --- | --- |
+| `songs.info` | `ref`, or `refs` (a list, 500 at most) | for `ref`: the [song](#songs), or `null` when Glyph does not know it; for `refs`: `{ "songs": [song or null] }`. Glyph knows the songs it showed or played lately. |
+| `songs.shown` | – | `{ "songs": [song] }`: the songs Glyph showed last |
+| `songs.mark` | `ref` or `refs`, and `deco` | `null`. Puts a [decoration](#decorations) on those songs. `deco: null` takes it away again. Up to 5000 marked songs per plugin. |
+| `songs.rules` | `rules`: `[{ "when", "deco" }]` (50 at most), or `null` to clear them | `null`. Marks every song that fits a rule, now and later. |
+| `songs.clear` | – | `null`. Removes all your marks and rules. |
+
+In a script: `glyph.songs.info(ref)`, `glyph.songs.mark([ref1, ref2], deco)`,
+`glyph.songs.rules([…])` and `glyph.onSongs(f)`.
+
+Glyph tells you which songs are on screen with the `songs_shown` event
+(see [Events](#events)). Marks stay until your plugin stops; marks for songs
+that are not on screen yet wait until they show up.
+
+### Rules
+
+A rule is `{ "when": {…}, "deco": {…} }`. Every part of `when` you give must
+fit for the rule to apply. Words and names are compared without caring about
+upper and lower case.
+
+| `when` | Fits a song that … |
+| --- | --- |
+| `downloaded`, `liked`, `explicit`, `playing` (true or false) | is, or is not, downloaded, liked, explicit, playing now |
+| `artists` (a list, 500 at most) | is by one of these artists |
+| `words` (100 at most) | has one of these words in its title |
+| `albums` (200 at most) | is on one of these albums |
+| `refs` (5000 at most) | is one of these songs |
+| `min_s`, `max_s` (seconds, up to 86 400) | is at least / at most this long |
+
+### Decorations
+
+`deco` is an object with any of these. Anything else is an error.
+
+| Field | Does |
+| --- | --- |
+| `badge` | a mark on the cover: a text of up to 12 characters, or `{ "text", "icon", "color", "background", "at" }`. `at` is `top-left`, `top-right` (default), `bottom-left` or `bottom-right`. |
+| `tag` | a mark next to the title: a text of up to 24 characters, or `{ "text", "icon", "color", "background" }` |
+| `title`, `subtitle` | shown instead of the title, or instead of the artist line (200 characters at most) |
+| `dim` | `true` fades the row |
+| `hide` | `true` leaves the song out of lists |
+| `tint` | a colour: a thin line on the left of the row |
+| `class` | up to 10 CSS class names (`a-z`, `0-9`, `_`, `-`) for your plugin's style sheet |
+| `html` | `{ "cover", "row", "title" }`: small pieces of HTML (4000 characters each), see [Song HTML](#song-html) |
+
+Colours are `#rgb`, `#rrggbb`, `#rrggbbaa` or `"accent"` (Glyph's accent).
+Icons are Glyph icon names, or ones your look adds with `look.icons`. A badge or
+tag needs a text or an icon.
+
+### Song HTML
+
+HTML in a decoration (and on a page) is never used as written. Glyph reads it
+and writes it out again, with these safe tags only: `span`, `div`, `b`, `i`,
+`u`, `s`, `em`, `strong`, `small`, `mark`, `sup`, `sub`, `br`, `img`.
+
+| Attribute | Rule |
+| --- | --- |
+| `class`, `title` | as in a decoration; `title` and `alt` up to 200 characters |
+| `style` | at most 500 characters, with no `url()`, `@`, braces or escapes |
+| `img`: `src` | must be one of your look's `assets` (a picture) |
+| `img`: `alt`, `width`, `height` | `width` and `height` up to 512 |
+
+Anything else (another tag, `onclick`, a link, a picture from the web) is an
+error returned to your code. The HTML is drawn inside a box that is clipped, so
+it cannot cover anything outside the cover or the row.
+
 ## Events
 
 Every event has a `type`:
@@ -239,7 +342,8 @@ Every event has a `type`:
 | `like` | `song`, `liked` | a song was liked or unliked · `library` |
 | `menu` | `id`, `menu`, and `song`, `playlist` (`{ "id", "name" }`), `artist` (`{ "name" }`) or `album` (`{ "title", "artist" }`) | the user picked one of your menu entries |
 | `command` | `id` | the user ran one of your commands (quick search or its shortcut) |
-| `page` | `action` (`"open"` or a button id), `row` | your page was opened, or a button on it pressed |
+| `page` | `action` (`"open"`, a button id, or the `data-action` of a tag in your page HTML), `row` (empty for `data-action`) | your page was opened, or a button or tag on it pressed |
+| `songs_shown` | `songs` (up to 200) | a list shows songs · `songs` |
 | `timer` | `id` | a timer is due |
 
 New event types may come with new Glyph versions; ignore types you don't

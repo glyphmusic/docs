@@ -99,6 +99,31 @@ plugin with the `library` and `network` permissions could send your playlists
 to its host, which is exactly what its warning says. You install at your own
 risk.
 
+## Marking songs and drawing HTML
+
+The `songs` permission lets a plugin read details of songs Glyph shows (title,
+artist, album, length, whether it is liked or downloaded, cover address,
+source, ISRC, link) and change how songs look in lists. The install warning
+names it ("Read song details (downloaded, liked, cover) and change how songs look in lists"). Rules:
+
+- **HTML is rewritten, never passed on.** Glyph reads the HTML of a song mark or
+  a plugin page into a short list of safe tags (`span`, `div`, `b`, `i`, …),
+  and writes it out again. A `<script>`, a link, an `onclick` or any other tag
+  or attribute is refused, and the plugin gets an error.
+- **Styles are checked.** An inline `style` is at most 500 characters and may
+  not use `url()`, `@`, braces or escapes. A picture in the HTML must be one of the
+  plugin's own look files, so nothing loads from the web.
+- **Clipped.** Plugin HTML is drawn in a box that is cut off at its edge. It
+  cannot cover the player, a menu, a dialog or anything outside the cover or the
+  row it belongs to. Plugin page HTML stays inside the plugin's page.
+- **Limits.** Up to 5000 marked songs and 50 rules per plugin, 4000 characters
+  of HTML per piece, 64 KB for a page. A page button sends the plugin an event,
+  nothing else.
+- **Bundles show everything.** The install warning of a bundle lists the code
+  and the permissions of every plugin it brings. Each of them has its own
+  checks, code from repositories nobody checked is still refused, and removing
+  the bundle removes only the plugins it installed.
+
 ## What your installs reveal
 
 - Loading the catalog talks to GitHub only (`raw.githubusercontent.com`,

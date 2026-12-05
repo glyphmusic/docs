@@ -15,7 +15,8 @@ A theme changes colours. An **extension** can change almost everything else:
 | add sections to Glyph's settings pages, after a row of your choice | `settings` (page `playback`, `appearance`, …) | yes |
 | add entries to the song, playlist, artist and album menus | `menus` | yes |
 | add commands to the quick search (Ctrl+K), with a keyboard shortcut | `commands` | yes |
-| add its own page in the sidebar | `page` | yes |
+| add its own page in the sidebar, with free HTML on it | `page` | yes |
+| add a button to the title bar, with a short status next to it | `page.topbar` and `ui.status` | yes |
 | skip songs by artist, words, length or explicit | `player.skip` (permission `playback`) | yes |
 | sort, clean up and reorder playlists | permission `library` | yes |
 | control playback and the queue, see what plays | permission `playback` | yes |
@@ -25,8 +26,15 @@ A theme changes colours. An **extension** can change almost everything else:
 | talk to web services | permission `network` + `network` hosts | yes |
 | read the spectrum and change the local equalizer | permission `audio` | yes |
 | supply lyrics for the current song | permission `lyrics_provider` | yes |
+| read song details (like downloaded) and mark songs in lists: badges, tags, own text, colours, HTML | permission `songs` | yes |
 | ask for the user's own service keys | secret text rows; [setup guide](services.md) | yes |
 | show toasts, open an artist or a search, keep its own data, set timers, copy text, open a link (after the user says yes) | always | yes |
+
+An extension has `"kind": "extension"` and `"schema": 2`. With `"kind": "plugin"`
+and `"schema": 3` (Glyph 0.15.5) it works the same, and it can also hold a
+look, an own `icon` and the `songs` permission. `"kind": "bundle"` lists other
+plugins that are installed together. Both are in the [manifest
+reference](manifest.md#kind).
 
 Code is either a **script** or a **WebAssembly module**. Both run on
 Windows, macOS, Linux and Android, in the same sandbox, with the same API.
