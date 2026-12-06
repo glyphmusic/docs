@@ -301,7 +301,7 @@ colours. All fields are optional, but give at least one.
 | `radii` | corner roundness of single parts, like `radius`: `covers`, `buttons`, `fields`, `cards`, `menus`, `dialogs`, `player`. Parts not named follow `radius`. Glyph 0.14.0 or newer. |
 | `spacing` | space between and inside things: `0.5` (tight) over `1` (Glyph's) to `2` (airy). It scales all padding, margins and gaps. Glyph 0.15.5 or newer. |
 | `spacings` | space of single parts, like `spacing` (each 0.5 to 2): `page`, `rows`, `grids`, `cards`, `sidebar`, `player`, `menus`, `dialogs`, `buttons`, `fields`, `settings`. Parts not named follow `spacing`. A part Glyph does not know needs a newer Glyph. Glyph 0.15.5 or newer. |
-| `backgrounds` | up to 8 pictures (`.png`, `.jpg`, `.webp`, at most 8 MB each), paths in the repository. They show up in **Settings › Appearance › Background picture**. |
+| `backgrounds` | up to 8 backgrounds (`.png`, `.jpg`, `.webp`, `.gif`, `.mp4`, `.webm`, at most 8 MB each), paths in the repository. They show up in **Settings › Appearance › Background**. |
 | `css` | path of a style sheet (`.css`, at most 128 KB) for the whole interface. |
 | `assets` | up to 40 files the style sheet may use with `url()`: fonts (`.woff2`, `.woff`, `.ttf`, `.otf`) and pictures (`.png`, `.jpg`, `.webp`, `.gif`, `.svg`), at most 2 MB each. |
 | `icons` | Glyph icons to replace, up to 400: `{"heart": "icons/heart.svg"}`. Each `.svg` at most 32 KB. |

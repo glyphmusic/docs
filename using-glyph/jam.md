@@ -48,7 +48,8 @@ With **Let people in by hand** on, new people wait until you click
 
 You can also remove someone (the **×** next to their name). They cannot join
 this Jam again, not even after changing their @handle. **End Jam** ends it
-for everyone; a Jam also ends by itself after 12 hours.
+for everyone; a Jam also ends by itself after 10 minutes with no host connected
+(and no takeover), or after 12 hours at most.
 
 ## Join a Jam
 
@@ -96,8 +97,10 @@ do.
 * **Host gone.** When the host's Glyph does not answer for a while, the Jam
   shows **Host offline**. After two minutes the guest who joined first takes
   over (then the next one, if they are gone too); the old host comes back as
-  a guest. On phones Glyph keeps running in the background, so a host who
-  just locks the phone stays the host.
+  a guest. If nobody takes over and the host stays disconnected for 10 minutes,
+  the Jam ends. Anyone whose app stays disconnected for 10 minutes leaves the
+  Jam automatically (and can rejoin later). On phones Glyph keeps running in
+  the background, so a host who just locks the phone stays the host.
 
 ## Good to know
 

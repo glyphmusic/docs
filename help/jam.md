@@ -26,8 +26,9 @@ Server** first.
 
 ### "This Jam has ended."
 
-The host clicked **End Jam**, started a new Jam (which ends the old one), or the
-Jam ran for 12 hours. Ask the host for the new link.
+The host clicked **End Jam**, started a new Jam (which ends the old one), stayed
+disconnected for 10 minutes without anyone taking over, or the Jam ran for 12
+hours. Ask the host for the new link.
 
 ### "This Jam is full."
 
@@ -41,8 +42,10 @@ ask them in your chat. You can close the panel meanwhile.
 
 ### "You are no longer in this Jam."
 
-The host removed you. You cannot join this Jam again, also not with another
-@handle; the host has to start a new one.
+Either your app was closed or disconnected for 10 minutes (you left
+automatically and can join again), or the host removed you (in which case you
+cannot join this Jam again, also not with another @handle; the host has to start
+a new one).
 
 ### "This server does not support Jam yet."
 

@@ -5,12 +5,13 @@ description: Synced lyrics that follow each word, choosing another version, fixi
 # Lyrics
 
 Synced lyrics come from LRCLIB, lrc.red and LyricsPlus (versions from Apple
-Music, Musixmatch and Spotify). Apple Music lyrics come first when there are
-some, then other word-synced lyrics, then lyrics with only line times. The
-current line stays in the middle of the view and lights up as it is sung. When
-a version has a time for each word (*word-synced*), each word lights up on its
-own; when it only knows when each line starts, the whole line lights up at
-once.
+Music, Musixmatch and Spotify). Glyph loads all lyric sources in parallel when
+a song loads and always prefers a word-synced source (Apple Music word-synced
+first, then any other word-synced source), followed by line-synced lyrics and
+plain text. The current line stays in the middle of the view and lights up as
+it is sung. When a version has a time for each word (*word-synced*), each word
+lights up on its own; when it only knows when each line starts, the whole line
+lights up at once.
 
 The lyrics options (the source button above the lyrics) show where the lyrics
 come from and whether they are *word-synced*, *synced* or *plain text*.
@@ -19,8 +20,8 @@ come from and whether they are *word-synced*, *synced* or *plain text*.
 
 Open the lyrics options and pick another **version**. Glyph lists every
 candidate it finds, word-synced, synced and plain, and remembers your choice
-for that song. Glyph saves the versions it finds, so the list opens at once;
-it looks them up again in the background once a day (not under Data Saver).
+for that song. Because all lyric sources are loaded when the song loads, the
+list is ready right away and refreshed once a day.
 
 ## Timing
 
