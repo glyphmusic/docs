@@ -148,7 +148,8 @@ link) does this:
    `plugins.skip_install_warning = true` in the settings file; it applies to
    plugins without code only. Updates of a plugin you already have don't ask
    again, unless they want new permissions or hosts: then the warning lists
-   just those.
+   just those. Plugins from the `glyphmusic` organisation are Glyph's own and
+   skip this step (see [Trust and safety](security.md)).
 2. **Checks again.** The listing must still be valid (see above).
 3. **Same id from another repository?** If `<data>/plugins/<id>/origin.json`
    names a different repository, the install is refused ("another plugin

@@ -41,7 +41,7 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | POST | `/v1/cover` | track → `{ url, album }` (cover URL from allowed image hosts plus cached album name) |
 | POST | `/v1/cover/img?size=low\|medium\|high` | track → the cover as a JPEG (200, 512 or 1000 px). The server downloads the big picture once, makes all three sizes and keeps them cached; album in `x-glyph-album` |
 | POST | `/v1/youtube/hint` | share a found YouTube video id for a song, so other apps find it faster (`youtube_hints`) |
-| POST | `/v1/match/alternatives` | other versions of a song, ranked, with 30-second previews (`wrong_song`) |
+| POST | `/v1/match/alternatives` | other versions of a song, ranked, with streamable audio URLs (`wrong_song`) |
 | POST | `/v1/match/report` | report the right version; the shared match only changes once enough listeners agree (`wrong_song`) |
 | GET | `/v1/video/search` | music videos for a song (`video`) |
 | GET | `/v1/video/resolve` | a video stream in a chosen quality, 720p by default (`video`) |

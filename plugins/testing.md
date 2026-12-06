@@ -159,6 +159,55 @@ A broken one lists every problem and exits with code 1:
 
 All messages are explained in the [manifest reference](manifest.md#rules).
 
+### Screenshots and a searchable API
+
+Glyph answers this itself over MCP. Connect an assistant to the app
+(Settings › Integrations › AI assistants) and it gets:
+
+- `plugin_api_search`: everything a plugin can use or change. Manifest
+  fields, permissions, functions, events, look parts, style sheet hooks and
+  variables, icon names, Glyph's text keys and these docs.
+- `check_own_plugin` and `install_own_plugin`: check and install the plugin.
+- `screenshot`: a picture of Glyph as it shows now, after opening any page
+  or the plugin's own pages (`plugin`, `plugin_settings`, `plugin_options`).
+  Plugin code runs in the app, so code is tested too.
+
+They need nothing but Glyph. The
+[template](https://github.com/glyphmusic/plugin-template)'s `AGENTS.md`
+walks an AI assistant through the whole loop.
+
+Two scripts do the same without the app, in the browser demo or in CI. Both
+need Node.js 22 and nothing else.
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/glyphmusic/plugins/main/scripts/api.mjs
+curl -fsSLO https://raw.githubusercontent.com/glyphmusic/plugins/main/scripts/preview.mjs
+node api.mjs spacing                  # everything about spacing
+node api.mjs toast --kind function    # the function, its arguments and permission
+node api.mjs "liked songs" --kind text   # Glyph's text keys for strings and hide
+node preview.mjs                      # PNGs of this plugin inside Glyph, in ./preview
+```
+
+`preview.mjs` opens the plugin in Glyph's demo app in a headless Chrome,
+Edge or Chromium and saves the home page, a list, the player, the plugin's
+settings and its own page, at computer and phone size. It needs the demo app
+running (`npm --prefix glyph-ui run dev` in a clone of
+[glyphmusic/apps](https://github.com/glyphmusic/apps), or `--app <url>`).
+The plugin's code does not run in the demo, so test code in Glyph itself.
+
+For AI assistants without the app there is also `mcp.mjs`, an MCP server
+with the same three tools (`search_plugin_api`, `validate_plugin`,
+`preview_plugin`, which sends the screenshots back as images). Put it next to
+the other scripts and add it to the assistant, started in the plugin's
+folder:
+
+```sh
+claude mcp add glyph-plugin -- node mcp.mjs --apps path/to/glyph-apps
+```
+
+With `--apps` (a clone of glyphmusic/apps, after `npm ci` in its `glyph-ui`)
+it starts the demo app by itself when it is not running.
+
 ## 3. Let GitHub check every push
 
 The [template](https://github.com/glyphmusic/plugin-template) includes

@@ -47,7 +47,7 @@ hold):
 | Volume | choose the audio output, mono / stereo / spatial, MPD |
 | Mini player | open it as a card or as a bar |
 
-Right-clicking an entry in the sidebar lets you pin it or hide it.
+Right-clicking an entry in the sidebar lets you pin it or hide it. Right-clicking empty space in the Library, Now Playing, the queue or a playlist/album view (or the **Library** / **Now Playing** sidebar icons) opens quick actions for that view.
 
 ## Languages
 

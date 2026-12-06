@@ -24,7 +24,7 @@ apply:
 | Playlists and likes | your playlists, followed artists, liked songs, saved albums, hidden artists, downloads | create, rename, delete and edit playlists (order, description, cover, copy, merge, remove doubles), like/unlike songs, follow/unfollow artists, save albums, hide artists, clear the history, download (also on another device), delete downloads, make share links |
 | Settings | your Glyph settings, equalizer presets and how much space Glyph uses | change those settings, save or delete equalizer presets, clear the cache |
 | Listening statistics | your statistics (when they are on) | – |
-| Plugins *(desktop)* | installed plugins, their settings and catalog details | switch plugins on or off, change their settings, and check (`check_own_plugin`) and install (`install_own_plugin`) your own local plugins; this needs plugin access on |
+| Plugins *(desktop)* | installed plugins, their settings and catalog details | switch plugins on or off, change their settings, check (`check_own_plugin`) and install (`install_own_plugin`) your own local plugins, and take a picture of the app (`screenshot`); this needs plugin access on |
 
 New installs start with *Write* for playback and search and for settings, *Read*
 for playlists and likes, and *None* for statistics and plugins. Assistants only
@@ -63,7 +63,7 @@ What an assistant can do, by area. It only sees the tools you allow.
 * `list_eq_presets`, `save_eq_preset`, `delete_eq_preset`: your own equalizer presets.
 * `storage_info` and `clear_cache`: space Glyph uses; clearing never touches downloads.
 
-**Listening statistics**: `listening_stats`. **Plugins**: `list_plugins`, `browse_plugins`, `install_plugin`, `check_own_plugin`, `install_own_plugin`, `uninstall_plugin`, `enable_plugin`.
+**Listening statistics**: `listening_stats`. **Plugins**: `list_plugins`, `browse_plugins`, `install_plugin`, `check_own_plugin`, `install_own_plugin`, `uninstall_plugin`, `enable_plugin`. **Making a plugin**: `screenshot` gives a picture of Glyph as it shows now, after opening any page or the plugin's own page, its card or its settings.
 
 ### Settings an assistant can change
 
@@ -88,9 +88,12 @@ and plugin updates stay on the device that answers (`get_settings` lists them
 under `this_device`). Device settings (output device, volume, download folder,
 cache size, server address, shortcuts) and API keys are never shown or changed.
 
-Two tools are always there: `docs_search` and `docs_read` look things up in
-these docs (through the [docs MCP server](../getting-started/ask-an-ai.md)), so
-an assistant can explain how something in Glyph works. They read nothing of
+Three tools are always there, whatever the settings say. `plugin_api_search`
+searches everything a plugin can use or change: manifest fields, permissions,
+functions, events, look parts, style sheet hooks and variables, icon names,
+Glyph's text keys and these docs. `docs_search` and `docs_read` look things up
+in these docs (through the [docs MCP server](../getting-started/ask-an-ai.md)),
+so an assistant can explain how something in Glyph works. They read nothing of
 yours.
 
 ## On this computer

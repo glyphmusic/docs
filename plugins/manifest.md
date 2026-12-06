@@ -346,7 +346,8 @@ Glyph downloads it from the same commit as the manifest and stores it as
 ### `permissions`
 
 What the code may use, from `playback`, `library`, `search`, `settings`,
-`network`, `audio`, `lyrics_provider`, `songs` (needs `"min_app": "0.15.5"`).
+`network`, `audio`, `lyrics_provider`, `songs` (needs `"min_app": "0.15.5"`),
+`downloads` (save songs for offline listening, needs `"min_app": "0.16.1"`).
 Each one is listed in the install warning. A permission Glyph does
 not know yet makes the plugin **Needs a newer Glyph**. The functions behind
 each permission are in the [API reference](api.md#permissions).
@@ -415,6 +416,20 @@ button on it is pressed. Needs `"min_app": "0.15.4"`.
 "page": { "title": "Saved", "topbar": true, "icon": "download" }
 ```
 
+### `slots`
+
+Places where your code shows its own HTML, each in a locked box: up to 8, each
+`{ "id", "place", "title" }`, one per place. `place` is `home.top`,
+`home.bottom`, `sidebar`, `player`, `now_playing`, `search`, `library`, `page`
+(needs a `page`) or `settings`. `title` (optional, 40 characters) says what the
+slot is. Your code fills a slot with `glyph.slot(id, html)` and gets a `slot`
+event when something in it is pressed. Needs code and `"min_app": "0.16.1"`.
+All about them: [Slots](slots.md).
+
+```json
+"slots": [{ "id": "save", "place": "player", "title": "Save for offline" }]
+```
+
 ## Rules
 
 The complete list, with the message `validate.mjs` and the index CI print:
@@ -447,9 +462,10 @@ The complete list, with the message `validate.mjs` and the index CI print:
 | `page.topbar` and `page.icon` | `page.topbar must be true or false` / `page.icon must be an icon name like "radio"` |
 | an extension does something | `an extension needs code ("main"), "strings", "hide", a "theme" or a "look"` |
 | `main` is a .js or .wasm path | `main must be the path of a .wasm or .js file in the repo` |
-| settings, menus, commands, a page, permissions come with code | `settings, menus, commands, a page and permissions need code ("main")` |
+| settings, menus, commands, a page, slots, permissions come with code | `settings, menus, commands, a page, slots and permissions need code ("main")` |
+| slots | `slots: a list of at most 8` / `slots: id "…" must be 1-40 of a-z, 0-9, _ and -` / `slots.…: place must be one of home.top, …` / `slots: one slot per place (…)` / `slots.…: is on the plugin's page, which needs a "page"` |
 | new parts need a new Glyph | `commands needs Glyph 0.15.4: set "min_app" to "0.15.4" or higher` |
-| permissions are known | `permissions are a list of: playback, library, search, settings, network, audio, lyrics_provider, songs` |
+| permissions are known | `permissions are a list of: playback, library, search, settings, network, audio, lyrics_provider, songs, downloads` |
 | hosts are host names | `network takes up to 20 host names like api.example.com or *.example.com` |
 | `network` permission ⇔ hosts | `the network permission and the "network" hosts go together` |
 | text keys | `strings: "…" is not a valid text key` |

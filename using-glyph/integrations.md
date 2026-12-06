@@ -20,9 +20,13 @@ While Glyph is in the background, the window title follows the playing song.
 ## Discord
 
 **Settings › Integrations › Discord Rich Presence** shows the song, artist,
-album and cover in your Discord profile. It is off by default. Builds that ship
-their own Discord application need nothing else; otherwise enter an application
-ID from the [Discord Developer Portal](https://discord.com/developers/applications). The
+album and cover in your Discord profile, along with **Listen on Glyph** and
+**Download Glyph** buttons. While you are in a Jam, Discord shows that you are
+in a Jam and how many people are listening; turn on **Share Jam join button** to
+replace **Listen on Glyph** with a **Join Jam** button linking to your active
+Jam. Builds that ship their own Discord application need nothing else;
+otherwise enter an application ID from the
+[Discord Developer Portal](https://discord.com/developers/applications). The
 ID field shows with **Advanced** on.
 
 ## Mini player

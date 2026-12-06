@@ -17,6 +17,18 @@ your own risk.** Glyph says this in three places:
   plugin by someone else?" with **Install anyway** and **Cancel**. **Don't
   show this again** turns it off (setting `plugins.skip_install_warning`).
 
+### Plugins made by Glyph
+
+Plugins whose repository belongs to the `glyphmusic` organisation on GitHub
+are Glyph's own. They show a **By Glyph** chip, install without the warning
+(also when an update asks for more), and their detail view says they are made
+by Glyph instead of the own-risk note. "What it does" still lists everything
+they may do. Glyph decides this from the repository owner only (any case,
+exactly `glyphmusic`, so `glyphmusic-fake` does not count), never from the
+`author` field. Plugins from the plugins folder or a `.zip` are never Glyph's
+own. A bundle installs without the warning only if every plugin it brings is
+Glyph's own too.
+
 ## What "Listed" means, and what it doesn't
 
 | Listed means | Listed does not mean |
@@ -123,6 +135,31 @@ names it ("Read song details (downloaded, liked, cover) and change how songs loo
   and the permissions of every plugin it brings. Each of them has its own
   checks, code from repositories nobody checked is still refused, and removing
   the bundle removes only the plugins it installed.
+
+## Slots: a plugin's own HTML
+
+A plugin can put its own HTML and CSS into fixed places ([slots](slots.md)):
+Home, the sidebar, the player bar, Now Playing, Search, the Library, its own
+page and its settings page. The plugin's details list every slot under *What
+it does*. Each slot is locked:
+
+- **Its own empty origin.** The slot is a sandboxed frame. It can't reach
+  Glyph's page, its storage, cookies, the account or the login, and it can't
+  open windows, leave the frame, follow links or send forms.
+- **No scripts but Glyph's.** Its content policy runs exactly one script:
+  Glyph's small bridge, which reports the content's height and which element
+  with `data-action` was pressed. The plugin's own scripts and `onclick`s
+  never run; `ui.slot` refuses `<script>`, frames, `<meta>`, `<link>`, `<base>`,
+  forms and `javascript:` outright.
+- **No network.** Pictures and fonts must be inside the HTML (`data:`). The
+  content policy blocks every other address, so a slot can't send anything
+  anywhere.
+- **Messages only.** A press reaches the plugin as a `slot` event with the
+  action and the values of the slot's own fields, nothing else. What happens
+  then is up to the plugin's code, inside its permissions.
+- **Sized and placed by Glyph.** A slot is as tall as its content up to a
+  limit per place (56 pixels in the player bar), so it cannot cover the
+  player, a menu or a dialog.
 
 ## What your installs reveal
 

@@ -47,6 +47,7 @@
   * [Manifest reference](plugins/manifest.md)
   * [Designing a theme](plugins/themes.md)
   * [Looks: restyle the whole interface](plugins/looks.md)
+  * [Slots: your own HTML in Glyph](plugins/slots.md)
   * [Test your plugin](plugins/testing.md)
   * [Publish and update](plugins/publishing.md)
   * [Troubleshooting](plugins/troubleshooting.md)

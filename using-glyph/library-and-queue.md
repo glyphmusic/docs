@@ -11,7 +11,12 @@ and downloads. Everything can be pinned to the sidebar; right-click a sidebar
 entry to hide it again.
 
 **Filter library…** at the top finds a list by name. The sort button orders
-the lists: **Pinned first** (default), **A–Z** or **Most songs**.
+the lists: **Pinned first** (default), **A–Z** or **Most songs**. Right-click
+anywhere on empty space in the Library (or on the **Library** icon in the
+sidebar) for quick actions: create a playlist or folder, sort, filter, or jump
+to local files, transfer music, your taste profile and stats. Inside a folder,
+right-clicking lets you play it, create a playlist directly inside it, or
+rename and delete the folder.
 
 **Local files** (button at the top of the Library) plays music files from
 folders on your computer. See [Local files](local-files.md).
@@ -62,7 +67,10 @@ The queue has three parts:
 | Up next | songs you added with *Play next* or *Add to queue*; they always come first |
 | Next from: *playlist* | the rest of the list you started |
 
-Click any song in the queue to continue from there, or drag a song to move it. **Save queue as playlist**
+Click any song in the queue to continue from there, drag a song to move it, or
+right-click any song (including *Now playing*) for its song menu. Right-click
+empty space in the queue to save it as a playlist, toggle shuffle or radio, or
+clear it. **Save queue as playlist**
 (the button at the top of the queue) makes a new playlist from it. When the queue ends, radio
 can continue with similar songs (needs a Last.fm key on the server or in your
 settings), or [Glyph Drift](taste.md#glyph-drift-beta) if you turned it on (with **Advanced** on). They are based on the last few songs, join the end of the queue (so
@@ -85,7 +93,7 @@ Liked Songs** empties it after asking you first.
 
 If a song plays or downloads the wrong version (a cover, a live take, another
 song), open its menu and pick **Not the right one?**. Glyph shows other
-versions: listen to a 30-second preview, refine the search (for example
+versions: play and scrub the full song, refine the search (for example
 *official audio* or *acoustic*) and press **Use & download**. If you have not downloaded the song, the button says
 **Use this version** and only saves the choice. Your choice is saved with your
 account and used on all your devices. A song you had downloaded is downloaded

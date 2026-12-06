@@ -97,6 +97,7 @@ glyph.onMenu("block", (e) => { /* e.song, e.playlist, e.artist or e.album */ });
 glyph.onCommand("sleep", () => { /* quick search or its shortcut */ });
 glyph.onPage((e) => { /* e.action: "open", a button id or a data-action, e.row */ });
 glyph.onSongs((e) => { /* e.songs: the songs a list shows (permission songs) */ });
+glyph.onSlot("save", (e) => { /* e.action, e.value, e.values: a press in your slot */ });
 ```
 
 All events and their fields: [API reference › Events](api.md#events).
@@ -307,6 +308,33 @@ glyph.player.skip(null); // no more rules
 
 Glyph shows a short note naming your plugin each time, and sends you a
 `skipped` event. To stop loops, it skips at most 12 songs in 20 seconds.
+
+## Your own HTML in Glyph (slots)
+
+Declare [slots](slots.md) in the manifest, then fill them. Buttons with
+`data-action` send a `slot` event; draw again to answer:
+
+```js
+glyph.slot("save", '<button class="accent" data-action="save">Save offline</button>');
+glyph.onSlot("save", (e) => { if (e.action === "save") glyph.library.download(); });
+glyph.slot("save", null); // empty it
+```
+
+## More app actions
+
+Since Glyph 0.16.1 a plugin can also run these, each behind its permission:
+
+```js
+glyph.ui.search("daft punk", { filter: "artists" });        // search; run: false only fills the field
+glyph.ui.navigate("library");                                // or "playlist", { id }, "queue", "lyrics", …
+glyph.queue.play_next(["ref1", "ref2"]);                     // playback: right after this song
+glyph.player.radio();                                        // playback: radio from this song ({ artist } or { playlist })
+glyph.library.download({ playlist: "p_123" });               // downloads: save a playlist (no argument: this song)
+```
+
+Settings that change how Glyph searches and plays are in `settings.set`
+(permission `settings`). Account, keys, tokens and server calls are never
+available to plugins.
 
 ## Links and the clipboard
 

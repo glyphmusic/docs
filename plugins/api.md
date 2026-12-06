@@ -60,6 +60,7 @@ the permission. Unknown functions answer `unknown function <name>`.
 | `audio` | `audio.spectrum`, `audio.equalizer`, `audio.set_equalizer` |
 | `lyrics_provider` | `lyrics.publish` |
 | `songs` | `songs.*` (song details, marks and rules for songs in lists), the `songs_shown` event. Needs `"min_app": "0.15.5"`. |
+| `downloads` | `library.download` (save songs and playlists for offline listening). Needs `"min_app": "0.16.1"`. |
 
 ## Songs
 
@@ -113,7 +114,9 @@ Glyph keeps their values; your code reads and changes them.
 | `ui.update` | `id` and any of `label`, `desc`, `status`, `hidden`, `disabled`, `options` | `null`. Changes how a row looks until the plugin restarts. `status` is a second line under the label; `value` updates a progress row (0-1); credential controls cannot be patched; `options` replaces a select's options (`[{ "value", "label" }]`). |
 | `ui.toast` | `text` (up to 200 characters), `error` (bool) | `null`. Shows `<plugin name>: text`. |
 | `ui.open` | – | `null`. Opens your plugin's settings page. |
-| `ui.search` | `query` | `null`. Runs a search in Glyph, as if typed. |
+| `ui.search` | `query`, `filter` ("all", "tracks", "albums", "artists"), `run` (bool, default `true`) | `null`. Runs a search in Glyph, as if typed, and picks the filter. With `run: false` it only fills the search field. `filter` and `run` need Glyph 0.16.1. |
+| `ui.navigate` | `to`: "home", "search", "library", "now_playing", "queue", "lyrics", "stats", "releases", "liked", "recent", "downloads" or "playlist" (with `id`, one of the user's playlists) | `null`. Opens that page in Glyph. Needs Glyph 0.16.1. |
+| `ui.slot` | `id` (one of your `slots`), `html` (64 KB at most; `null` empties it) | `null`. Shows your HTML in that slot, in a locked box. See [Slots](slots.md). Needs Glyph 0.16.1. |
 | `ui.open_artist` | `name` | `null`. Opens the artist's page. |
 | `ui.open_url` | `url` (https) | `null`. Glyph asks the user first, naming your plugin and the site; the link opens only if they say yes. |
 | `ui.copy` | `text` (up to 10 000 characters) | `null`. Puts the text on the clipboard and shows a short note. |
@@ -175,6 +178,8 @@ Storage is a JSON object per plugin, kept in `<data>/plugins/<id>/storage.json`
 | `queue.add` | `ref` or `query`, `next` (bool: play next instead of last) | `{ "queued": song, "next" }` |
 | `queue.remove` | `index` | removes one upcoming song, zero-based |
 | `queue.move` | `from`, `to` | reorders upcoming songs, zero-based |
+| `queue.play_next` | `ref` or `refs` (100 at most); none: the playing song | `{ "added" }`. Puts the songs right after the playing one, without searching. Needs Glyph 0.16.1. |
+| `player.radio` | `ref` (none: the playing song), or `artist` (a name), or `playlist` (one of the user's playlist ids) | `null`. Starts a radio of similar songs, like Glyph's own *Start radio*. Needs Glyph 0.16.1. |
 | `player.skip` | `rules`: `{ "artists": [name], "words": [text], "refs": [ref], "min_s", "max_s", "explicit" }`, or `null` to clear | `null`. Glyph skips matching songs by itself as they come up and shows a short note naming your plugin. Rules stay until the plugin stops; also allowed during a Jam, but only act outside one. |
 
 ## Search · `search`
@@ -198,6 +203,12 @@ Storage is a JSON object per plugin, kept in `<data>/plugins/<id>/storage.json`
 | `library.move_in_playlist` | `id`, `from`, `to` | moves one song, zero-based; own playlists only |
 | `library.dedupe_playlist` | `id` | `{ "removed" }`. Removes songs that are in the playlist twice. |
 | `library.sort_playlist` | `id`, `by` ("title", "artist", "album", "duration", "added"), `desc` (bool) | sorts the playlist; own playlists only |
+
+## Downloads · `downloads`
+
+| Function | Arguments | Answer |
+| --- | --- | --- |
+| `library.download` | `ref` or `refs` (500 at most), or `playlist` (one of the user's playlist ids); none: the playing song | `{ "started" }`: how many songs started saving (songs already saved are skipped). Saves them for offline listening, like the user's own *Download*; the downloads show in Glyph as usual and the user can cancel them. Needs Glyph 0.16.1. |
 | `library.like` / `library.unlike` | `ref` (default: the current song) | `{ "song", "liked" }` |
 | `lyrics.get` | – | `{ "title", "artist", "source", "lyrics" }` of the current song |
 | `stats.get` | `range` ("this_month", "last_month", "year", "all") | `{ "minutes", "plays", "skips", "top_artists": [{ "artist", "minutes", "plays" }], "top_songs": [{ "title", "artist", "minutes", "plays" }] }`; an error while statistics are off |
@@ -344,6 +355,7 @@ Every event has a `type`:
 | `command` | `id` | the user ran one of your commands (quick search or its shortcut) |
 | `page` | `action` (`"open"`, a button id, or the `data-action` of a tag in your page HTML), `row` (empty for `data-action`) | your page was opened, or a button or tag on it pressed |
 | `songs_shown` | `songs` (up to 200) | a list shows songs · `songs` |
+| `slot` | `id`, `action`, `value`, `values` | the user pressed an element with `data-action` in one of your [slots](slots.md) |
 | `timer` | `id` | a timer is due |
 
 New event types may come with new Glyph versions; ignore types you don't

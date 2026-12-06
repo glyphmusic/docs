@@ -17,10 +17,12 @@ The switch above the lyrics picks the view:
 | Video | the song's music video, see [Music videos](#music-videos) |
 | Zen | only the big cover and the player bar: no sidebar, no search bar, no lyrics |
 
-**Zen mode** also starts with `Z` or the expand button (two arrows) under the
-cover.
-`Esc`, `Z` or the button in the top right corner end it. Leaving Now Playing
-ends it too.
+Choose **Zen** in the same view switch. Press `Z` to open it directly; choose
+another view to leave it. `Esc` also closes Zen mode. Leaving Now Playing ends
+it too. Right-click empty space in Now Playing (including Zen mode) or the
+**Now Playing** icon in the sidebar to switch views, toggle the moving cover
+background, open the sleep timer, queue or mini player, or act on the playing
+song; right-click the cover or title for the full song menu.
 
 **Hide the lyrics** with `Ctrl+L` while Now Playing is open. Glyph keeps that
 choice after a restart; **Settings › Playback › Player › Lyrics in Now
@@ -52,7 +54,7 @@ and two more:
   button shows a ring, then a pink check. `Ctrl+D` does the same while no
   text field is focused. Hide the button under **Settings › Playback › Player › Download
   button in Now Playing**.
-* **Zen mode** (two arrows).
+* **Zen mode** is also available in the Now Playing view switch.
 
 ## Mouse wheel on the player bar
 

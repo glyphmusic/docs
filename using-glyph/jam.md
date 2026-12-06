@@ -105,7 +105,9 @@ do.
   (see [Play on speakers and TVs](devices.md)); there it keeps in step by
   jumping, not by tempo.
 * With Discord Rich Presence on (see [Integrations](integrations.md)), Discord
-  shows that you listen in a Jam and how many are in it.
+  shows that you are in a Jam and how many are in it. Turn on **Share Jam join
+  button** under **Settings › Integrations › Discord** to let others join from
+  your Discord profile.
 * Profile pictures show when people have one (see
   [Accounts, sync and stats](accounts.md)).
 * Up to 20 people and 200 queued songs per Jam.
