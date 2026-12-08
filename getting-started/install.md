@@ -14,11 +14,15 @@ or listen straight in your browser at **[glyph.my/web](https://glyph.my/web)**.
 | Windows x64 | `glyph-<version>-windows-x64-setup.exe` | `glyph-<version>-x86_64-pc-windows-msvc.zip` |
 | macOS Apple silicon | `glyph-<version>-macos-arm64.dmg` | `glyph-<version>-aarch64-apple-darwin.tar.gz` |
 | macOS Intel | `glyph-<version>-macos-x64.dmg` | `glyph-<version>-x86_64-apple-darwin.tar.gz` |
-| Linux x64 | `glyph-<version>-linux-x64.deb` / `.rpm` | `glyph-<version>-x86_64-unknown-linux-gnu.tar.gz` |
-| Linux arm64 | `glyph-<version>-linux-arm64.deb` / `.rpm` | `glyph-<version>-aarch64-unknown-linux-gnu.tar.gz` |
+| Linux x64 | `glyph-<version>-linux-x64.deb` / `.rpm` / `.AppImage` | `glyph-<version>-x86_64-unknown-linux-gnu.tar.gz` |
+| Linux arm64 | `glyph-<version>-linux-arm64.deb` / `.rpm` / `.AppImage` | `glyph-<version>-aarch64-unknown-linux-gnu.tar.gz` |
 | Android (preview) | `glyph-<version>-android.apk` | |
 | Wear OS (preview) | `glyph-<version>-wearos.apk` | |
 | Google Play bundles | `glyph-<version>-play-aab.zip` (signed phone and watch `.aab` files) | |
+
+On Linux, the `.AppImage` needs no install: make it executable
+(`chmod +x glyph-<version>-linux-x64.AppImage`) and start it. It adds Glyph to
+your app launcher on the first start and updates itself in place.
 
 Every release lists the SHA-256 of each file in `SHA256SUMS.txt` along with its
 signature in `SHA256SUMS.txt.minisig`.
@@ -70,7 +74,7 @@ The desktop and Android apps check GitHub for new versions and can install them 
 (**Settings › About**). They install only releases signed with the Glyph
 release key ([Signed releases](../help/install-and-updates.md#signed-releases)).
 The **Latest** channel on the same page gets every new version first; **Stable** gets tested ones. If you installed Glyph with a
-package manager, update it there instead.
+package manager or Flatpak, update it there instead.
 
 ## Build from source
 
