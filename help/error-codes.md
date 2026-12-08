@@ -4,7 +4,7 @@ description: Reference directory of all Glyph error codes (GX-AREA-NNN), what th
 
 # Error codes
 
-Every error shown in Glyph Music and Glyph Browser carries a short code in the form `GX-AREA-NNN` (shown in lowercase inside the apps, for example `gx-play-012` or `gx-brw-001`). Click the code to copy it, or click **Help** to jump straight to its entry on [errors.glyph.my](https://errors.glyph.my) or below.
+Every error shown in Glyph carries a short code in the form `GX-AREA-NNN` (shown in lowercase inside the app, for example `gx-play-012`). Click the code in Glyph to copy it, or click **Help** to jump straight to its entry below.
 
 You can also review recent local errors anytime under **Settings › About › Recent errors**. Codes are never reused; retired codes stay listed as no longer used.
 
@@ -31,11 +31,11 @@ You can also review recent local errors anytime under **Settings › About › R
 | `GX-FS` | [Local Files & Storage](#fs-local-files-storage) | [Local files](../using-glyph/local-files.md) | Disk access, permissions, local audio files, and cache storage. |
 | `GX-MOB` | [Android & Wear OS](#mob-android-wear-os) | [Android app](../using-glyph/mobile.md) | Android native bridge, WebView, background service, Keystore, and Wear OS. |
 | `GX-WEB` | [Web Player](#web-web-player) | [Web player](../using-glyph/web-player.md) | Browser playback restrictions, web client errors, and web-only limits. |
-| `GX-BRW` | [Glyph Browser](#brw-glyph-browser) | [Glyph Browser](../browser/troubleshooting.md) | Tab navigation, address checks, Glyph Music handoff, Glyph ID bridge, and bookmark sync. |
 | `GX-MCP` | [AI Assistants (MCP)](#mcp-ai-assistants-mcp) | [AI assistants (MCP)](../using-glyph/ai-assistants.md) | Model Context Protocol local server, cloud relay, OAuth, and tool execution. |
 | `GX-SRV` | [Server](#srv-server) | [Your own server help](server.md) | HTTP API, storage, proxy streaming, and operator policy errors returned by a Glyph server. |
 | `GX-CMP` | [Companion](#cmp-companion) | [YouTube companion](../self-hosting/companion.md) | Glyph Companion resolver container, r-dlp auto-updates, and internal proxy routes. |
 | `GX-RDLP` | [r-dlp Resolver](#rdlp-r-dlp-resolver) | [r-dlp](../components/r-dlp.md) | YouTube direct-stream resolver CLI and JSON-lines worker errors. |
+| `GX-BRW` | [Glyph Browser](#brw-glyph-browser) | — | Tab navigation, address checks, Glyph Music handoff, Glyph ID bridge, and bookmark sync. |
 
 ## PLAY — Playback & Audio
 
@@ -1851,60 +1851,6 @@ Related guide: [Web player](../using-glyph/web-player.md) · Agent endpoints: [e
 - **What you can do:** Allow clipboard access in browser site permissions or copy the text manually.
 - **When to open an issue:** No issue needed.
 
-## BRW - Glyph Browser
-
-Tab navigation, address checks, Glyph Music handoff, Glyph ID bridge, and bookmark sync.
-
-Related guide: [Glyph Browser troubleshooting](../browser/troubleshooting.md) · Agent endpoints: [errors.glyph.my/area/brw.md](https://errors.glyph.my/area/brw.md) · [JSON](https://errors.glyph.my/area/brw.json)
-
-### GX-BRW-001
-
-**Page failed to load**
-
-- **What happened:** Glyph Browser could not create or navigate the webview for the requested page.
-- **What you can do:** Check your internet connection and reload the tab. On desktop, make sure your system WebView runtime (WebView2 on Windows or WebKitGTK on Linux) is installed and up to date.
-- **When to open an issue:** Open an issue if every website fails to load while other browsers work normally.
-
-### GX-BRW-002
-
-**Invalid or blocked address**
-
-- **What happened:** The address could not be opened because its URL scheme is unsupported, malformed, or blocked by browser safety checks.
-- **What you can do:** Check the spelling of the address or start it with https://. Use glyph://settings for built-in browser settings.
-- **When to open an issue:** Open an issue if a valid https:// website or glyph://settings link is rejected.
-
-### GX-BRW-003
-
-**Glyph Music handoff failed**
-
-- **What happened:** Glyph Browser could not reach the local Glyph Music app on loopback port 47613 or launch it via the glyph:// handler.
-- **What you can do:** Install or open Glyph Music on this device, then try sending the link or search again. You can also check connection status under glyph://settings/music.
-- **When to open an issue:** Open an issue if Glyph Music is open and running on the same device yet handoff always fails.
-
-### GX-BRW-004
-
-**Glyph ID server unreachable or bridge rejected**
-
-- **What happened:** The browser's Glyph API bridge could not reach your configured Glyph server, or the server URL was rejected.
-- **What you can do:** Check your internet connection and verify the server address under glyph://settings/id (official server: https://glyph.my).
-- **When to open an issue:** Open an issue if https://glyph.my is online in a tab while the Glyph ID panel cannot reach it.
-
-### GX-BRW-005
-
-**Bookmark sync failed**
-
-- **What happened:** Glyph Browser could not pull or push your bookmarks with your Glyph ID account.
-- **What you can do:** Check that you are signed in and online, then press Sync now under glyph://settings/id. Local bookmarks stay saved on this device.
-- **When to open an issue:** Open an issue if bookmark sync fails repeatedly while your Glyph ID session is active and online.
-
-### GX-BRW-006
-
-**Pairing code expired or rejected**
-
-- **What happened:** The Glyph ID pairing code expired before approval, was typed incorrectly, or could not be approved because of a device limit.
-- **What you can do:** Start a new pairing code in glyph://settings/id and approve it within a few minutes from Glyph Music or id.glyph.my. Remove an unused device if you hit the device limit.
-- **When to open an issue:** Open an issue if a freshly generated pairing code is rejected immediately.
-
 ## MCP — AI Assistants (MCP)
 
 Model Context Protocol local server, cloud relay, OAuth, and tool execution.
@@ -2384,3 +2330,55 @@ Related guide: [r-dlp](../components/r-dlp.md) · Agent endpoints: [errors.glyph
 - **What happened:** r-dlp encountered an internal lock or state error.
 - **What you can do:** Restart Glyph or the Companion service.
 - **When to open an issue:** Open an issue in glyphmusic/r-dlp with the details.
+
+## BRW — Glyph Browser
+
+Tab navigation, address checks, Glyph Music handoff, Glyph ID bridge, and bookmark sync.
+
+### GX-BRW-001
+
+**Page failed to load**
+
+- **What happened:** Glyph Browser could not create or navigate the webview for the requested page.
+- **What you can do:** Check your internet connection and reload the tab. On desktop, make sure your system WebView runtime (WebView2 on Windows or WebKitGTK on Linux) is installed and up to date.
+- **When to open an issue:** Open an issue if every website fails to load while other browsers work normally.
+
+### GX-BRW-002
+
+**Invalid or blocked address**
+
+- **What happened:** The address could not be opened because its URL scheme is unsupported, malformed, or blocked by browser safety checks.
+- **What you can do:** Check the spelling of the address or start it with https://. Use glyph://settings for built-in browser settings.
+- **When to open an issue:** Open an issue if a valid https:// website or glyph://settings link is rejected.
+
+### GX-BRW-003
+
+**Glyph Music handoff failed**
+
+- **What happened:** Glyph Browser could not reach the local Glyph Music app on loopback port 47613 or launch it via the glyph:// handler.
+- **What you can do:** Install or open Glyph Music on this device, then try sending the link or search again. You can also check connection status under glyph://settings/music.
+- **When to open an issue:** Open an issue if Glyph Music is open and running on the same device yet handoff always fails.
+
+### GX-BRW-004
+
+**Glyph ID server unreachable or bridge rejected**
+
+- **What happened:** The browser's Glyph API bridge could not reach your configured Glyph server, or the server URL was rejected.
+- **What you can do:** Check your internet connection and verify the server address under glyph://settings/id (official server: https://glyph.my).
+- **When to open an issue:** Open an issue if https://glyph.my is online in a tab while the Glyph ID panel cannot reach it.
+
+### GX-BRW-005
+
+**Bookmark sync failed**
+
+- **What happened:** Glyph Browser could not pull or push your bookmarks with your Glyph ID account.
+- **What you can do:** Check that you are signed in and online, then press Sync now under glyph://settings/id. Local bookmarks stay saved on this device.
+- **When to open an issue:** Open an issue if bookmark sync fails repeatedly while your Glyph ID session is active and online.
+
+### GX-BRW-006
+
+**Pairing code expired or rejected**
+
+- **What happened:** The Glyph ID pairing code expired before approval, was typed incorrectly, or could not be approved because of a device limit.
+- **What you can do:** Start a new pairing code in glyph://settings/id and approve it within a few minutes from Glyph Music or id.glyph.my. Remove an unused device if you hit the device limit.
+- **When to open an issue:** Open an issue if a freshly generated pairing code is rejected immediately.
