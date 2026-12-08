@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Glyph Browser and Glyph ID have their own sections: browsing, tabs and the start page, Glyph ID and bookmark sync, Glyph Music handoff, the browser settings reference and troubleshooting (with the `GX-BRW-*` codes); account management on `id.glyph.my` and Sign in with Glyph (OAuth 2.1). Self-hosting has a *Subdomains and routing* page.
+- Settings reference follows the new settings groups (Preferences, Account & connections, Library & data, Application) and has a Status section; the background picture blur starts at 40 % (Appearance, config file, where the `bg_dim` example is fixed too).
 - Plugins › Test your plugin: *Screenshots and a searchable API* (Glyph's own MCP server has `plugin_api_search` and `screenshot` now, so an assistant can search everything a plugin can use and look at what it made inside the real app; `preview.mjs` and `api.mjs` do the same without the app, in the demo app and in CI, and `mcp.mjs` offers both and the validator as MCP tools), for people and AI assistants. Using Glyph › AI assistants lists the two new tools.
 - Docs review: options that need the **Advanced** switch are marked on their pages; corrected the direct mode address (`server_url = "off"`), the *Playback & search* names, the Glyph Drift path, Wear OS and Google Play bundles (install page), the Taste file and time-of-day taste, the Listening now and top songs cards, profile badges and follows, the companion's HTTP/2 tunnel and hourly updater, and the new server routes and the `accounts badges` command.
 

@@ -34,6 +34,21 @@
 * [Settings reference](using-glyph/settings-reference.md)
 * [Settings file](using-glyph/config-file.md)
 
+## Glyph Browser
+
+* [Overview](browser/README.md)
+  * [Browsing, tabs and start page](browser/browsing-and-tabs.md)
+  * [Glyph ID and bookmark sync](browser/glyph-id-and-sync.md)
+  * [Glyph Music handoff](browser/music-handoff.md)
+  * [Settings reference (glyph://settings)](browser/settings.md)
+  * [Troubleshooting and error codes](browser/troubleshooting.md)
+
+## Glyph ID
+
+* [Overview](glyph-id/README.md)
+  * [Account management (id.glyph.my)](glyph-id/account-management.md)
+  * [Sign in with Glyph (OAuth 2.1)](glyph-id/oauth.md)
+
 ## Make plugins
 
 * [Overview](plugins/README.md)
@@ -73,6 +88,7 @@
 * [YouTube companion](self-hosting/companion.md)
 * [Sources and API keys](self-hosting/providers-and-keys.md)
 * [Accounts on your server](self-hosting/accounts.md)
+* [Subdomains and routing](self-hosting/subdomains.md)
 * [Limits and protection](self-hosting/limits.md)
 * [CLI reference](self-hosting/cli.md)
 * [API reference](self-hosting/api.md)

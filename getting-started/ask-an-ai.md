@@ -25,7 +25,7 @@ https://docs.glyph.my/mcp
 | `list_docs` | lists every page with a one-line description |
 | `lookup_error` | looks up one or more Glyph error codes (e.g. `GX-PLAY-012` or `gx-sync-003`) with cause, fix and docs link |
 | `search_errors` | searches Glyph's error codes by symptom, keywords or area |
-| `list_error_areas` | lists all 21 error code areas or every code inside one area |
+| `list_error_areas` | lists all 22 error code areas (including `BRW` for Glyph Browser) or every code inside one area |
 
 The server reads the same pages as this site, so answers follow the docs within
 about a minute of a change. Every Glyph server offers it too, at `/docs/mcp`.
@@ -78,7 +78,8 @@ https://errors.glyph.my/mcp
 
 Every Glyph server also exposes it at `/errors/mcp`. It serves `lookup_error`,
 `search_errors` and `list_error_areas` directly from the compiled catalog with
-no external requests.
+no external requests. Neither `docs.glyph.my` nor `errors.glyph.my` advertises
+account OAuth metadata, so MCP clients connect with zero authentication.
 
 ## Inside Glyph's own MCP server
 

@@ -23,7 +23,7 @@ apply:
 | Playback and search | what plays, the queue, recent songs, online/network devices, lyrics, search, recommendations, new releases, similar artists, albums, the Jam | play, pause, skip, seek, volume, shuffle, repeat, edit queue, start radio, sleep timer, switch or play on another device, play an album, start, join or leave a Jam, open a page in Glyph, mini player, rename a device, write lyrics |
 | Playlists and likes | your playlists, followed artists, liked songs, saved albums, hidden artists, downloads | create, rename, delete and edit playlists (order, description, cover, copy, merge, remove doubles), like/unlike songs, follow/unfollow artists, save albums, hide artists, clear the history, download (also on another device), delete downloads, make share links |
 | Settings | your Glyph settings, equalizer presets and how much space Glyph uses | change those settings, save or delete equalizer presets, clear the cache |
-| Listening statistics | your statistics (when they are on) | – |
+| Listening statistics | your statistics (when they are on) | - |
 | Plugins *(desktop)* | installed plugins, their settings and catalog details | switch plugins on or off, change their settings, check (`check_own_plugin`) and install (`install_own_plugin`) your own local plugins, and take a picture of the app (`screenshot`); this needs plugin access on |
 
 New installs start with *Write* for playback and search and for settings, *Read*
@@ -122,15 +122,15 @@ the server*. You need to be signed in, and Glyph (the desktop app or the
 [web player](web-player.md)) must be open.
 
 1. Add the server's MCP address (shown in the settings, e.g.
-   `https://api.example.com/mcp`) to your assistant.
-2. The assistant opens the server's sign-in page (or `/web#mcp-connect=` when
-   using the web player). Enter your handle.
-3. Glyph shows the assistant's name and a code. If the code matches the page,
-   click **Allow**.
+   `https://api.glyph.my/mcp`) to your assistant.
+2. The assistant opens the OAuth consent page. Click **Approve in Glyph ID**
+   (`https://id.glyph.my/#oauth=<id>`), use **Or approve in Glyph Web**
+   (`/web/#mcp-connect=<id>`), or enter your `@handle` to confirm on a signed-in device.
+3. Verify that the shown code matches the consent page, then click **Allow**.
 
-You can also create named server tokens and manage **active MCP sessions** on
-the same settings page: see every connected assistant, rename a session or
-revoke its access at any time.
+You can also toggle server-relayed MCP access, create named manual bearer tokens,
+and rename or revoke **active MCP sessions** either in Glyph's settings or anytime
+at **[id.glyph.my](https://id.glyph.my)** (see [Glyph ID: Account management](../glyph-id/account-management.md) and [Sign in with Glyph (OAuth 2.1)](../glyph-id/oauth.md)).
 
 In this mode the access choices (none, read, read and change) are saved on
 the server, so they are the same on all your devices, the phone app included.
@@ -144,4 +144,4 @@ Server owners can turn this off with `glyph remote mcp off`.
 
 ## Related error codes
 
-See [Error codes — AI Assistants (MCP)](../help/error-codes.md#mcp-ai-assistants-mcp) (`GX-MCP-*`), including [`gx-mcp-001`](../help/error-codes.md#gx-mcp-001) (origin not allowed), [`gx-mcp-002`](../help/error-codes.md#gx-mcp-002) (invalid bearer token), [`gx-mcp-006`](../help/error-codes.md#gx-mcp-006) (tool permission denied), [`gx-mcp-007`](../help/error-codes.md#gx-mcp-007) (relay timeout), and [`gx-mcp-010`](../help/error-codes.md#gx-mcp-010) (OAuth error). Machine-readable list: [errors.glyph.my/area/mcp](https://errors.glyph.my/area/mcp).
+See [Error codes: AI Assistants (MCP)](../help/error-codes.md#mcp-ai-assistants-mcp) (`GX-MCP-*`), including [`gx-mcp-001`](../help/error-codes.md#gx-mcp-001) (origin not allowed), [`gx-mcp-002`](../help/error-codes.md#gx-mcp-002) (invalid bearer token), [`gx-mcp-006`](../help/error-codes.md#gx-mcp-006) (tool permission denied), [`gx-mcp-007`](../help/error-codes.md#gx-mcp-007) (relay timeout), and [`gx-mcp-010`](../help/error-codes.md#gx-mcp-010) (OAuth error). Machine-readable list: [errors.glyph.my/area/mcp](https://errors.glyph.my/area/mcp).

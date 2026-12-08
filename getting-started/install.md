@@ -4,8 +4,9 @@ description: Download Glyph for Windows, macOS, Linux or Android, use it in your
 
 # Install
 
-Download the build for your system from the [download page](https://glyph.my/download)
-or from [GitHub releases](https://github.com/glyphmusic/apps/releases/latest),
+Download Glyph Music for your system from **[music.glyph.my/download](https://music.glyph.my/download)**
+(or from [GitHub releases](https://github.com/glyphmusic/apps/releases/latest)),
+download Glyph Browser from **[browser.glyph.my/download](https://browser.glyph.my/download)**,
 or listen straight in your browser at **[glyph.my/web](https://glyph.my/web)**.
 
 | System | Installer / package | Portable archive |
@@ -36,6 +37,13 @@ No install needed: open **[glyph.my/web](https://glyph.my/web)** in any modern
 browser. You can also install it as a web app (PWA) from your browser's address
 bar or menu. See [Web player](../using-glyph/web-player.md) for what works in
 the browser and what requires the desktop or phone app.
+
+## Glyph Browser
+
+Download Glyph Browser for desktop or Android from **[browser.glyph.my/download](https://browser.glyph.my/download)**.
+It connects to your local Glyph Music app for one-click music handoff and supports
+optional Glyph ID sign-in for bookmark sync. See [Glyph Browser](../browser/README.md)
+for setup, shortcuts, and built-in `glyph://settings`.
 
 ## Android (preview)
 

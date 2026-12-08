@@ -24,6 +24,9 @@ it too. Right-click empty space in Now Playing (including Zen mode) or the
 background, open the sleep timer, queue or mini player, or act on the playing
 song; right-click the cover or title for the full song menu.
 
+The **moving cover background** is on by default. Switch it off with the palette
+button at the top or in **Settings › Appearance**.
+
 **Hide the lyrics** with `Ctrl+L` while Now Playing is open. Glyph keeps that
 choice after a restart; **Settings › Playback › Player › Lyrics in Now
 Playing** switches it as well.

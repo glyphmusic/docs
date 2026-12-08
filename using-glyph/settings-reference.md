@@ -14,6 +14,12 @@ marked *device* stay on this computer; the others
 [sync with your account](accounts.md) and travel in
 [shared settings](sharing.md).
 
+The settings sidebar puts the pages in groups: **Overview** on top, then
+*Preferences* (Playback, Equalizer, Appearance, Notifications), *Account &
+connections* (Account, Server, Integrations), *Library & data* (Transfer music,
+Backup & share, Cache & Storage) and *Application* (System, Plugins, Status,
+About). This page follows the same order.
+
 {% hint style="info" %}
 **Advanced switch:** by default Glyph hides pages and options most people rarely
 need (the `Server` page, the `Playback › Sources` tab, the statistics page, and
@@ -132,6 +138,15 @@ More in [Sound](sound.md).
 
 More in [Appearance](appearance.md).
 
+## Notifications
+
+Android only, all *device*. See [Android app](mobile.md#notifications).
+
+| Option | What it does |
+| --- | --- |
+| App updates | Notify when a new version of Glyph is ready to install. |
+| New releases | Notify when an artist you follow puts out a new album, EP or single. |
+
 ## Account
 
 Signed out, this page signs you in or creates an account (browser, password,
@@ -153,25 +168,6 @@ passkey or a pairing code). Signed in, it has four tabs. See
 | API keys | YouTube, Jamendo, SoundCloud, Spotify (ID and secret) and Last.fm keys. Synced end-to-end encrypted. |
 | Transparency | What the server you use can see, and warnings when it tries to read your data. See [Privacy](../privacy.md). |
 
-## System
-
-Desktop only, all *device*.
-
-| Option | What it does |
-| --- | --- |
-| Start with your computer | Opens Glyph when you sign in to the computer. |
-| On autostart | *Window* opens Glyph as usual; *Background* waits in the system tray (macOS: hidden, open it from the Dock). **Advanced.** |
-| Offer copied music links | When you copy a song or playlist link in another app, Glyph asks if it should add it. |
-
-## Notifications
-
-Android only, all *device*. See [Android app](mobile.md#notifications).
-
-| Option | What it does |
-| --- | --- |
-| App updates | Notify when a new version of Glyph is ready to install. |
-| New releases | Notify when an artist you follow puts out a new album, EP or single. |
-
 ## Integrations
 
 | Option | What it does |
@@ -180,33 +176,6 @@ Android only, all *device*. See [Android app](mobile.md#notifications).
 | Share Jam join button | Replaces **Listen on Glyph** with a **Join Jam** button while you are in a Jam. Off by default. |
 | Discord application ID | Your own Discord app, for its name and pictures. **Advanced.** |
 | AI assistants (MCP) | Lets assistants such as Claude control Glyph: *On this computer* or *Through the server*, the address and token, and what they may do. See [AI assistants](ai-assistants.md). *Device* |
-
-## Plugins
-
-All *device*.
-
-| Tab | Options |
-| --- | --- |
-| Installed | Your plugins: switch off, update, remove; *Update automatically*; the plugins folder for plugin makers. On a plugin's page, *Sync across devices* (signed in). |
-| Browse | The catalog: *Listed* plugins and *Community* plugins from GitHub, with details before you install. |
-| One tab per plugin | Settings a plugin adds. |
-
-Plugins are made by other people; installing one is at your own risk. See
-[Plugins](plugins.md).
-
-## Cache & Storage
-
-| Option | What it does |
-| --- | --- |
-| Storage usage | Cache (covers, lyrics, search data, audio stream cache) and downloads, shown apart. *Clear cache* frees the cache and keeps your offline downloads. With **Advanced** on, tick single kinds to clear. |
-| Cache size limit | 250 MB to 10 GB or no limit. Older cache files go first; downloads are never removed automatically. *Device* **Advanced.** |
-| Data saver | Small covers, home feeds at most every 12 hours, slower sync, one download at a time. *Device* |
-| Download folder | Where downloads are saved; *Change…* moves them along, *Default* back to Glyph's folder. *Device* |
-| “Show in folder” after downloads | A button on the message of a finished download. *Device* |
-| Local music folders | Opens [Local files](local-files.md). *Device* |
-| Open cache folder | Shows the folder in your file manager. |
-
-More in [Downloads and audio quality](downloads-and-quality.md).
 
 ## Transfer music
 
@@ -225,6 +194,48 @@ JSON, M3U, XSPF, TXT) or by service. See [Transfer music](transfer-music.md).
 
 API keys, the server address and *device* options are never included. See
 [Sharing](sharing.md).
+
+## Cache & Storage
+
+| Option | What it does |
+| --- | --- |
+| Storage usage | Cache (covers, lyrics, search data, audio stream cache) and downloads, shown apart. *Clear cache* frees the cache and keeps your offline downloads. With **Advanced** on, tick single kinds to clear. |
+| Cache size limit | 250 MB to 10 GB or no limit. Older cache files go first; downloads are never removed automatically. *Device* **Advanced.** |
+| Data saver | Small covers, home feeds at most every 12 hours, slower sync, one download at a time. *Device* |
+| Download folder | Where downloads are saved; *Change…* moves them along, *Default* back to Glyph's folder. *Device* |
+| “Show in folder” after downloads | A button on the message of a finished download. *Device* |
+| Local music folders | Opens [Local files](local-files.md). *Device* |
+| Open cache folder | Shows the folder in your file manager. |
+
+More in [Downloads and audio quality](downloads-and-quality.md).
+
+## System
+
+Desktop only, all *device*.
+
+| Option | What it does |
+| --- | --- |
+| Start with your computer | Opens Glyph when you sign in to the computer. |
+| On autostart | *Window* opens Glyph as usual; *Background* waits in the system tray (macOS: hidden, open it from the Dock). **Advanced.** |
+| Offer copied music links | When you copy a song or playlist link in another app, Glyph asks if it should add it. |
+
+## Plugins
+
+All *device*.
+
+| Tab | Options |
+| --- | --- |
+| Installed | Your plugins: switch off, update, remove; *Update automatically*; the plugins folder for plugin makers. On a plugin's page, *Sync across devices* (signed in). |
+| Browse | The catalog: *Listed* plugins and *Community* plugins from GitHub, with details before you install. |
+| One tab per plugin | Settings a plugin adds. |
+
+Plugins are made by other people; installing one is at your own risk. See
+[Plugins](plugins.md).
+
+## Status
+
+Shows whether Glyph works right now: each part of Glyph with its state now
+and over the last 24 hours, and *Open status page* for the full page.
 
 ## About
 

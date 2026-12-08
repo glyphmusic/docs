@@ -43,7 +43,7 @@ Put your own picture behind Glyph instead of the glow:
 - Click a picture to show it, or **Glow** to go back to the glow. Picking a
   glow shape also brings the glow back.
 - **Darken** makes the picture darker so text stays easy to read. **Blur**
-  makes it soft.
+  makes it soft (40 % at the start).
 - Hover a picture and click **×** to remove it. Up to 40 pictures.
 - [Plugins](plugins.md) can bring pictures too; they show the plugin's name
   below them and go away with the plugin.

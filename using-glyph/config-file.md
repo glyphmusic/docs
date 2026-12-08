@@ -32,8 +32,8 @@ solid_color = ""           # hex colour for "solid" background, empty = theme de
 performance_mode = false   # lighter background and effects on this device
 render_mode = "gpu"        # "gpu" or "cpu"
 bg_image = ""              # chosen background picture id, empty = glow
-bg_dim = 0.45              # darken background picture (0.0 .. 1.0)
-bg_blur = 0.0              # blur background picture
+bg_dim = 0.35              # darken background picture (0.0 .. 0.9)
+bg_blur = 0.4              # blur background picture (0.0 .. 1.0)
 
 [notifications]            # Android only
 app_updates = true
@@ -77,6 +77,13 @@ Glyph server): the app asks the sources itself
 with your own API keys. See
 [config.example.toml](https://github.com/glyphmusic/apps/blob/main/config.example.toml)
 for every option.
+
+`service_domain` (empty = `glyph.my`) is the site every link in the app points
+to: About, Support, the download and docs links, share links and the update
+check (`glyph.my/x`, `glyph.my/issues`, `glyph.my/updates/music`, ...). That
+site decides where each link leads, so a link can change without a new app
+version. It is separate from `server_url` and can only be changed in this
+file; the environment variable `GLYPH_SERVICE_DOMAIN` overrides it.
 
 ## Backup and sharing
 

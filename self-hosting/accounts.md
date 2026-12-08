@@ -23,7 +23,7 @@ curl https://api.example.com/v1/health   # "accounts": true
 | --- | --- | --- |
 | `PUBLIC_ORIGIN` | `https://api.example.com` | where the sign-in page is served |
 | `ACCOUNT_RP_ID` | `example.com` | the domain passkeys belong to |
-| `ACCOUNT_EXTRA_ORIGINS` | `android:apk-key-hash:...` | extra WebAuthn origins for mobile apps |
+| `ACCOUNT_EXTRA_ORIGINS` | `https://id.glyph.my,https://music.glyph.my,https://glyph.my` | extra WebAuthn origins for product subdomains and mobile apps (see [Subdomains and routing](subdomains.md)) |
 
 Use a subdomain for the API so the bare domain stays free for a website. Set
 `ACCOUNT_RP_ID` to the bare domain: passkeys then work on every subdomain.

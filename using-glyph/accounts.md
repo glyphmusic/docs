@@ -4,11 +4,9 @@ description: Optional accounts: what syncs between devices, profiles and listeni
 
 # Accounts, sync and stats
 
-An account is optional. With one, your liked songs, playlists, artists, albums,
-searches, downloads list and settings are the same on every device.
+An account ([Glyph ID](../glyph-id/README.md)) is optional. One Glyph ID works across Glyph Music, Glyph Web, and [Glyph Browser](../browser/README.md), and you can manage your handle, devices, passkeys, recovery codes, connected OAuth apps, and AI assistants anytime at **[id.glyph.my](https://id.glyph.my)**. With an account, your liked songs, playlists, artists, albums, searches, downloads list, settings, and Glyph Browser bookmarks stay in sync across your devices.
 
-* Sign in under **Settings › Account** with a password, a passkey or a code from
-  a device that is already signed in. On a server other than the official one
+* Sign in under **Settings › Account** (or `glyph://settings/id` in Glyph Browser) with a password, a passkey, or a pairing code approved from a device that is already signed in or at **[id.glyph.my](https://id.glyph.my)**. On a server other than the official one
   you sign in in the app; that server's own sign-in page opens only after a
   warning, because a modified server could read your password there.
 * Your library, settings and API keys sync **end-to-end encrypted**: only your
@@ -20,9 +18,11 @@ searches, downloads list and settings are the same on every device.
   to change that.
 * How many devices may be signed in is decided by the server owner.
 * Listening history, recommendations and stats belong to the account too. If
-  you used Glyph without an account first, signing in asks whether to **merge**
-  that data into the account or use only the account's data. The local data
-  stays on the computer either way.
+  you used Glyph without an account first and no other account has been on this
+  device before, signing in merges that data automatically; if another account
+  was already used on this device, it asks whether to **merge** it into the
+  account or use only the account's data. The local data stays on the computer
+  either way.
 * **Sign out** switches back to the library you had without an account.
   Nothing is deleted: downloads and the account's data are still there when
   you sign in again.

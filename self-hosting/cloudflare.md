@@ -33,7 +33,8 @@ glyph deploy
 * `set` / `unset` change values in `wrangler.json`; `glyph deploy` applies them.
 * `secret` stores a key in Cloudflare without echo; it applies at once.
 * `domain` serves the Worker on your own domain (its zone must be on your
-  account) and sets `PUBLIC_ORIGIN`.
+  account) and sets `PUBLIC_ORIGIN`. For multi-subdomain layouts (`music.*`,
+  `browser.*`, `id.*`, `docs.*`, `errors.*`), see [Subdomains and routing](subdomains.md).
 
 {% hint style="warning" %}
 Passkeys are bound to `PUBLIC_ORIGIN`. Pick your final domain before people
