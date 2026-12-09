@@ -97,9 +97,9 @@ extra step.
 
 Common codes on Cloudflare deployments:
 
-* [`gx-net-007`](../help/error-codes.md#gx-net-007) — Worker daily edge quota exceeded (app falls back locally)
-* [`gx-srv-013`](../help/error-codes.md#gx-srv-013) — D1/R2 account storage error
-* [`gx-srv-018`](../help/error-codes.md#gx-srv-018) — WebSocket upgrade required for live Jam / Connect
-* [`gx-cmp-006`](../help/error-codes.md#gx-cmp-006) — Companion import or YouTube helper unreachable
+* [`gx-net-007`](../help/error-codes.md#gx-net-007): Worker daily edge quota exceeded (app falls back locally)
+* [`gx-srv-013`](../help/error-codes.md#gx-srv-013): D1/R2 account storage error
+* [`gx-srv-018`](../help/error-codes.md#gx-srv-018): WebSocket upgrade required for live Jam / Connect
+* [`gx-cmp-006`](../help/error-codes.md#gx-cmp-006): Companion import or YouTube helper unreachable
 
-See [Error codes — Server](../help/error-codes.md#srv-server) and [errors.glyph.my/area/srv](https://errors.glyph.my/area/srv).
+See [Error codes: Server](../help/error-codes.md#srv-server) and [errors.glyph.my/area/srv](https://errors.glyph.my/area/srv).

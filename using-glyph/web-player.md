@@ -80,4 +80,4 @@ The Cloudflare Worker bundles the web player automatically at `/web`. On a
 
 ## Related error codes
 
-See [Error codes — Web Player](../help/error-codes.md#web-web-player) (`GX-WEB-*`), including [`gx-web-001`](../help/error-codes.md#gx-web-001) (browser blocked playback), [`gx-web-002`](../help/error-codes.md#gx-web-002) (API request failed), and [`gx-web-003`](../help/error-codes.md#gx-web-003) (feature requires native app). Machine-readable list: [errors.glyph.my/area/web](https://errors.glyph.my/area/web).
+See [Error codes: Web Player](../help/error-codes.md#web-web-player) (`GX-WEB-*`), including [`gx-web-001`](../help/error-codes.md#gx-web-001) (browser blocked playback), [`gx-web-002`](../help/error-codes.md#gx-web-002) (API request failed), and [`gx-web-003`](../help/error-codes.md#gx-web-003) (feature requires native app). Machine-readable list: [errors.glyph.my/area/web](https://errors.glyph.my/area/web).

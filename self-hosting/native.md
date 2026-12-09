@@ -63,8 +63,8 @@ glyph access --disable
 
 Common codes on self-hosted native servers:
 
-* [`gx-auth-021`](../help/error-codes.md#gx-auth-021) / [`gx-auth-022`](../help/error-codes.md#gx-auth-022) — Server access token required or HTTPS missing
-* [`gx-srv-015`](../help/error-codes.md#gx-srv-015) / [`gx-srv-017`](../help/error-codes.md#gx-srv-017) — Admin API disabled or admin login failed/locked out
-* [`gx-srv-019`](../help/error-codes.md#gx-srv-019) / [`gx-srv-021`](../help/error-codes.md#gx-srv-021) — Video streaming disabled or audio/video proxy failed
+* [`gx-auth-021`](../help/error-codes.md#gx-auth-021) / [`gx-auth-022`](../help/error-codes.md#gx-auth-022): Server access token required or HTTPS missing
+* [`gx-srv-015`](../help/error-codes.md#gx-srv-015) / [`gx-srv-017`](../help/error-codes.md#gx-srv-017): Admin API disabled or admin login failed/locked out
+* [`gx-srv-019`](../help/error-codes.md#gx-srv-019) / [`gx-srv-021`](../help/error-codes.md#gx-srv-021): Video streaming disabled or audio/video proxy failed
 
-See [Error codes — Server](../help/error-codes.md#srv-server) and [errors.glyph.my/area/srv](https://errors.glyph.my/area/srv).
+See [Error codes: Server](../help/error-codes.md#srv-server) and [errors.glyph.my/area/srv](https://errors.glyph.my/area/srv).

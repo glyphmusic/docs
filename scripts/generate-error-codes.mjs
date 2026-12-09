@@ -104,13 +104,13 @@ function renderMarkdown() {
   lines.push("| Code | Area | Guide | Summary |");
   lines.push("| --- | --- | --- | --- |");
   for (const area of catalog.areas) {
-    const slug = `${area.id} — ${area.name}`
+    const slug = `${area.id}: ${area.name}`
       .toLowerCase()
       .replace(/[^a-z0-9 _-]+/g, "")
       .replace(/[ _-]+/g, "-")
       .replace(/^-|-$/g, "");
     const guide = RELATED_GUIDE[area.id];
-    const guideLink = guide ? `[${guide[1]}](${guide[0]})` : "—";
+    const guideLink = guide ? `[${guide[1]}](${guide[0]})` : "None";
     lines.push(`| \`GX-${area.id}\` | [${area.name}](#${slug}) | ${guideLink} | ${area.description} |`);
   }
   lines.push("");
@@ -119,7 +119,7 @@ function renderMarkdown() {
     const entries = byArea.get(area.id) ?? [];
     const guide = RELATED_GUIDE[area.id];
     const areaLower = area.id.toLowerCase();
-    lines.push(`## ${area.id} — ${area.name}`);
+    lines.push(`## ${area.id}: ${area.name}`);
     lines.push("");
     lines.push(area.description);
     lines.push("");
@@ -154,7 +154,7 @@ const normalize = (s) => s.replace(/\r\n/g, "\n");
 
 if (checkOnly) {
   if (!existsSync(outUrl)) {
-    console.error("Missing help/error-codes.md — run `node scripts/generate-error-codes.mjs`.");
+    console.error("Missing help/error-codes.md. Run `node scripts/generate-error-codes.mjs`.");
     process.exit(1);
   }
   const actual = normalize(readFileSync(outUrl, "utf8"));
@@ -174,7 +174,7 @@ if (checkOnly) {
     process.exit(1);
   }
   if (actual !== normalize(expected)) {
-    console.error("help/error-codes.md is out of date — run `node scripts/generate-error-codes.mjs`.");
+    console.error("help/error-codes.md is out of date. Run `node scripts/generate-error-codes.mjs`.");
     process.exit(1);
   }
   console.log(`help/error-codes.md matches catalog (${catalog.codes.length} codes, zero duplicates).`);

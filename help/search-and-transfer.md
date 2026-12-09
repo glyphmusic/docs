@@ -68,11 +68,11 @@ server without that limit.
 
 ## Related error codes
 
-See [Error codes — Search](error-codes.md#srch-search) (`GX-SRCH-*`) and [Import & Migration](error-codes.md#imp-import-migration) (`GX-IMP-*`), including:
+See [Error codes: Search](error-codes.md#srch-search) (`GX-SRCH-*`) and [Import & Migration](error-codes.md#imp-import-migration) (`GX-IMP-*`), including:
 
-* [`gx-srch-002`](error-codes.md#gx-srch-002) / [`gx-srch-003`](error-codes.md#gx-srch-003) — Search sources unavailable or partial results
-* [`gx-imp-001`](error-codes.md#gx-imp-001) / [`gx-imp-002`](error-codes.md#gx-imp-002) / [`gx-imp-003`](error-codes.md#gx-imp-003) — Invalid link, private playlist, or missing playlist
-* [`gx-imp-008`](error-codes.md#gx-imp-008) / [`gx-imp-010`](error-codes.md#gx-imp-010) — Import cursor expired or update needed for >100 songs
-* [`gx-imp-013`](error-codes.md#gx-imp-013) — Invalid or oversized Glyph share code
+* [`gx-srch-002`](error-codes.md#gx-srch-002) / [`gx-srch-003`](error-codes.md#gx-srch-003): Search sources unavailable or partial results
+* [`gx-imp-001`](error-codes.md#gx-imp-001) / [`gx-imp-002`](error-codes.md#gx-imp-002) / [`gx-imp-003`](error-codes.md#gx-imp-003): Invalid link, private playlist, or missing playlist
+* [`gx-imp-008`](error-codes.md#gx-imp-008) / [`gx-imp-010`](error-codes.md#gx-imp-010): Import cursor expired or update needed for >100 songs
+* [`gx-imp-013`](error-codes.md#gx-imp-013): Invalid or oversized Glyph share code
 
 Machine-readable lists: [SRCH](https://errors.glyph.my/area/srch) · [IMP](https://errors.glyph.my/area/imp).

@@ -75,4 +75,4 @@ Glyph's own folder, so they stay playable even if you delete the originals.
 
 ## Related error codes
 
-See [Error codes — Local Files & Storage](../help/error-codes.md#fs-local-files-storage) (`GX-FS-*`), including [`gx-fs-001`](../help/error-codes.md#gx-fs-001) (file/folder not found), [`gx-fs-002`](../help/error-codes.md#gx-fs-002) (permission denied), and [`gx-fs-004`](../help/error-codes.md#gx-fs-004) (audio file unreadable). Machine-readable list: [errors.glyph.my/area/fs](https://errors.glyph.my/area/fs).
+See [Error codes: Local Files & Storage](../help/error-codes.md#fs-local-files-storage) (`GX-FS-*`), including [`gx-fs-001`](../help/error-codes.md#gx-fs-001) (file/folder not found), [`gx-fs-002`](../help/error-codes.md#gx-fs-002) (permission denied), and [`gx-fs-004`](../help/error-codes.md#gx-fs-004) (audio file unreadable). Machine-readable list: [errors.glyph.my/area/fs](https://errors.glyph.my/area/fs).

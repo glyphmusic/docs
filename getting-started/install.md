@@ -33,7 +33,7 @@ Glyph for Wear OS 3 and newer is a watch app that controls Glyph on your phone
 or computer over Wi-Fi, LTE or Bluetooth. It has device selection, volume with
 the bezel or crown, and a watch-face Tile. The file is `glyph-<version>-wearos.apk`;
 connection problems are listed under
-[Error codes — Android & Wear OS](../help/error-codes.md#mob-android-wear-os).
+[Error codes: Android & Wear OS](../help/error-codes.md#mob-android-wear-os).
 
 ## Web player
 

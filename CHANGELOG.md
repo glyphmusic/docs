@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.2 - 2026-12-09
+
+- Plainer punctuation everywhere (no long dashes); error code headings read like `AUTH: Sign-in & Devices`. Anchors stay the same.
+
 ## 0.11.1 - 2026-12-09
 
 - App 0.17.1 and server 0.15.1: members of a playlist made together can rename and reorder it (Sharing), the new *Motion* setting (Appearance, Settings reference), the shared surround check for spatial audio (Sound, Privacy) and the new server routes (API).

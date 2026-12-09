@@ -106,4 +106,4 @@ and plugins) works on Android too.
 
 ## Related error codes
 
-See [Error codes — Android & Wear OS](../help/error-codes.md#mob-android-wear-os) (`GX-MOB-*`), including [`gx-mob-004`](../help/error-codes.md#gx-mob-004) / [`gx-mob-005`](../help/error-codes.md#gx-mob-005) (WebView load/renderer crash), [`gx-mob-007`](../help/error-codes.md#gx-mob-007) (background playback service), and [`gx-mob-008`](../help/error-codes.md#gx-mob-008) / [`gx-mob-009`](../help/error-codes.md#gx-mob-009) (Wear OS). Machine-readable list: [errors.glyph.my/area/mob](https://errors.glyph.my/area/mob).
+See [Error codes: Android & Wear OS](../help/error-codes.md#mob-android-wear-os) (`GX-MOB-*`), including [`gx-mob-004`](../help/error-codes.md#gx-mob-004) / [`gx-mob-005`](../help/error-codes.md#gx-mob-005) (WebView load/renderer crash), [`gx-mob-007`](../help/error-codes.md#gx-mob-007) (background playback service), and [`gx-mob-008`](../help/error-codes.md#gx-mob-008) / [`gx-mob-009`](../help/error-codes.md#gx-mob-009) (Wear OS). Machine-readable list: [errors.glyph.my/area/mob](https://errors.glyph.my/area/mob).

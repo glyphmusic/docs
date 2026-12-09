@@ -35,9 +35,9 @@ You can also review recent local errors anytime under **Settings › About › R
 | `GX-SRV` | [Server](#srv-server) | [Your own server help](server.md) | HTTP API, storage, proxy streaming, and operator policy errors returned by a Glyph server. |
 | `GX-CMP` | [Companion](#cmp-companion) | [YouTube companion](../self-hosting/companion.md) | Glyph Companion resolver container, r-dlp auto-updates, and internal proxy routes. |
 | `GX-RDLP` | [r-dlp Resolver](#rdlp-r-dlp-resolver) | [r-dlp](../components/r-dlp.md) | YouTube direct-stream resolver CLI and JSON-lines worker errors. |
-| `GX-BRW` | [Glyph Browser](#brw-glyph-browser) | — | Tab navigation, address checks, Glyph Music handoff, Glyph ID bridge, and bookmark sync. |
+| `GX-BRW` | [Glyph Browser](#brw-glyph-browser) | None | Tab navigation, address checks, Glyph Music handoff, Glyph ID bridge, and bookmark sync. |
 
-## PLAY — Playback & Audio
+## PLAY: Playback & Audio
 
 Audio streaming, decoding, output devices, embeds, and video playback.
 
@@ -235,7 +235,7 @@ Related guide: [Playback help](playback.md) · Agent endpoints: [errors.glyph.my
 - **What you can do:** Make sure the target device is online, signed into the same account, and has Glyph open, then try again.
 - **When to open an issue:** Open an issue if both devices are online and transfers always fail.
 
-## SRC — Sources & Resolver
+## SRC: Sources & Resolver
 
 Music providers, track resolution, yt-dlp, radio, lyrics, and metadata.
 
@@ -401,7 +401,7 @@ Related guide: [Search and sources](../using-glyph/search-and-sources.md) · Age
 - **What you can do:** Repeat the request with the song title and artist name.
 - **When to open an issue:** Open an issue if voice queries never return matches even for exact titles.
 
-## SRCH — Search
+## SRCH: Search
 
 Search queries, source failures, and alternative match lookups.
 
@@ -447,7 +447,7 @@ Related guide: [Search, links and transfer help](search-and-transfer.md) · Agen
 - **What you can do:** Retry the lookup or check your internet connection.
 - **When to open an issue:** Open an issue if Wrong song always fails while normal search works.
 
-## LIB — Library & Playlists
+## LIB: Library & Playlists
 
 Local library database, playlists, covers, sharing, and taste exports.
 
@@ -541,7 +541,7 @@ Related guide: [Library, playlists and queue](../using-glyph/library-and-queue.m
 - **What you can do:** Wait a moment for Glyph to finish loading or reconnect to the server.
 - **When to open an issue:** Open an issue if the library stays offline after restarting Glyph.
 
-## IMP — Import & Migration
+## IMP: Import & Migration
 
 Playlist link imports, file imports, share codes, and service migration.
 
@@ -683,7 +683,7 @@ Related guide: [Search, links and transfer help](search-and-transfer.md) · Agen
 - **What you can do:** Copy the songs or playlist URL from the source app and paste again.
 - **When to open an issue:** No issue needed.
 
-## SYNC — Account & Sync
+## SYNC: Account & Sync
 
 End-to-end encrypted sync, storage quotas, and profile data.
 
@@ -785,7 +785,7 @@ Related guide: [Accounts and sync help](accounts-and-sync.md) · Agent endpoints
 - **What you can do:** Check your internet connection and save your profile changes again.
 - **When to open an issue:** Open an issue if profile updates always fail while signed in.
 
-## AUTH — Sign-in & Devices
+## AUTH: Sign-in & Devices
 
 Authentication, passkeys, tokens, device limits, handles, and access controls.
 
@@ -983,7 +983,7 @@ Related guide: [Accounts and sync help](accounts-and-sync.md) · Agent endpoints
 - **What you can do:** Refresh your device list in Settings > Account and try again.
 - **When to open an issue:** Open an issue if the device list never loads while signed in.
 
-## JAM — Jam & Live Sessions
+## JAM: Jam & Live Sessions
 
 Shared Jam rooms, host permissions, push updates, and clock sync.
 
@@ -1101,7 +1101,7 @@ Related guide: [Jam help](jam.md) · Agent endpoints: [errors.glyph.my/area/jam.
 - **What you can do:** Ask the Jam host to allow guest controls or queue edits.
 - **When to open an issue:** Open an issue if guests with permission enabled still see this error.
 
-## DEV — Speakers, Cast & Connect
+## DEV: Speakers, Cast & Connect
 
 Remote device control, AirPlay, Chromecast, UPnP, and MPD outputs.
 
@@ -1195,7 +1195,7 @@ Related guide: [Speakers and TVs](../using-glyph/devices.md) · Agent endpoints:
 - **What you can do:** Verify the MPD host, port, and password in Settings and make sure MPD is running.
 - **When to open an issue:** Open an issue if another MPD client connects fine with the same settings.
 
-## DL — Downloads
+## DL: Downloads
 
 Offline audio downloads, integrity checks, and download folder management.
 
@@ -1289,7 +1289,7 @@ Related guide: [Downloads and audio quality](../using-glyph/downloads-and-qualit
 - **What you can do:** Play online or let Glyph re-download the track automatically.
 - **When to open an issue:** Open an issue if freshly downloaded tracks repeatedly become damaged.
 
-## UPD — Updates
+## UPD: Updates
 
 App version checks, signatures, checksums, and self-updates.
 
@@ -1391,7 +1391,7 @@ Related guide: [Install and updates help](install-and-updates.md) · Agent endpo
 - **What you can do:** On Android, allow installing unknown apps for Glyph. On desktop, download and run the installer from GitHub Releases.
 - **When to open an issue:** Open an issue with your OS version if installer launch keeps failing.
 
-## PLG — Plugins, Themes & Backgrounds
+## PLG: Plugins, Themes & Backgrounds
 
 Plugin catalog, WASM sandbox, manifests, themes, and custom backgrounds.
 
@@ -1509,7 +1509,7 @@ Related guide: [Plugin troubleshooting](../plugins/troubleshooting.md) · Agent 
 - **What you can do:** Use a PNG, JPEG, or WebP picture within the size limit, or remove an old background first.
 - **When to open an issue:** No issue needed.
 
-## NET — Network & Connectivity
+## NET: Network & Connectivity
 
 Internet access, server reachability, TLS, timeouts, and rate limits.
 
@@ -1595,7 +1595,7 @@ Related guide: [Help overview](README.md) · Agent endpoints: [errors.glyph.my/a
 - **What you can do:** Check your network connection and retry.
 - **When to open an issue:** Open an issue if this occurs repeatedly on a reliable network.
 
-## CFG — Settings & Configuration
+## CFG: Settings & Configuration
 
 Configuration files, settings codes, equalizer presets, and platform features.
 
@@ -1665,7 +1665,7 @@ Related guide: [Settings file](../using-glyph/config-file.md) · Agent endpoints
 - **What you can do:** Restart Glyph. If you are using a development build, make sure UI and backend versions match.
 - **When to open an issue:** Open an issue with the command name from Details.
 
-## FS — Local Files & Storage
+## FS: Local Files & Storage
 
 Disk access, permissions, local audio files, and cache storage.
 
@@ -1719,7 +1719,7 @@ Related guide: [Local files](../using-glyph/local-files.md) · Agent endpoints: 
 - **What you can do:** Pause playback and try clearing storage again in Settings > Storage.
 - **When to open an issue:** Open an issue if clearing cache fails repeatedly.
 
-## MOB — Android & Wear OS
+## MOB: Android & Wear OS
 
 Android native bridge, WebView, background service, Keystore, and Wear OS.
 
@@ -1797,7 +1797,7 @@ Related guide: [Android app](../using-glyph/mobile.md) · Agent endpoints: [erro
 - **What you can do:** Pair the watch again from Settings > Account on your phone or desktop.
 - **When to open an issue:** Open an issue if the watch gets signed out every day.
 
-## WEB — Web Player
+## WEB: Web Player
 
 Browser playback restrictions, web client errors, and web-only limits.
 
@@ -1851,7 +1851,7 @@ Related guide: [Web player](../using-glyph/web-player.md) · Agent endpoints: [e
 - **What you can do:** Allow clipboard access in browser site permissions or copy the text manually.
 - **When to open an issue:** No issue needed.
 
-## MCP — AI Assistants (MCP)
+## MCP: AI Assistants (MCP)
 
 Model Context Protocol local server, cloud relay, OAuth, and tool execution.
 
@@ -1953,7 +1953,7 @@ Related guide: [AI assistants (MCP)](../using-glyph/ai-assistants.md) · Agent e
 - **What you can do:** Check the tool error message returned to your assistant and verify the referenced track, playlist, or device exists.
 - **When to open an issue:** Open an issue if valid tool calls consistently fail.
 
-## SRV — Server
+## SRV: Server
 
 HTTP API, storage, proxy streaming, and operator policy errors returned by a Glyph server.
 
@@ -2135,7 +2135,7 @@ Related guide: [Your own server help](server.md) · Agent endpoints: [errors.gly
 - **What you can do:** Restart playback of the song from the beginning.
 - **When to open an issue:** Open an issue if seeking in the app triggers HTTP 416.
 
-## CMP — Companion
+## CMP: Companion
 
 Glyph Companion resolver container, r-dlp auto-updates, and internal proxy routes.
 
@@ -2205,7 +2205,7 @@ Related guide: [YouTube companion](../self-hosting/companion.md) · Agent endpoi
 - **What you can do:** Make sure Glyph server and Companion are running compatible versions.
 - **When to open an issue:** Open an issue if both server and Companion are on the latest release.
 
-## RDLP — r-dlp Resolver
+## RDLP: r-dlp Resolver
 
 YouTube direct-stream resolver CLI and JSON-lines worker errors.
 
@@ -2331,7 +2331,7 @@ Related guide: [r-dlp](../components/r-dlp.md) · Agent endpoints: [errors.glyph
 - **What you can do:** Restart Glyph or the Companion service.
 - **When to open an issue:** Open an issue in glyphmusic/r-dlp with the details.
 
-## BRW — Glyph Browser
+## BRW: Glyph Browser
 
 Tab navigation, address checks, Glyph Music handoff, Glyph ID bridge, and bookmark sync.
 

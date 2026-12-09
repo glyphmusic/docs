@@ -90,11 +90,11 @@ lists which keys are set and work. See
 
 ## Related error codes
 
-See [Error codes — Server](error-codes.md#srv-server) (`GX-SRV-*`), [Companion](error-codes.md#cmp-companion) (`GX-CMP-*`) and [AI Assistants (MCP)](error-codes.md#mcp-ai-assistants-mcp) (`GX-MCP-*`), including:
+See [Error codes: Server](error-codes.md#srv-server) (`GX-SRV-*`), [Companion](error-codes.md#cmp-companion) (`GX-CMP-*`) and [AI Assistants (MCP)](error-codes.md#mcp-ai-assistants-mcp) (`GX-MCP-*`), including:
 
-* [`gx-srv-005`](error-codes.md#gx-srv-005) / [`gx-srv-007`](error-codes.md#gx-srv-007) — Rate limit or daily YouTube song limit
-* [`gx-srv-021`](error-codes.md#gx-srv-021) — Audio or video proxy stream failed
-* [`gx-cmp-004`](error-codes.md#gx-cmp-004) / [`gx-cmp-006`](error-codes.md#gx-cmp-006) — Companion token mismatch or unavailable
-* [`gx-mcp-002`](error-codes.md#gx-mcp-002) / [`gx-mcp-007`](error-codes.md#gx-mcp-007) — MCP bearer token invalid or relay timeout
+* [`gx-srv-005`](error-codes.md#gx-srv-005) / [`gx-srv-007`](error-codes.md#gx-srv-007): Rate limit or daily YouTube song limit
+* [`gx-srv-021`](error-codes.md#gx-srv-021): Audio or video proxy stream failed
+* [`gx-cmp-004`](error-codes.md#gx-cmp-004) / [`gx-cmp-006`](error-codes.md#gx-cmp-006): Companion token mismatch or unavailable
+* [`gx-mcp-002`](error-codes.md#gx-mcp-002) / [`gx-mcp-007`](error-codes.md#gx-mcp-007): MCP bearer token invalid or relay timeout
 
 Machine-readable lists: [SRV](https://errors.glyph.my/area/srv) · [CMP](https://errors.glyph.my/area/cmp) · [MCP](https://errors.glyph.my/area/mcp).
