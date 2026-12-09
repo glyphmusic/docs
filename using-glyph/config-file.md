@@ -35,9 +35,16 @@ bg_image = ""              # chosen background picture id, empty = glow
 bg_dim = 0.35              # darken background picture (0.0 .. 0.9)
 bg_blur = 0.4              # blur background picture (0.0 .. 1.0)
 
-[notifications]            # Android only
+[notifications]            # "notify me" (phone notification or pop-up)
 app_updates = true
 new_releases = true
+invites = true
+activity = true           # someone joined your shared playlist
+bell = true               # bell at the top right
+center_invites = true     # what shows in the notification center
+center_activity = true
+center_releases = true
+center_updates = true
 
 [ui]
 wheel_seek_s = 5          # seek bar: seconds per wheel notch, 0 = off

@@ -141,12 +141,18 @@ More in [Appearance](appearance.md).
 
 ## Notifications
 
-Android only, all *device*. See [Android app](mobile.md#notifications).
+All *device*. On Android, "Notify me" sends phone notifications (see
+[Android app](mobile.md#notifications)); on desktop and web it shows a short
+pop-up in the app while Glyph is open.
 
 | Option | What it does |
 | --- | --- |
-| App updates | Notify when a new version of Glyph is ready to install. |
-| New releases | Notify when an artist you follow puts out a new album, EP or single. |
+| Notify me: Invites and requests | Notify when someone invites you to a playlist, wants to join your Jam or an AI assistant asks for access. |
+| Notify me: Activity | Notify when someone joins your shared playlist or your Jam. |
+| Notify me: New releases | Notify when an artist you follow puts out a new album, EP or single. |
+| Notify me: New Glyph version | Notify when a new version of Glyph is ready to install. |
+| Notification center: Bell | Show the bell at the top right. It opens your notifications; *View all* opens them as a page. |
+| Notification center: each kind | Choose which of the four kinds show in the list behind the bell. |
 
 ## Account
 
@@ -174,6 +180,7 @@ passkey or a pairing code). Signed in, it has four tabs. See
 | Option | What it does |
 | --- | --- |
 | Discord Rich Presence | Shows the playing song in your Discord profile, with **Listen on Glyph** and **Download Glyph** buttons. |
+| Connection (Discord) | On desktop: **Local Discord** (uses the locally installed Discord app) or **Direct** (uses a Discord token without the local app). On phone and web: **Desktop relay** or **Direct**. |
 | Share Jam join button | Replaces **Listen on Glyph** with a **Join Jam** button while you are in a Jam. Off by default. |
 | Discord application ID | Your own Discord app, for its name and pictures. **Advanced.** |
 | AI assistants (MCP) | Lets assistants such as Claude control Glyph: *On this computer* or *Through the server*, the address and token, and what they may do. See [AI assistants](ai-assistants.md). *Device* |

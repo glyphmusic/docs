@@ -21,13 +21,24 @@ While Glyph is in the background, the window title follows the playing song.
 
 **Settings › Integrations › Discord Rich Presence** shows the song, artist,
 album and cover in your Discord profile, along with **Listen on Glyph** and
-**Download Glyph** buttons. While you are in a Jam, Discord shows that you are
+**Download Glyph** buttons. On desktop you can choose **Local Discord** (uses
+the locally installed Discord app, no token needed) or **Direct** (connects
+directly to Discord with your Discord token, without needing the local Discord
+app, at your own risk). While you are in a Jam, Discord shows that you are
 in a Jam and how many people are listening; turn on **Share Jam join button** to
 replace **Listen on Glyph** with a **Join Jam** button linking to your active
 Jam. Builds that ship their own Discord application need nothing else;
 otherwise enter an application ID from the
 [Discord Developer Portal](https://discord.com/developers/applications). The
 ID field shows with **Advanced** on.
+
+On the phone and in the web player, Discord works too. By default the song goes
+through Glyph on your computer (signed in to the same account, Discord open
+there), so no token is needed. On the computer, **Relay from other devices**
+(on by default) shows songs from your phone while the computer is idle or
+paused. **Direct** mode is also there: sign in with Discord on Android or paste
+a token, at your own risk. You can keep the token end-to-end encrypted in your
+Glyph account, so the web player can use it without pasting it again.
 
 ## Mini player
 

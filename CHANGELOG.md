@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.3 - 2026-12-09
+
+- App 0.17.3: the notification center and per-kind notification settings (Settings reference, config file), and Discord on the phone and in the web player with *Relay from other devices* (Integrations).
+
 ## 0.11.2 - 2026-12-09
 
 - Plainer punctuation everywhere (no long dashes); error code headings read like `AUTH: Sign-in & Devices`. Anchors stay the same.
