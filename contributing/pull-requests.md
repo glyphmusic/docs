@@ -59,8 +59,14 @@ pull request:
 | companion | `python3 -m unittest discover -s tests -v` |
 | docs | the [local preview](https://github.com/glyphmusic/docs/tree/main/preview) shows the page |
 
-* A bug fix comes with a test that fails without it, wherever the code can be
-  tested.
+* **Do not add unnecessary unit tests.** Only add or include new tests when they
+  are genuinely critical: security, auth, data integrity, sync, protocol
+  compatibility, subtle non-obvious regressions, or required checks like i18n
+  parity.
+* Never add tests for trivial code (defaults, getters, simple helpers,
+  formatting, constants, plain serde roundtrips, or behavior already covered by
+  type checks or existing tests). Prefer updating or consolidating an existing
+  test over adding new test functions or files.
 * A visible change comes with a screenshot (or a short recording for motion).
 * Say what you could not test, for example "not tried on macOS".
 

@@ -52,6 +52,7 @@ sign up; password sign-in keeps working after a change.
 | `MIN_APP_VERSION` | oldest app version still accepted (older apps receive `426 app_outdated` and show *Update Glyph*) |
 | `PUBLIC_ORIGIN` | the HTTPS origin of your server |
 | `SHARE_ORIGIN` | origin of short `/p/` playlist links |
+| `SERVICE_DOMAIN` | service domain for links, docs, error directory and product hosts (default `glyph.my`) |
 | `YTDLP_SERVICE_URL` | your companion, for YouTube |
 
 Secrets: `YOUTUBE_API_KEY`, `JAMENDO_CLIENT_ID`, `SOUNDCLOUD_CLIENT_ID`,
