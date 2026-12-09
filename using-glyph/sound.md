@@ -55,7 +55,7 @@ on.
 Not every song supports spatial audio. Most music only exists in stereo, and
 stereo songs play in normal stereo: Glyph does not fake a spatial effect.
 
-While Spatial is on, Glyph checks the songs you see in the background:
+While Spatial is on *or off*, Glyph checks the songs you see in the background:
 
 1. Your own files: do they have more than two channels?
 2. The song's YouTube video: does it offer a surround stream?
@@ -65,6 +65,12 @@ While Spatial is on, Glyph checks the songs you see in the background:
 Songs with a surround version get an orbit icon next to the title. Hover it to
 see the number of channels. The checks run one at a time and are remembered
 for a few weeks, so they cost very little.
+
+The Glyph server does the search by default and keeps the answer (artist,
+title and video id only, never audio), so every listener gets it at once
+instead of searching the same song again. Only in the *This device* mode does
+Glyph search on this computer instead. A client still checks the stream
+before playing it.
 
 ## Play on another computer (MPD)
 

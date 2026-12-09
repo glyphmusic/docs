@@ -25,7 +25,7 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 
 | Method | Path | Does |
 | --- | --- | --- |
-| GET | `/v1/health` | version, protocol, `min_app_version`, active sources, `accounts`, `account_required`, `server_auth_required`, `capabilities` (feature names such as `jam`, `mcp_relay`, `youtube_audio`, `youtube_account_required`, `ratings`, `pair_keys`, `e2e_sync`, `wrong_song`, `video`, `taste`, `taste_engine`) |
+| GET | `/v1/health` | version, protocol, `min_app_version`, active sources, `accounts`, `account_required`, `server_auth_required`, `capabilities` (feature names such as `jam`, `mcp_relay`, `youtube_audio`, `youtube_account_required`, `ratings`, `pair_keys`, `e2e_sync`, `wrong_song`, `video`, `taste`, `taste_engine`, `spatial`) |
 | GET | `/v1/search?q=` | NDJSON stream of `results`, `provider_error` and `done` events |
 | POST | `/v1/resolve` | `ResolveRequest` → playback source (`?direct=1` returns direct provider URLs without proxying) |
 | GET | `/v1/audio/:provider/:id` | audio stream with byte ranges; `?quality=low\|standard\|high` |
@@ -41,6 +41,7 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | POST | `/v1/cover` | track → `{ url, album }` (cover URL from allowed image hosts plus cached album name) |
 | POST | `/v1/cover/img?size=low\|medium\|high` | track → the cover as a JPEG (200, 512 or 1000 px). The server downloads the big picture once, makes all three sizes and keeps them cached; album in `x-glyph-album` |
 | POST | `/v1/youtube/hint` | share a found YouTube video id for a song, so other apps find it faster (`youtube_hints`) |
+| POST | `/v1/spatial/check` | `{ items: [{ track, video? }] }`: which of these songs have a real surround version. The server answers from its cache and checks the rest itself (yt-dlp, at most 8 items), one `fact` per song in the same order (`spatial`) |
 | POST | `/v1/match/alternatives` | other versions of a song, ranked, with streamable audio URLs (`wrong_song`) |
 | POST | `/v1/match/report` | report the right version; the shared match only changes once enough listeners agree (`wrong_song`) |
 | GET | `/v1/video/search` | music videos for a song (`video`) |
@@ -100,13 +101,14 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | PUT / GET / DELETE | `/v1/sync/plugins/:sha256` | packed `.zip` of an own or AI-made plugin; at most 8 MB; counts toward account storage |
 | GET / PATCH | `/v1/profile` | own profile settings (public flag, section order, visible playlists, `links` and `color`) |
 | GET | `/v1/profiles/:handle` | another user's public profile (signed in) |
+| GET | `/v1/profiles/:handle/playlists/:id` | a playlist shown on the profile: its songs, the owner's `avatar`, `members` (`{ handle, avatar }`, who edits it with the owner) and `added_by` (song id -> handle, songs the owner added left out) |
 | PUT / DELETE | `/v1/profiles/:handle/follow` | follow or unfollow a profile (signed in) |
 | PUT | `/v1/profile/now` | the song playing now; shown on the profile only while `show_now` is on |
 | PUT | `/v1/profile/artists` | top artists for the profile; shown only while `show_artists` is on |
 | GET | `/v1/playlists/search?q=` | search the playlists people show on their public profile (name contains `q`, 1 to 100 characters, newest first, at most 30); signed in |
 | GET | `/v1/collab` | shared playlists you are a member of, direct invites for you, and the ids of your own shared playlists; signed in |
 | GET | `/v1/collab/:handle/:id` | a shared playlist with its songs, who added each song and its people (owner or member, else 404) |
-| POST | `/v1/collab/:handle/:id/edit` | `{ add?: Track[], remove?: string[] }`: a member adds or removes songs (`409 not_ready` while the owner's device has not shared the playlist yet) |
+| POST | `/v1/collab/:handle/:id/edit` | `{ add?: Track[], remove?: string[], name?: string, order?: string[] }`: a member adds, removes or reorders songs or renames the playlist (`order` lists every song id) (`409 not_ready` while the owner's device has not shared the playlist yet) |
 | POST / DELETE | `/v1/collab/:handle/:id/invite` | owner: `{ handle? }` invites one person, or with no handle returns the open invite link `{ code, url }`; `DELETE` closes the link |
 | DELETE | `/v1/collab/:handle/:id/members/:member` | the owner removes a member, or a member leaves (their own handle) |
 | GET / POST / DELETE | `/v1/collab/invites/:code` | look at, accept or decline (the owner can also revoke) an invite |

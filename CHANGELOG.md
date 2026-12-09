@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.1 - 2026-12-09
+
+- App 0.17.1 and server 0.15.1: members of a playlist made together can rename and reorder it (Sharing), the new *Motion* setting (Appearance, Settings reference), the shared surround check for spatial audio (Sound, Privacy) and the new server routes (API).
+
 ## 0.11.0 - 2026-12-09
 
 - App 0.17.0 and server 0.15.0: playlists made together, finding other people's playlists, spatial audio with real surround versions, and device limits per service.

@@ -123,13 +123,14 @@ More in [Sound](sound.md).
 | --- | --- |
 | Language | Interface language; empty follows the system. |
 | Text size | Small, Normal, Large or Extra large. *Device* |
+| Motion | *System* (follows the device), *Reduced* or *Normal*. *Device* |
 | Background visualizer | *Automatic (per song)*, Beam, Band, Sunrise, Horizon, or **Solid** (with its own colour picker). |
 | Background picture | Your own picture (or one from a plugin) instead of the glow, with *Darken*, *Blur* and *Text contrast* (Auto, Light or Dark). Signed in, your pictures sync to all your devices. |
 | Glow strength | How strongly the glow shows. |
 | Music reaction | How strongly the glow moves with the music. |
 | Show covers as ASCII art | Draws covers through the ASCII ramp, in lists, folders and Now Playing. |
 | Colour theme | Accent and background colours; [plugins](plugins.md) add more. |
-| ASCII effects | Text and pictures decode in, placeholders shimmer. |
+| ASCII effects | Text and pictures decode in, placeholders shimmer. Off by default with reduced motion. |
 | Mini player | Bar or Card. |
 | Performance | **Full effects** or **Performance mode** (lighter background and effects). *Device* |
 | Animations | **Graphics card (GPU)** or **Processor (CPU)** for the moving background, with *Try again* after a GPU fallback. *Device* **Advanced.** |

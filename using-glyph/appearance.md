@@ -10,12 +10,13 @@ Everything here is under **Settings › Appearance**.
 | --- | --- |
 | Language | the interface language; empty follows your system |
 | Text size | Small, Normal, Large or Extra large text in lists, headings and bars |
+| Motion | **System** follows your device setting, **Reduced** keeps animations short, **Normal** always plays them. Only on this device |
 | Background visualizer | the shape of the glow behind the app (see below) |
 | Glow strength | how strongly the glow shows behind the interface |
 | Music reaction | how strongly the glow moves with the music |
 | Show covers as ASCII art | draws covers through the ASCII ramp: in lists, folders and Now Playing |
 | Colour theme | accent colour and background while no song brings its own colours; [plugins](plugins.md) add more |
-| ASCII effects | text and pictures decode in, loading placeholders shimmer as ASCII |
+| ASCII effects | text and pictures decode in, loading placeholders shimmer as ASCII; off by default with reduced motion |
 | Mini player | a slim bar or a card with a big cover |
 | Performance | **Full effects** or **Performance mode** (see below) |
 | Animations | **Graphics card (GPU)** or **Processor (CPU)** draws the background (see below). With **Advanced** on. |

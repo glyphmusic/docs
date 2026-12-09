@@ -30,6 +30,7 @@ bans.
 | per device, for bans: a salted hash of the IP address last used and the hardware id | |
 | synced items: liked songs, playlists, artists, albums, searches, download list, settings and API keys, **end-to-end encrypted** | audio |
 | playlists you show on your profile, readable (the server shows them) | |
+| which songs have a surround version: normalised artist and title plus the YouTube video id, shared with other listeners | |
 | profile picture, banner and what you chose to show | |
 | your background pictures and synced plugins (with **Sync across devices** on), counted toward your storage | |
 | listening statistics, on by default; turning them off deletes them | |
