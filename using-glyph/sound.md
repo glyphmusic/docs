@@ -1,5 +1,5 @@
 ---
-description: Crossfade, volume levels, normalization, equalizer, spatial audio and playing on MPD.
+description: Slowed and sped up sound, crossfade, volume levels, normalization, equalizer, spatial audio and playing on MPD.
 ---
 
 # Sound
@@ -16,6 +16,27 @@ YouTube or SoundCloud players.
 | Bass | extra bass below about 90 Hz on top of the equalizer curve |
 | Headroom | lowers the level before the equalizer so strong boosts do not clip (with **Advanced** on) |
 | Output | the system default or a chosen device |
+
+## Slowed, sped up and reverb (the Sound menu)
+
+Click the sound button in the player bar (on the phone: in Now Playing) to
+open **Sound**. The switch next to the title turns all of it on or off at once.
+
+| Part | What it does |
+| --- | --- |
+| Original, Slowed, Sped up | One tap for a ready sound. Slowed is a bit slower and deeper with some reverb, Sped up is faster and higher. Original plays the song as it is. |
+| Save for song | Keeps the sound you have now for this song only. It comes back every time the song plays, on all your devices. Tap again to remove it. |
+| Advanced | Opens the sliders and switches below. The line shows what is changed right now. |
+| Speed | 0.5x to 2x. Click the number to go back to 1x. |
+| Pitch | Higher or deeper, in semitones. Click the number to go back to 0. |
+| Reverb | How much room echo. Click the number to turn it off. |
+| Tape link | On: speed and pitch move together, like a record or tape played faster or slower. Off: change them on their own. |
+| Keep active | On: the sound stays when the next song starts. Off: the next song plays as it is (unless it has its own saved sound). |
+| Real versions | Before changing the sound live, Glyph looks for an official slowed or sped up release by the same artist and plays that instead. The versions it found show in a list at the top. |
+
+The round arrow at the top resets speed, pitch and reverb. Like the rest of
+this page, the Sound menu works on songs Glyph plays itself, not on the
+YouTube or SoundCloud players.
 
 ## Volume levelling (Normalize volume)
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.4 - 2026-12-09
+
+- App 0.17.4 and server 0.15.4 with r-dlp 0.3.0: read and removed notifications follow the account and can be swiped away on the phone (Settings reference), the phone's Jam shows on a computer relaying it to Discord (Integrations), the 5.1 check is much faster through r-dlp (Sound, Privacy), and artist and profile section titles are bigger. On desktop the Sound menu, official versions, saving lyrics, taste export and import work again.
+- Sound: new *Slowed, sped up and reverb* section for the Sound menu, its ready sounds, the saved sound per song and the real versions.
+
 ## 0.11.3 - 2026-12-09
 
 - App 0.17.3: the notification center and per-kind notification settings (Settings reference, config file), and Discord on the phone and in the web player with *Relay from other devices* (Integrations).

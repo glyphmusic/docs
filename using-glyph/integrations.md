@@ -36,7 +36,9 @@ On the phone and in the web player, Discord works too. By default the song goes
 through Glyph on your computer (signed in to the same account, Discord open
 there), so no token is needed. On the computer, **Relay from other devices**
 (on by default) shows songs from your phone while the computer is idle or
-paused. **Direct** mode is also there: sign in with Discord on Android or paste
+paused. **Share Jam join button** is there on the phone too: with Desktop
+relay, the computer shows your phone's Jam (and its **Join Jam** button when
+this is on). **Direct** mode is also there: sign in with Discord on Android or paste
 a token, at your own risk. You can keep the token end-to-end encrypted in your
 Glyph account, so the web player can use it without pasting it again.
 

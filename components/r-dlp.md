@@ -25,10 +25,13 @@ r-dlp serve --warmup            # prime the connection before the first request
 
 ### Serve mode
 
-`serve` prints `{"ready":true,"version":"..."}` at start. Send one
-`{"id":"<video id>"}` line per request; each answer carries the same ID and
-either `url` plus metadata or `error`. One process handles requests one after
-another; start several for parallel work. Closing stdin stops it.
+`serve` prints `{"ready":true,"version":"...","capabilities":["audio","video","surround"]}`
+at start. Send one `{"id":"<video id>"}` line per request, or
+`{"id":"<video id>","kind":"video"}` / `"kind":"surround"`; each answer
+carries the same ID and either `url` plus metadata or `error`. A `surround`
+answer carries `channels` instead (2 = stereo only), read with one quick
+player call. One process handles requests one after another; start several for
+parallel work. Closing stdin stops it.
 
 ## Formats
 
