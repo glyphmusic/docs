@@ -32,7 +32,9 @@ a new code appears.
 
 ### "Device limit reached."
 
-Your account is signed in on as many devices as the server allows. Remove one:
+Glyph Music and Glyph Browser each have their own device limit (5 on the
+official server); signing in on the Glyph ID page has none. The app you are
+signing in to is full. Remove one of its devices:
 
 * on the sign-in page in the browser, which lists your devices,
 * or on a signed-in device under **Settings › Account › Devices** › **Remove**.

@@ -52,6 +52,31 @@ On the computer: copy a Spotify, YouTube or other song or playlist link in any
 app, switch to Glyph, and a message offers **Add**. Turn it off under
 **Settings › System › Offer copied music links**.
 
+## Playlists made together
+
+Under the name of your own playlist you see your picture and name, and a round
+**+** button. Click **+** (or choose **Invite to edit** when you share the
+playlist) to let other people edit it with you:
+
+- **Invite link**: copy or share the link. Whoever opens it while signed in can
+  join.
+- **Invite by name**: type someone's `@name`. They see the invite at the top of
+  their library and choose **Join** or **Decline**.
+
+People who join can add and remove songs. Only you can rename it, change the
+picture or the order, remove people and turn the link off. Each song shows a
+small picture of the person who added it. Someone who helps edit a playlist can
+leave it from its menu.
+
+A playlist made together can be read by the Glyph server (like playlists shown
+on your profile), so it is not end-to-end encrypted. Your other playlists stay
+encrypted.
+
+## Find other people's playlists
+
+In Search, playlists that people show on their public profile appear under
+**All** and under the **Playlists** filter (when you are signed in).
+
 ## Profile
 
 Signed-in users see each other's picture and banner under `@handle`. Playlists

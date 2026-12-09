@@ -24,7 +24,7 @@ description: Manage your @handle, signed-in devices, connected apps, AI assistan
 
 ## Signed-in devices
 
-* Lists every device signed in to your Glyph ID with its app type (**Music**, **Browser**, **Web**), platform, last seen time, approximate region, and current device limit (`X of Y`).
+* Lists every device signed in to your Glyph ID with its app type (**Music**, **Browser**, **Glyph ID**), platform, last seen time and approximate region. The device limit counts per app: Music and Browser each show `X of Y`; the Glyph ID page has no limit.
 * **Rename:** rename any device inline (`PATCH /v1/devices/<id>`).
 * **Remove:** remove individual devices with two-step inline confirmation (`DELETE /v1/devices/<id>`).
 * **Add a device:** enter an 8-character pairing code from another Glyph app or browser and click **Approve** (`POST /v1/account/login/approve`).

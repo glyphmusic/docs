@@ -48,9 +48,23 @@ on.
 
 * **Mono** plays everything on both sides.
 * **Stereo** plays songs as they are.
-* **Spatial** keeps the speaker positions of surround songs (5.1, 7.1) and
-  renders them for headphones with a head model (HRTF): sounds come from where
-  they were placed. Stereo songs sound wider and outside your head.
+* **Spatial** plays songs that have a real surround version (5.1, 7.1) with
+  their speaker positions, rendered for headphones with a head model (HRTF)
+  and a small room: sounds come from where they were placed.
+
+Not every song supports spatial audio. Most music only exists in stereo, and
+stereo songs play in normal stereo: Glyph does not fake a spatial effect.
+
+While Spatial is on, Glyph checks the songs you see in the background:
+
+1. Your own files: do they have more than two channels?
+2. The song's YouTube video: does it offer a surround stream?
+3. If not, it searches for another upload of the same song in 5.1 and checks
+   that one. Only uploads with the same title, artist and length count.
+
+Songs with a surround version get an orbit icon next to the title. Hover it to
+see the number of channels. The checks run one at a time and are remembered
+for a few weeks, so they cost very little.
 
 ## Play on another computer (MPD)
 

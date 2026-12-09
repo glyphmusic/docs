@@ -34,6 +34,8 @@ to download the APK and keep it updated.
   lyric line below the cover on or off.
 * **Swipe the player bar:** swipe left or right on the mini player bar to skip
   a song, or swipe up to open Now Playing and the lyrics.
+* **Pull to refresh Home:** at the very top of Home, pull down and let go to
+  load fresh recommendations.
 * **Shake to send feedback:** shake your phone to open **Send feedback**. Tick
   **Don't show again** in it, or switch it off under **Settings › About ›
   Support › Shake to send feedback**.

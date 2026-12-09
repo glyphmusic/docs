@@ -103,6 +103,14 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | PUT / DELETE | `/v1/profiles/:handle/follow` | follow or unfollow a profile (signed in) |
 | PUT | `/v1/profile/now` | the song playing now; shown on the profile only while `show_now` is on |
 | PUT | `/v1/profile/artists` | top artists for the profile; shown only while `show_artists` is on |
+| GET | `/v1/playlists/search?q=` | search the playlists people show on their public profile (name contains `q`, 1 to 100 characters, newest first, at most 30); signed in |
+| GET | `/v1/collab` | shared playlists you are a member of, direct invites for you, and the ids of your own shared playlists; signed in |
+| GET | `/v1/collab/:handle/:id` | a shared playlist with its songs, who added each song and its people (owner or member, else 404) |
+| POST | `/v1/collab/:handle/:id/edit` | `{ add?: Track[], remove?: string[] }`: a member adds or removes songs (`409 not_ready` while the owner's device has not shared the playlist yet) |
+| POST / DELETE | `/v1/collab/:handle/:id/invite` | owner: `{ handle? }` invites one person, or with no handle returns the open invite link `{ code, url }`; `DELETE` closes the link |
+| DELETE | `/v1/collab/:handle/:id/members/:member` | the owner removes a member, or a member leaves (their own handle) |
+| GET / POST / DELETE | `/v1/collab/invites/:code` | look at, accept or decline (the owner can also revoke) an invite |
+| GET | `/i/:code` | invite page; opens `glyph://invite/:code` in the app |
 | GET | `/v1/favicon?host=` | a linked site's small icon (64 px WebP, kept a week); signed in, so viewers never load the site |
 | GET | `/v1/profiles/:handle/images/:sha256` | stored profile or playlist image (accessible for `<img>` tags without auth) |
 | GET / POST / PUT / PATCH / DELETE | `/v1/mcp/*`, `/mcp` | server-relay MCP endpoint, OAuth pairing, long-polling (`/v1/mcp/pull`, `/v1/mcp/result`), session management and the saved access per area (`/v1/mcp/access`) |
