@@ -37,7 +37,7 @@ Every field is described in the [manifest reference](manifest.md#look).
 
 Set [`min_app`](manifest.md#min_app) to the newest version your look needs:
 `0.12.11` for a look at all, `0.13.6` if it uses `app_icon`, an own font file,
-`mono`, `home`, `sidebar`, `tabs`, `sidebar_position` or `splash`, and `0.15.5`
+`mono`, `home`, `sidebar`, `tabs`, `sidebar_position` or `splash`, and `0.16.0`
 if it uses `spacing` or `spacings`. An older
 Glyph ignores parts it doesn't know and would install the plugin without
 them, so the index check refuses a lower `min_app`.
@@ -247,7 +247,7 @@ know makes the plugin need a newer Glyph.
 
 Your own style sheet is not scaled. It can read the factor as
 `var(--space-k)` (on `:root`): `padding: calc(12px * var(--space-k))`.
-Glyph 0.15.5 or newer.
+Glyph 0.16.0 or newer.
 
 ## Icons
 

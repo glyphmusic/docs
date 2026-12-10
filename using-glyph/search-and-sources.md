@@ -48,6 +48,9 @@ This setting is about online sources. Music files on your computer are under
   artists, albums, local songs and app pages (Settings, Stats, ...). Pick one
   with `Up` / `Down` and `Enter`. An empty search field shows your recent
   searches.
+* The search on the computer also finds **settings**. Simple on / off settings
+  can be switched right there with `Enter`; the others open Settings on their
+  row.
 * Paste a playlist, album or profile link from Spotify, Deezer, SoundCloud,
   YouTube, Apple Music, Bandcamp or Last.fm to import it. See
   [Transfer music](transfer-music.md).

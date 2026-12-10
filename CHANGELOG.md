@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.5 - 2026-12-10
+
+- App 0.17.6 and server 0.15.6 (with r-dlp 0.3.1, which looks songs up concurrently): pending invites show in the People list of a shared playlist (Sharing), the quick Sound button next to the volume in Now Playing (Sound, Now Playing), notifications open what they are about (Settings reference, Android app), and the Now Playing background can be moving cover colors, the artist image or off (Now Playing).
+- Settings search on the computer finds settings and flips simple on / off ones (Search and sources); a saved mix can be removed again from its page while it is unchanged (Taste).
+- API reference: the new server routes (`/v1/search/pick`, the `/v1/community/*` charts and likes, `/v1/versions/*`, `/v1/tracks/availability`, `/v1/tracks/unavailable`, `/v1/artists/meta`, `/v1/taste/theme`), pending invites in `/v1/collab`, and `service_domain` in the native config.
+- Plugins: `min_app` now names released versions (`0.16.0` instead of `0.15.5`, `0.16.2` instead of `0.16.1`) for icons, `page.topbar`, spacing, slots and the newer actions.
+
 ## 0.11.4 - 2026-12-09
 
 - App 0.17.4 and server 0.15.4 with r-dlp 0.3.0: read and removed notifications follow the account and can be swiped away on the phone (Settings reference), the phone's Jam shows on a computer relaying it to Discord (Integrations), the 5.1 check is much faster through r-dlp (Sound, Privacy), and artist and profile section titles are bigger. On desktop the Sound menu, official versions, saving lyrics, taste export and import work again.
@@ -26,7 +33,7 @@
 - Plugins › Test your plugin: *Screenshots and a searchable API* (Glyph's own MCP server has `plugin_api_search` and `screenshot` now, so an assistant can search everything a plugin can use and look at what it made inside the real app; `preview.mjs` and `api.mjs` do the same without the app, in the demo app and in CI, and `mcp.mjs` offers both and the validator as MCP tools), for people and AI assistants. Using Glyph › AI assistants lists the two new tools.
 - Docs review: options that need the **Advanced** switch are marked on their pages; corrected the direct mode address (`server_url = "off"`), the *Playback & search* names, the Glyph Drift path, Wear OS and Google Play bundles (install page), the Taste file and time-of-day taste, the Listening now and top songs cards, profile badges and follows, the companion's HTTP/2 tunnel and hourly updater, and the new server routes and the `accounts badges` command.
 
-- App 0.16.1: plugin content slots, expanded plugin controls, AI plugin API search and screenshots, moving cover backgrounds, word-by-word phone lyrics, phone library/search/navigation fixes, and many bug fixes. The AI assistants page documents the new tools.
+- App 0.16.2: plugin content slots, expanded plugin controls, AI plugin API search and screenshots, moving cover backgrounds, word-by-word phone lyrics, phone library/search/navigation fixes, and many bug fixes. The AI assistants page documents the new tools.
 - App 0.15.4: listening statistics are on by default now (*Settings › Playback › Content*). The statistics page, Glyph Drift, the Taste engine and tag rows, Skip songs that can't play, Search longer, Volume level, Play on MPD, Animations, the Sources tab and the About support rows are marked **Advanced** in the settings reference, which says what needs the Advanced switch. Plugin pages sit above Glyph's own sidebar entries.
 - App 0.15.4: plugins can be a plain JavaScript file (`main.js`, no build step, see Scripts), add commands to the quick search with shortcuts, menu entries for playlists, artists and albums, their own sidebar page, skip rules (`player.skip`), playlist sort and remove duplicates, `ui.open_url` and `ui.copy`, and new events (track end, queue, like, skipped, command, page). The *Rules* plugin by the Glyph team is the first full example. Plugin manifest: `commands`, `page`, `menus` with `menu`, and `min_app` "0.15.4".
 - Server: the plugin check page at glyph.my/plugins/check runs the plugin rules on a GitHub repo or a `glyph-plugin.json` and opens a pull request to list it.

@@ -35,19 +35,20 @@ keys are never printed. Restart the server after a change.
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `bind` | `0.0.0.0:8787` | address to listen on (443 with TLS) |
-| `public_url` | – | URL your apps use |
+| `public_url` | - | URL your apps use |
 | `cache_dir`, `cache_entries` | memory, 10000 | response cache |
 | `trust_proxy` | false | read client IPs from a reverse proxy |
 | `rate_limit_per_min` | 60 | anonymous requests per minute and IP |
 | `require_account` | false | only signed-in apps |
 | `proxy_audio` | true | stream audio through the server |
 | `ytdlp_path` | PATH | yt-dlp executable |
-| `web_dir` | – | folder of a built [web player](../using-glyph/web-player.md) to serve at `/web` (env `GLYPH_WEB_DIR`) |
+| `web_dir` | - | folder of a built [web player](../using-glyph/web-player.md) to serve at `/web` (env `GLYPH_WEB_DIR`) |
 | `account_max_mb` | 50 | space per account in MB (synced data and pictures) |
 | `max_accounts` | 0 | maximum total accounts allowed on this server; `0` = no limit (env `GLYPH_MAX_ACCOUNTS`) |
-| `min_app_version` | – | oldest app version accepted; older apps get `426 app_outdated` (env `GLYPH_MIN_APP_VERSION`) |
-| `tls.domain`, `tls.email` | – | automatic HTTPS |
-| `keys.*` | – | provider API keys |
+| `min_app_version` | - | oldest app version accepted; older apps get `426 app_outdated` (env `GLYPH_MIN_APP_VERSION`) |
+| `service_domain` | - | site every link and redirect points to (docs, status, product hosts); empty = `glyph.my` (env `GLYPH_SERVICE_DOMAIN`) |
+| `tls.domain`, `tls.email` | - | automatic HTTPS |
+| `keys.*` | - | provider API keys |
 
 Every option also has an environment variable (shown by `glyph config list`),
 which wins over the file, handy for Docker.

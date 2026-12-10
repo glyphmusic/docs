@@ -173,7 +173,7 @@ Glyph rewrites the HTML into safe tags first; the list is in
 
 ## A button in the title bar
 
-Set `"topbar": true` in [`page`](manifest.md#page) (needs Glyph 0.15.5) and
+Set `"topbar": true` in [`page`](manifest.md#page) (needs Glyph 0.16.0) and
 your plugin gets a button in the title bar, beside the status marks. It opens
 your page. Show a short status next to it with `glyph.ui.status`:
 
@@ -195,7 +195,7 @@ The text looks like a tag and has up to 24 characters.
   "id": "play-counter",
   "name": "Play Counter",
   "version": "1.0.0",
-  "min_app": "0.15.5",
+  "min_app": "0.16.0",
   "kind": "plugin",
   "main": "main.js",
   "permissions": ["playback"],
@@ -232,7 +232,7 @@ open the page, and **Start again** to count from zero.
 
 ## Mark songs
 
-With the `songs` permission (needs Glyph 0.15.5) your plugin can read song
+With the `songs` permission (needs Glyph 0.16.0) your plugin can read song
 details (`downloaded`, `cover`, `source`, `isrc`, `link`) and change how songs
 look in lists: a badge on the cover, a tag next to the title, your own text, a
 colour, or hide a song.
@@ -269,7 +269,7 @@ songs](api.md#mark-songs--songs).
   "id": "saved-badge",
   "name": "Saved Badge",
   "version": "1.0.0",
-  "min_app": "0.15.5",
+  "min_app": "0.16.0",
   "kind": "plugin",
   "main": "main.js",
   "permissions": ["songs"]
@@ -322,7 +322,7 @@ glyph.slot("save", null); // empty it
 
 ## More app actions
 
-Since Glyph 0.16.1 a plugin can also run these, each behind its permission:
+Since Glyph 0.16.2 a plugin can also run these, each behind its permission:
 
 ```js
 glyph.ui.search("daft punk", { filter: "artists" });        // search; run: false only fills the field

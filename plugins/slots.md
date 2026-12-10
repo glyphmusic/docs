@@ -9,7 +9,7 @@ HTML and CSS: a button in the player bar, a card on Home, a panel under the
 cover on Now Playing. Together with a [look](looks.md) (which restyles
 everything) this lets a plugin really change how Glyph looks and works.
 
-Needs Glyph 0.16.1 (`"min_app": "0.16.1"`) and code (`main`).
+Needs Glyph 0.16.2 (`"min_app": "0.16.2"`) and code (`main`).
 
 ## The places
 
@@ -32,7 +32,7 @@ takes no room. One slot per place, eight per plugin.
 
 ```json
 {
-  "schema": 3, "kind": "plugin", "min_app": "0.16.1",
+  "schema": 3, "kind": "plugin", "min_app": "0.16.2",
   "main": "main.js",
   "permissions": ["playback", "downloads"],
   "slots": [

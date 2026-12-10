@@ -16,7 +16,8 @@ Music taste & Daily Mixes**.
 **Home › Made for you** shows mixes built for you: *Daily Mix*, *For your mood*,
 *Right now* (fits the time of day) and *Discovery* (new artists close to your
 favourites), and the *Weekly Mix*. Open a mix to play it, or press **Save as
-playlist** to keep it.
+playlist** to keep it. Press the same button again to remove a saved mix from
+your library, as long as you have not changed the playlist.
 
 The mixes stay the same all day; only *Right now* follows the time of day. The
 *Weekly Mix* stays the same all week. Search for "Today's Mix" to find your

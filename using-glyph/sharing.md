@@ -67,8 +67,14 @@ People who join can add and remove songs, rename the playlist and change the
 order of its songs. Only you can change the picture, remove people and turn the
 link off. Each song shows a
 small picture of the person who added it. Someone who helps edit a playlist can
-leave it from its menu. Tap the pictures or names at the top to see everyone in
-it and open their profile.
+leave it from its menu. Tap the pictures or names at the top to see who is in
+the playlist and open their profile. Click **+** to invite someone, or to open
+the People list of the playlist.
+
+As the owner, the People list also shows **Pending invites**. Click a name or
+picture to open that profile, or the **x** next to it to cancel the invitation.
+Changes show up on their own while you look at the playlist or the People list
+(it checks again every half minute).
 
 A playlist made together can be read by the Glyph server (like playlists shown
 on your profile), so it is not end-to-end encrypted. Your other playlists stay

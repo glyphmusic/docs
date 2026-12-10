@@ -19,8 +19,9 @@ YouTube or SoundCloud players.
 
 ## Slowed, sped up and reverb (the Sound menu)
 
-Click the sound button in the player bar (on the phone: in Now Playing) to
-open **Sound**. The switch next to the title turns all of it on or off at once.
+Click the sound button in the player bar, or the sliders button in Now Playing
+(next to the volume on the computer, in the button row on the phone), to open
+**Sound**. The switch next to the title turns all of it on or off at once.
 
 | Part | What it does |
 | --- | --- |

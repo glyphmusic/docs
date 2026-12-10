@@ -72,6 +72,9 @@ Glyph. There are five:
 
 Glyph can notify you on Android when:
 
+* someone **invites you to a playlist** (tap to open the invite).
+* an **AI assistant asks for access** to Glyph (tap to open Glyph and answer;
+  this one always comes, since it needs an answer).
 * a **new version** of Glyph is ready to install (tap to open the update page).
   Until you update, a small badge shows on your profile picture and an update
   card in the side drawer takes you to Settings › About.
@@ -79,8 +82,14 @@ Glyph can notify you on Android when:
   at once are grouped into one notification; tap to open the release).
 
 Glyph checks about twice a day in the background, even while the app is closed.
-Switch either kind off under **Settings › Notifications**, or manage the two
-channels directly in Android's app notification settings.
+Switch each kind off under **Settings › Notifications**, or manage the channels
+directly in Android's app notification settings.
+
+The notification center behind the bell is fuller: it also shows **activity**
+(when someone joins your shared playlist or your Jam) and **Jam requests**
+(when someone wants to join your Jam), and it keeps everything on every device.
+Turn the bell off under **Settings › Notifications**, or click a notification
+to open what it is about.
 
 ## Background playback and offline mode
 

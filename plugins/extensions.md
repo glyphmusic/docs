@@ -31,7 +31,7 @@ A theme changes colours. An **extension** can change almost everything else:
 | show toasts, open an artist or a search, keep its own data, set timers, copy text, open a link (after the user says yes) | always | yes |
 
 An extension has `"kind": "extension"` and `"schema": 2`. With `"kind": "plugin"`
-and `"schema": 3` (Glyph 0.15.5) it works the same, and it can also hold a
+and `"schema": 3` (Glyph 0.16.0) it works the same, and it can also hold a
 look, an own `icon` and the `songs` permission. `"kind": "bundle"` lists other
 plugins that are installed together. Both are in the [manifest
 reference](manifest.md#kind).

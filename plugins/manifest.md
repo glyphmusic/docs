@@ -74,7 +74,7 @@ A plugin that brings colours, a look and code in one manifest (needs
   "name": "Saved Badge",
   "version": "1.0.0",
   "author": "your-name",
-  "min_app": "0.15.5",
+  "min_app": "0.16.0",
   "kind": "plugin",
   "icon": "icon.png",
   "theme": { "accent": "#ff7a6b" },
@@ -93,7 +93,7 @@ A bundle:
   "id": "starter-pack",
   "name": "Starter Pack",
   "version": "1.0.0",
-  "min_app": "0.15.5",
+  "min_app": "0.16.0",
   "kind": "bundle",
   "bundle": [{ "id": "sakura" }, { "id": "glyph-rules", "repo": "glyphmusic/plugins" }]
 }
@@ -199,7 +199,10 @@ version (`0.7.0`). Older Glyph versions show the plugin as **Needs a newer
 Glyph**. Themes rarely need this; extensions that use a function added in a
 later Glyph should set it. Everything new in schema 3 (the kinds `plugin` and
 `bundle`, `icon`, `look.spacing`, `page.topbar`, the `songs` permission)
-needs `"min_app": "0.15.5"`.
+needs `"min_app": "0.16.0"`.
+
+Use a version that was released. A `min_app` between two releases (say `0.16.1`
+when the next release is `0.16.2`) makes every real Glyph refuse the plugin.
 
 ### `max_app`
 
@@ -237,7 +240,7 @@ without breaking older apps.
 
 ### `icon`
 
-Optional, for every kind (needs `"min_app": "0.15.5"`). The plugin's own
+Optional, for every kind (needs `"min_app": "0.16.0"`). The plugin's own
 picture: the path of a file in the repository, next to the manifest.
 
 - `.png` (square, 32 to 1024 pixels), `.webp` or `.svg` (no `<script>`)
@@ -299,8 +302,8 @@ colours. All fields are optional, but give at least one.
 | `app_icon` | path of your own app icon: a square `.png`, 64 to 1024 pixels, at most 1 MB. Glyph 0.13.6 or newer. |
 | `radius` | corner roundness from `0` (square) over `1` (Glyph's) to `2` (very round). |
 | `radii` | corner roundness of single parts, like `radius`: `covers`, `buttons`, `fields`, `cards`, `menus`, `dialogs`, `player`. Parts not named follow `radius`. Glyph 0.14.0 or newer. |
-| `spacing` | space between and inside things: `0.5` (tight) over `1` (Glyph's) to `2` (airy). It scales all padding, margins and gaps. Glyph 0.15.5 or newer. |
-| `spacings` | space of single parts, like `spacing` (each 0.5 to 2): `page`, `rows`, `grids`, `cards`, `sidebar`, `player`, `menus`, `dialogs`, `buttons`, `fields`, `settings`. Parts not named follow `spacing`. A part Glyph does not know needs a newer Glyph. Glyph 0.15.5 or newer. |
+| `spacing` | space between and inside things: `0.5` (tight) over `1` (Glyph's) to `2` (airy). It scales all padding, margins and gaps. Glyph 0.16.0 or newer. |
+| `spacings` | space of single parts, like `spacing` (each 0.5 to 2): `page`, `rows`, `grids`, `cards`, `sidebar`, `player`, `menus`, `dialogs`, `buttons`, `fields`, `settings`. Parts not named follow `spacing`. A part Glyph does not know needs a newer Glyph. Glyph 0.16.0 or newer. |
 | `backgrounds` | up to 8 backgrounds (`.png`, `.jpg`, `.webp`, `.gif`, `.mp4`, `.webm`, at most 8 MB each), paths in the repository. They show up in **Settings › Appearance › Background**. |
 | `css` | path of a style sheet (`.css`, at most 128 KB) for the whole interface. |
 | `assets` | up to 40 files the style sheet may use with `url()`: fonts (`.woff2`, `.woff`, `.ttf`, `.otf`) and pictures (`.png`, `.jpg`, `.webp`, `.gif`, `.svg`), at most 2 MB each. |
@@ -346,8 +349,8 @@ Glyph downloads it from the same commit as the manifest and stores it as
 ### `permissions`
 
 What the code may use, from `playback`, `library`, `search`, `settings`,
-`network`, `audio`, `lyrics_provider`, `songs` (needs `"min_app": "0.15.5"`),
-`downloads` (save songs for offline listening, needs `"min_app": "0.16.1"`).
+`network`, `audio`, `lyrics_provider`, `songs` (needs `"min_app": "0.16.0"`),
+`downloads` (save songs for offline listening, needs `"min_app": "0.16.2"`).
 Each one is listed in the install warning. A permission Glyph does
 not know yet makes the plugin **Needs a newer Glyph**. The functions behind
 each permission are in the [API reference](api.md#permissions).
@@ -410,7 +413,7 @@ button on it is pressed. Needs `"min_app": "0.15.4"`.
 | `topbar` | `true` puts a button in the title bar, beside the status marks. It opens the page. Your code can show a short status next to it with `ui.status`. Default `false`. |
 | `icon` | a Glyph icon name (like `"radio"`) for that button and the sidebar entry. Empty: the plugin's own [`icon`](#icon), else a puzzle piece. |
 
-`topbar` and `icon` need `"min_app": "0.15.5"`.
+`topbar` and `icon` need `"min_app": "0.16.0"`.
 
 ```json
 "page": { "title": "Saved", "topbar": true, "icon": "download" }
@@ -423,7 +426,7 @@ Places where your code shows its own HTML, each in a locked box: up to 8, each
 `home.bottom`, `sidebar`, `player`, `now_playing`, `search`, `library`, `page`
 (needs a `page`) or `settings`. `title` (optional, 40 characters) says what the
 slot is. Your code fills a slot with `glyph.slot(id, html)` and gets a `slot`
-event when something in it is pressed. Needs code and `"min_app": "0.16.1"`.
+event when something in it is pressed. Needs code and `"min_app": "0.16.2"`.
 All about them: [Slots](slots.md).
 
 ```json

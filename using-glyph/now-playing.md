@@ -59,6 +59,9 @@ and two more:
   button in Now Playing**.
 * **Zen mode** is also available in the Now Playing view switch.
 
+Next to the volume, the sliders button opens the [Sound menu](sound.md) right
+there, without leaving Now Playing.
+
 ## Mouse wheel on the player bar
 
 Scroll over the **seek bar** to jump forward (up) or back (down), and over the

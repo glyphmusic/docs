@@ -27,6 +27,7 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | --- | --- | --- |
 | GET | `/v1/health` | version, protocol, `min_app_version`, active sources, `accounts`, `account_required`, `server_auth_required`, `capabilities` (feature names such as `jam`, `mcp_relay`, `youtube_audio`, `youtube_account_required`, `ratings`, `pair_keys`, `e2e_sync`, `wrong_song`, `video`, `taste`, `taste_engine`, `spatial`) |
 | GET | `/v1/search?q=` | NDJSON stream of `results`, `provider_error` and `done` events |
+| POST | `/v1/search/pick` | `SearchPickRequest` (`query`, `track`, `listened_ms`, `duration_ms`, `skipped`): records an anonymous search pick to improve ranking; answer `{ "recorded" }` |
 | POST | `/v1/resolve` | `ResolveRequest` → playback source (`?direct=1` returns direct provider URLs without proxying) |
 | GET | `/v1/audio/:provider/:id` | audio stream with byte ranges; `?quality=low\|standard\|high` |
 | POST | `/v1/download` | track → download reference, or `null` if not allowed |
@@ -36,12 +37,22 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | GET | `/v1/artist?name=` | whole artist page (bio, photo, banner, top songs, discography, similar artists), cached 14 days |
 | POST | `/v1/artist/follow` | follow or unfollow an artist (`name`, `on`), signed in; the answer carries `glyph_fans`, the artist's Glyph follower count |
 | POST | `/v1/artist/follows` | sync the whole followed-artist list of the signed-in account |
+| POST | `/v1/artists/meta` | `{ names }`: verified pictures and badges for artist cards in one batch |
 | GET | `/v1/chart` | public popular tracks chart |
+| GET | `/v1/community/charts?limit=` | most saved and most played songs across Glyph listeners, 1 to 50 and 20 by default (`most_liked`, `most_played`) |
+| POST | `/v1/community/like` | `{ track, on }`: count or uncount a song for this listener in the community charts |
+| POST | `/v1/community/likes` | `{ tracks }` (300 at most): sync the whole liked list of this listener; answer `{ "count" }` |
+| POST | `/v1/community/play` | `{ track }`: count one play for this listener (capped per day) |
+| POST | `/v1/community/clear` | clears this listener's community chart counts (opt out) |
 | POST | `/v1/import/spotify` | `{url}` of a public Spotify, Deezer or YouTube playlist, a SoundCloud link (set, likes, tracks, song) or a Last.fm profile |
 | POST | `/v1/cover` | track → `{ url, album }` (cover URL from allowed image hosts plus cached album name) |
 | POST | `/v1/cover/img?size=low\|medium\|high` | track → the cover as a JPEG (200, 512 or 1000 px). The server downloads the big picture once, makes all three sizes and keeps them cached; album in `x-glyph-album` |
 | POST | `/v1/youtube/hint` | share a found YouTube video id for a song, so other apps find it faster (`youtube_hints`) |
 | POST | `/v1/spatial/check` | `{ items: [{ track, video? }] }`: which of these songs have a real surround version. The server answers from its cache and checks the rest itself (yt-dlp, at most 8 items), one `fact` per song in the same order (`spatial`) |
+| POST | `/v1/versions/resolve` | `{ track }`: official slowed, super slowed, ultra slowed and sped up versions, found once for everyone and cached (`versions`, `cached`) |
+| POST | `/v1/versions/pick` | `{ base, version, label, kind }`: what listeners pick ranks first (`ok`, `versions`) |
+| POST | `/v1/tracks/availability` | `{ tracks: [{ key, title, artist }] }`: which songs are marked unavailable globally; answer `{ unavailable: [key] }` |
+| POST | `/v1/tracks/unavailable` | `{ track, unavailable, reason? }`: mark a song unavailable or playable again; answer with the resulting state |
 | POST | `/v1/match/alternatives` | other versions of a song, ranked, with streamable audio URLs (`wrong_song`) |
 | POST | `/v1/match/report` | report the right version; the shared match only changes once enough listeners agree (`wrong_song`) |
 | GET | `/v1/video/search` | music videos for a song (`video`) |
@@ -49,6 +60,7 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | GET | `/v1/video/youtube/:id` | the video stream itself, with byte ranges (`video`) |
 | POST | `/v1/taste/tags` | genre, mood and era tags for artists (`taste`) |
 | POST | `/v1/taste/collab` | artists that similar listeners like (`taste`) |
+| POST | `/v1/taste/theme` | `{ theme, query?, hide_explicit?, taste? }`: shared cached songs for a mood or genre, plus an optional taste mix (`taste`) |
 | GET | `/v1/taste/onboarding` | starter artists for the taste picker (`taste`) |
 | POST | `/v1/taste/recommend` | recommendations, Daily Mixes and radio from taste signals (`taste_engine`) |
 
@@ -106,7 +118,7 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | PUT | `/v1/profile/now` | the song playing now; shown on the profile only while `show_now` is on |
 | PUT | `/v1/profile/artists` | top artists for the profile; shown only while `show_artists` is on |
 | GET | `/v1/playlists/search?q=` | search the playlists people show on their public profile (name contains `q`, 1 to 100 characters, newest first, at most 30); signed in |
-| GET | `/v1/collab` | shared playlists you are a member of, direct invites for you, and the ids of your own shared playlists; signed in |
+| GET | `/v1/collab` | shared playlists you are a member of, direct invites for you, and your own shared playlists with their pending invites; signed in |
 | GET | `/v1/collab/:handle/:id` | a shared playlist with its songs, who added each song and its people (owner or member, else 404) |
 | POST | `/v1/collab/:handle/:id/edit` | `{ add?: Track[], remove?: string[], name?: string, order?: string[] }`: a member adds, removes or reorders songs or renames the playlist (`order` lists every song id) (`409 not_ready` while the owner's device has not shared the playlist yet) |
 | POST / DELETE | `/v1/collab/:handle/:id/invite` | owner: `{ handle? }` invites one person, or with no handle returns the open invite link `{ code, url }`; `DELETE` closes the link |

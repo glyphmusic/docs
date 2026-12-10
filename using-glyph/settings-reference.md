@@ -154,6 +154,7 @@ pop-up in the app while Glyph is open.
 | Notification center: Bell | Show the bell at the top right. It opens your notifications; *View all* opens them as a page. |
 | Notification center: each kind | Choose which of the four kinds show in the list behind the bell. |
 | Notification center: read and removed | Not a setting: which notifications you read or removed follows your account, so they stay gone on all your devices. Remove one with its x button; on the phone you can also swipe it to the left or right. Hiding a new release on Home (right-click or long press › **Hide**) also removes its notification, and the other way round. |
+| Notification center: opening | Click a notification to open what it is about: the playlist, the invite or the release. Click a person's name or picture to open their profile. |
 
 ## Account
 
