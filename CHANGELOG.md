@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.6 - 2026-12-12
+
+- Glyph Browser 0.1.1 now has instructions for adding shortcuts, switching between web and music search and using tab menus.
+- The API reference covers Deezer playlist search in Glyph server 0.15.10.
+
 ## 0.11.5 - 2026-12-10
 
 - App 0.17.6 and server 0.15.6 (with r-dlp 0.3.1, which looks songs up concurrently): pending invites show in the People list of a shared playlist (Sharing), the quick Sound button next to the volume in Now Playing (Sound, Now Playing), notifications open what they are about (Settings reference, Android app), and the Now Playing background can be moving cover colors, the artist image or off (Now Playing).

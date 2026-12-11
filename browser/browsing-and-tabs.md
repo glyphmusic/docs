@@ -6,20 +6,20 @@ description: Use Glyph Browser's minimal start page, Web and Music search, tabs,
 
 ## Start page
 
-Every new tab opens on a minimal start page built around three elements:
+Every new tab opens on a minimal start page:
 
-1. **Glyph compass mark**
-2. **Search bar** with an inline **Web / Music** switch
-3. **Shortcut and bookmark tiles** (default shortcuts to Glyph Web, Glyph ID, Plugins, and Glyph Music, plus your saved bookmarks)
+* the **Glyph compass mark** on Glyph Music's glow background
+* a **search bar** whose leading icon switches between **Web** (searches with your chosen search engine) and **Music** (sends the search straight to Glyph Music on your computer)
+* your own **shortcuts**. The start page begins empty: click **+ Add shortcut**, give it a name and address, and press Enter. Right-click a shortcut to change or remove it. Up to 12 shortcuts.
 
-Switch the search bar pill between **Web** (searches with your chosen search engine) and **Music** (sends the search straight to Glyph Music on your computer).
+Each shortcut and tab shows the site's icon, saved on this device so it shows at once next time.
 
 ## Address bar and navigation
 
 The top toolbar provides Back, Forward, Reload/Stop, Home, the unified address/search bar, the **Glyph** panel toggle, and the browser menu.
 
 * Entering a domain or URL navigates directly (`https://` is added automatically when omitted; `localhost` and local IPs allow `http://`).
-* Entering plain keywords searches with your default search engine (**DuckDuckGo**, **Brave**, **Google**, or **Startpage**).
+* Entering plain keywords searches with your default search engine. Ten are built in: **DuckDuckGo**, **Brave**, **Startpage**, **Google**, **Bing**, **Ecosia**, **Qwant**, **Kagi**, **Mojeek** and **Perplexity**. Pick one under `glyph://settings`; each shows a short line about what it is good for.
 * Entering internal `glyph://` addresses opens built-in browser pages (see [Built-in pages](#built-in-pages)). `about:history` and the like work too.
 * Clicking links that use `target="_blank"` or `window.open(...)` opens them cleanly in a new tab instead of spawning popup windows.
 
@@ -31,8 +31,9 @@ The top toolbar provides Back, Forward, Reload/Stop, Home, the unified address/s
 * **Find in page:** `Ctrl F` opens a find bar above the page. `Enter` jumps to the next match, `Shift Enter` to the previous one.
 * **Print:** `Ctrl P` or **Print** in the menu.
 * **Tab persistence:** turn **Reopen tabs** on under `glyph://settings` to restore your open tabs on launch.
-* **Bookmarks:** click the star icon in the address bar on any page to bookmark or unbookmark it. Bookmarks appear as quick tiles on the start page and in the browser menu.
+* **Bookmarks:** click the star icon in the address bar on any page to bookmark or unbookmark it. Bookmarks show in the browser menu and on `glyph://bookmarks`.
 * **Local history:** browsing history and recent pages always remain strictly local on your device, even when Glyph ID bookmark sync is turned on.
+* **Right-click menus:** on Windows, a right-click inside a page opens Glyph's own menu instead of the webview's, so a site cannot hide it: open a link in a new tab, copy its address, open or copy a picture, or **Play in Glyph Music** for links to songs and videos. Right-click a tab, a bookmark or a shortcut for the things you can do there. A right-click inside a text field gives Cut, Copy, Paste and Select all.
 
 ## Keyboard shortcuts
 

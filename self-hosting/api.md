@@ -27,6 +27,7 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | --- | --- | --- |
 | GET | `/v1/health` | version, protocol, `min_app_version`, active sources, `accounts`, `account_required`, `server_auth_required`, `capabilities` (feature names such as `jam`, `mcp_relay`, `youtube_audio`, `youtube_account_required`, `ratings`, `pair_keys`, `e2e_sync`, `wrong_song`, `video`, `taste`, `taste_engine`, `spatial`) |
 | GET | `/v1/search?q=` | NDJSON stream of `results`, `provider_error` and `done` events |
+| GET | `/v1/search/playlists?q=` | Search public Deezer playlists with 3 to 100 characters. Returns up to 25 matches within the server track limit, or an empty list when Deezer is disabled. |
 | POST | `/v1/search/pick` | `SearchPickRequest` (`query`, `track`, `listened_ms`, `duration_ms`, `skipped`): records an anonymous search pick to improve ranking; answer `{ "recorded" }` |
 | POST | `/v1/resolve` | `ResolveRequest` → playback source (`?direct=1` returns direct provider URLs without proxying) |
 | GET | `/v1/audio/:provider/:id` | audio stream with byte ranges; `?quality=low\|standard\|high` |
