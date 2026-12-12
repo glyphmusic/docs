@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Explain how to transfer locally saved songs and shared links from Liner.
+
 ## 0.11.6 - 2026-12-12
 
 - Glyph Browser 0.1.1 now has instructions for adding shortcuts, switching between web and music search and using tab menus.

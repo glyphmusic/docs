@@ -15,6 +15,7 @@ Open **Settings › Transfer music** or **Library › Transfer music**.
 | From | What comes over | How |
 | --- | --- | --- |
 | Spotify | liked songs, playlists | copy them in the Spotify app and paste |
+| Liner | locally saved songs, albums and public playlists | select saved tracks on desktop or paste share links |
 | YouTube Music | playlists, liked music | playlist links; private lists from a Google Takeout file |
 | SoundCloud | likes | link to your public profile |
 | Deezer | favourites, playlists, albums, artists | link to your public profile |
@@ -60,6 +61,17 @@ work the same way: open them and copy the songs.
 You can also paste the copied songs straight into the search bar: Glyph opens
 *Transfer music* with them.
 
+### Liner
+
+Open **Transfer music** and choose **Liner**. If Glyph finds Liner’s local
+library on this computer, choose **Select saved tracks**. You can also paste
+links copied with **Share** in Liner, including individual tracks and albums.
+Review the song counts and choose where each list should go before transferring.
+
+Glyph reads song details from the local index or the public share page. It
+does not sign in to Liner, copy audio or read private playlists. Likes that
+are only stored in your Liner account need to be shared separately.
+
 ### YouTube Music
 
 * **Public or unlisted playlists:** copy the link (*Share › Copy*) and press
@@ -93,6 +105,7 @@ Paste a link into **New playlist**, into search, or under *Playlist by link*:
 | Deezer | playlists, albums, artists, profiles, songs, `deezer.page.link` |
 | SoundCloud | sets, likes, a user's tracks, songs, `on.soundcloud.com` |
 | YouTube | playlists (also YouTube Music) |
+| Liner | shared tracks, albums and public playlists on `link.tryliner.fun` |
 | Apple Music | public playlists and albums |
 | Bandcamp | albums and songs |
 | Last.fm | profiles (loved tracks) |
