@@ -20,7 +20,7 @@ Everything here is under **Settings › Appearance**.
 | Mini player | a slim bar or a card with a big cover |
 | Performance | **Full effects** or **Performance mode** (see below) |
 | Animations | **Graphics card (GPU)** or **Processor (CPU)** draws the background (see below). With **Advanced** on. |
-| Save power in the background | the glow runs at 10 fps while Glyph is not the active window. With **Advanced** on. |
+| Save power in the background | pauses the glow and background videos when you switch windows. With **Advanced** on. |
 | Startup animation | streams of light form the logo when Glyph starts. With **Advanced** on. |
 
 ## Background visualizer

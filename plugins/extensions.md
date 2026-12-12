@@ -174,6 +174,9 @@ Glyph                                    your plugin (its own thread)
   stopped for that event; three failures in a row stop the plugin, and Glyph
   says so. Waiting for an answer from Glyph or the network costs nothing.
 - **64 MiB of memory**, 1 MiB of storage, 32 timers.
+- **Repeated events** share a [processing budget](api.md#limits). If a
+  plugin uses its credit, Glyph delays its next event. Each startup or event
+  can make up to 128 host operations, including reads and logs.
 - **State lives in memory** while Glyph runs. What must survive a restart goes
   into `storage.set`.
 

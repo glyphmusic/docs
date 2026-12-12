@@ -134,7 +134,7 @@ More in [Sound](sound.md).
 | Mini player | Bar or Card. |
 | Performance | **Full effects** or **Performance mode** (lighter background and effects). *Device* |
 | Animations | **Graphics card (GPU)** or **Processor (CPU)** for the moving background, with *Try again* after a GPU fallback. *Device* **Advanced.** |
-| Save power in the background | 10 fps glow while Glyph is not the active window. **Advanced.** |
+| Save power in the background | Pause the glow and background videos while another window is active. **Advanced.** |
 | Startup animation | Light streams form the logo at start. **Advanced.** |
 
 More in [Appearance](appearance.md).

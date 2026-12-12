@@ -346,6 +346,9 @@ glyph.ui.copy("Song - Artist");                   // shows a short note
 ## Limits
 
 - `main.js` is at most 2 MiB of UTF-8 text.
+- Requests, replies and events are limited to 4 MiB each. Each startup or
+  event can make up to 128 host operations, including logs and rejected calls.
+  Glyph [paces repeated events](api.md#limits) to limit sustained processor use.
 - 64 MiB of memory. Starting may take 4 seconds, each event 1 second. Time
   spent waiting for Glyph's answers does not count. A script that runs too
   long is stopped, and after a few strikes the plugin is turned off.

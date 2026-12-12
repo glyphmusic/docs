@@ -369,6 +369,8 @@ know.
 | memory | 64 MiB |
 | work per `glyph_start` | about 4 billion instructions |
 | work per event | about 1 billion instructions |
+| sustained event processing | 50 ms per second per plugin, with 100 ms of burst credit |
+| host operations per startup or event | 128, including reads, logs and rejected calls |
 | failures in a row before the plugin stops | 3 |
 | one request, answer or event | 4 MiB |
 | wait for Glyph's answer | 20 s |
@@ -381,6 +383,11 @@ know.
 | calls per second | 30 per plugin and 30 combined at the app gateway |
 | service calls per minute | 12 per plugin and 12 combined at the app gateway |
 | external requests per minute | 30 per plugin |
+
+Glyph delays the next event when a plugin uses up its credit. Time waiting
+for an app reply or a network request does not count. A single event may
+use more than the credit, subject to its own execution limit. Timers may
+therefore fire later than requested.
 
 A stopped plugin shows the reason on its page and in its detail view;
 switching it off and on, Reload (local plugins) or restarting Glyph starts it

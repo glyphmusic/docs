@@ -103,6 +103,7 @@ embedded player keep playing on this computer.
 
 ## Background animation
 
-The glowing background drops to 10 fps while Glyph is not the active window.
-Turn *Save power in the background* off (with **Advanced** on) to keep full speed. Its shape and
-strength are under [Appearance](appearance.md).
+The glow and background videos pause when you switch windows and resume when
+you return. To keep them moving, turn on **Advanced** and switch off
+*Save power in the background* under [Appearance](appearance.md).
+Looping interface and theme animations still pause. Music keeps playing.

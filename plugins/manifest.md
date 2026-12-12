@@ -298,6 +298,7 @@ colours. All fields are optional, but give at least one.
 | `mono` | the monospaced font (numbers, ASCII art), like `font`. Glyph 0.13.6 or newer. |
 | `home`, `sidebar`, `tabs` | parts of the home page, the sidebar and the phone tabs to put first (`order`) or hide (`hide`). See [Looks](looks.md#home-page-sidebar-and-tabs). Glyph 0.13.6 or newer. |
 | `sidebar_position` | `"left"` (Glyph's) or `"right"`: where the sidebar sits on computers. Glyph 0.13.6 or newer. |
+| `shell` | Arrange navigation and playback controls and add custom music sections to Home. See [Navigation, player and Home blocks](looks.md#navigation-player-and-home-blocks). |
 | `splash` | own startup animation: ASCII `art`, optional `tint` and `speed`. See [Looks](looks.md#startup-animation). Glyph 0.13.6 or newer. |
 | `app_icon` | path of your own app icon: a square `.png`, 64 to 1024 pixels, at most 1 MB. Glyph 0.13.6 or newer. |
 | `radius` | corner roundness from `0` (square) over `1` (Glyph's) to `2` (very round). |
@@ -423,7 +424,8 @@ button on it is pressed. Needs `"min_app": "0.15.4"`.
 
 Places where your code shows its own HTML, each in a locked box: up to 8, each
 `{ "id", "place", "title" }`, one per place. `place` is `home.top`,
-`home.bottom`, `sidebar`, `player`, `now_playing`, `search`, `library`, `page`
+`home.bottom`, `shell.top`, `shell.bottom`, `queue`, `list`, `artist`,
+`sidebar`, `player`, `now_playing`, `search`, `library`, `page`
 (needs a `page`) or `settings`. `title` (optional, 40 characters) says what the
 slot is. Your code fills a slot with `glyph.slot(id, html)` and gets a `slot`
 event when something in it is pressed. Needs code and `"min_app": "0.16.2"`.

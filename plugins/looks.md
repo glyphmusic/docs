@@ -145,7 +145,7 @@ Glyph 0.13.6 or newer.
 
 | Area | Parts |
 | --- | --- |
-| `home` (the home page) | `greeting`, `cards` (the big cards at the top), `recent`, `new_releases`, `mixes`, `recs` (recommended), `trending` (popular) |
+| `home` (the home page) | `greeting`, `cards`, `recent`, `new_releases`, `mixes`, `recs`, `community_played`, `community_liked`, `trending`, `block_<id>` for each of your own sections |
 | `sidebar` (computer) | `home`, `search`, `library`, `now_playing`, `lists` (your recent lists and artists) |
 | `tabs` (the tabs at the bottom on phones) | `home`, `search`, `library` |
 
@@ -154,6 +154,58 @@ people can always reach **Settings › Plugins**. A name Glyph does not know is
 skipped, so a layout made for a newer Glyph still works. If two plugins change
 the same area, the first one by name wins. These fields need Glyph 0.13.6 or
 newer.
+
+## Navigation, player and Home blocks
+
+The `look.shell` field works in themes and extensions in Glyph 0.18.1 or later. Glyph renders
+the controls and music. You need no code or permissions to use it. A look
+never receives the songs, listening history or playback credentials.
+
+```json
+"look": {
+  "shell": {
+    "navigation": "rail",
+    "player": "inset",
+    "mobile": "player-first",
+    "mix_art": "track",
+    "transport": { "order": ["previous", "play", "next"] },
+    "tools": { "order": ["queue", "volume"], "hide": ["mini"] },
+    "blocks": [
+      { "id": "wave", "style": "hero", "source": "auto",
+        "title": { "en": "My\nWave", "de": "Meine\nWelle" } },
+      { "id": "favourites", "style": "rows", "source": "liked", "limit": 6 }
+    ]
+  },
+  "home": { "order": ["block_wave", "mixes", "block_favourites"], "hide": ["greeting"] }
+}
+```
+
+| Shell field | Choices |
+| --- | --- |
+| `navigation` | `rail` for icons, `wide` for labels, `top` for a horizontal bar. Omit to keep the resizable sidebar. |
+| `player` | `bottom` spans the window, `inset` leaves room for the sidebar, `top` sits under the title bar. Omit for automatic placement. Full-screen playback keeps its own controls. |
+| `mobile` | `player-first` or `tabs-first` in the bottom dock. Landscape phones with a side rail keep that rail. |
+| `mix_art` | `glyph` for the usual artwork or `track` for a song cover on mix cards. |
+| `transport` | Order or hide `shuffle`, `previous`, `play`, `next`, `repeat`. The manifest must keep `play`. |
+| `tools` | Order or hide `more`, `effects`, `devices`, `volume`, `mini`, `queue`. |
+
+Use up to eight `blocks`. Each needs a unique `id` of 1 to 32 lowercase
+letters, digits, underscores or hyphens. Choose `hero` for a large play
+button and a button to open the selection, `cards` for a horizontal shelf,
+or `rows` for a grid of songs. The optional `title` accepts plain text or
+translations of up to 80 characters each. The `limit` sets the selection size
+from 1 to 24 songs, with 12 by default.
+
+Use `mix` for the first available mix, `recs`, `liked`, `recent`, `trending`,
+`community_played` or `community_liked`. The `auto` source tries the first
+five in that order. Glyph skips empty blocks. A block comes before the
+built-in sections unless you place it with `home.order`. Use `home.hide` to
+remove a built-in section when your block already shows its songs.
+
+The first active plugin with a shell supplies the entire shell. Users can
+keep their own layout in the plugin's settings and still use its colours
+and style sheet. Scope layout-specific CSS to `[data-navigation]`,
+`[data-player]`, `[data-mobile]` or `[data-block]` to respect that choice.
 
 ## Sidebar on the right
 
@@ -275,6 +327,12 @@ styles, for the whole interface. Anything CSS can do is allowed: change
 colours, sizes, spacing and fonts, move things with grid and flex, hide parts
 with `display: none`, add borders, shadows or textures.
 
+Glyph pauses infinite CSS animations while the window is inactive. They
+resume from the same point when it regains focus. Slow, linear decorations
+that repaint a pseudo-element on every frame use roughly 24 steps per
+second, or 12 on phones and in Performance mode. Prefer animating transforms
+and opacity for smoother motion.
+
 ### Hooks you can rely on
 
 Glyph's own class names can change in any version. These stay:
@@ -283,6 +341,14 @@ Glyph's own class names can change in any version. These stay:
 | --- | --- |
 | `:root` | the whole app (set variables here) |
 | `[data-skin]` | the main window (computer) or the phone screens |
+| `[data-view="home"]` | current page on the skin root. Other values include `search`, `library`, `list`, `artist`, `now_playing` and `plugin`. |
+| `[data-block="wave"]` | your block by id. Use `[data-style="rows"]` to match a style. |
+| `[data-section="mixes"]` | a built-in Home section. Use `personalized` for the suggestions grouped with `recs`. |
+| `[data-control="queue"]` | a player control by its transport or tool name. Scope with `[data-part="player-bar"]`, `[data-part="now-playing"]` or `[data-part="hero"]`. |
+| `[data-filter="artists"]` | the search results view with the artist filter selected. Other values are `all`, `tracks`, `albums`, `playlists` and `plugins`. |
+| `[data-kind="playlist"]` | a list or library card by kind. Examples include `album`, `liked`, `recent` and `downloads`. |
+| `[data-active="true"]` | the current timed lyric line in the player or phone lyrics view |
+| `[data-expanded]` | the full lyrics screen on a phone |
 | `[data-part="titlebar"]` | the bar at the top with search |
 | `[data-part="sidebar"]` | the left sidebar |
 | `[data-part="page"]` | the page in the middle |
@@ -296,7 +362,7 @@ Glyph's own class names can change in any version. These stay:
 | `[data-part="mini-player"]` | the mini player (bar and card) |
 | `[data-part="tab-bar"]` | the tabs at the bottom (phones) |
 | `[data-part="mini-bar"]` | the small player above the tabs (phones) |
-| `[data-part="now-playing"]` | the full-screen player (phones) |
+| `[data-part="now-playing"]` | the expanded player on computers and phones |
 | `[data-part="list-glow"]` | the colour wash at the top of playlists, albums and mixes (`display: none` takes it away) |
 | `[data-part="plugin-page"]` | a plugin's own page (the `ui.page` content) |
 | `[data-part="plugin-topbar"]` | a plugin's title bar button, with its status |
@@ -304,10 +370,68 @@ Glyph's own class names can change in any version. These stay:
 | `[data-part="song-deco-title"]` | what a plugin puts next to a title: the tag, its own title text and HTML |
 | `[data-part="song-deco-row"]` | what a plugin puts on a song row: its HTML |
 
-The last three are made by plugins with the `songs` permission (see
+These additional `data-part` values let you style individual pieces.
+
+| Area | Parts |
+| --- | --- |
+| Window | `workspace`, `sidebar-dock`, `panel-dock`, `player-dock`, `page-frame`, `page-scroll`, `page-content` |
+| Navigation | `title-start`, `logo`, `history`, `title-center`, `title-end`, `window-controls`, `navigation`, `shortcuts`, `navigation-tools`. Use `[data-item="library"]` and `[aria-current="page"]` on navigation buttons. |
+| Home | `home`, `home-cards`, `home-section`, `home-block`, `hero`, `hero-title`, `hero-art`, `hero-actions`, `block-rows`, `heading`, `section-title`, `section-accent`, `shelf` |
+| Cards | `mix-card` (with `data-index` and `--mix-hue`), `mix-art` and `mix-label` with track covers, `song-card`, `list-card`, `artist-card`, `release-card`, `card-art`, `card-title`, `card-subtitle` |
+| Songs | `song-row`, `song-index`, `song-cover`, `song-meta`, `song-title`, `song-artist`, `song-album`, `song-duration`, `song-like`, `song-more` |
+| Search | `search`, `search-field`, `search-popup`, `search-filters`, `filter`, `kind-label`, `search-history`, `search-recent`, `search-suggestions`, `search-suggestion`, `search-results`, `search-artist`, `search-album`, `search-mix`, `search-lyrics` |
+| Library | `library`, `library-header`, `library-actions`, `library-filters`, `library-grid`, `library-card`, `library-artists` |
+| Playlists and albums | `list`, `list-header`, `list-summary`, `list-cover`, `list-info`, `list-kind`, `list-title`, `list-meta`, `list-actions`, `list-primary`, `list-secondary`, `play-button`, `local-search`, `local-search-field`, `list-sticky`, `list-columns`, `list-rows` |
+| Artists | `artist`, `artist-header`, `artist-photo`, `artist-info`, `artist-name`, `artist-meta`, `artist-actions`, `artist-about`, `artist-body`, `artist-popular`, `artist-tracks`, `artist-liked`, `artist-releases`, `artist-similar` |
+| Queue | `queue`, `queue-title`, `queue-current`, `queue-group`, `queue-row` |
+| Playback | `player-tint`, `player-track`, `player-open`, `player-center`, `transport`, `timeline`, `player-actions`, `player-tools`, `player-title`, `player-artist`, `player-time`, `player-volume`, `slider-track`, `slider-fill`, `slider-thumb` |
+| Expanded player | `player-backdrop`, `now-playing-toolbar`, `now-playing-body`, `now-playing-controls`, `now-playing-cover`, `now-playing-meta`, `lyrics`, `lyrics-scroll`, `lyrics-line`, `lyrics-plain` |
+| Phones | `mobile-pane`, `mobile-header`, `mobile-dock`, `side-rail`, `mobile-drawer`, `drawer-profile`, `drawer-item`, `devices` |
+| Plugin content | `plugin-slot` with `data-place`. Target individual frames by `data-plugin` and `data-slot`. |
+
+The song decorations are made by plugins with the `songs` permission (see
 [Mark songs](api.md#mark-songs--songs)). A plugin that is both a look and a
 script can style its own marks with the CSS classes it sets (`class` in a
 decoration) in its style sheet.
+
+### Styling individual pages
+
+When `look.shell.mix_art` is `track` and a cover is available, the
+`mix-label` element exposes the mix number in `data-index` and the local
+translation of “Mix” in `data-label`. Use these attributes to number
+the covers while keeping the mix title on the card.
+
+Start a rule with the page or component you want to change. The same song
+title can appear in Search, a playlist and the queue at once.
+
+```css
+[data-part="search-filters"] [data-part="filter"][aria-pressed="true"] {
+  background: var(--accent);
+  color: #10140d;
+}
+[data-part="library-card"][data-kind="liked"] [data-part="card-title"] {
+  color: var(--accent);
+}
+[data-part="list"][data-kind="playlist"] [data-part="list-header"] {
+  background: linear-gradient(180deg, var(--list-color, #233124), transparent);
+}
+[data-part="artist"] [data-part="artist-name"] { letter-spacing: -.03em; }
+[data-part="player-bar"] [data-part="slider-fill"] { background: var(--accent); }
+[data-part="lyrics"] [data-part="lyrics-line"][data-active="true"] { color: white; }
+```
+
+On desktop, `list-header` supplies `--list-color` when Glyph has extracted
+a colour from the cover. Give it a fallback for missing or still loading art.
+Use `list-glow` to adjust the existing wash. Keep the height of individual
+song rows unchanged. Glyph measures scroll positions and drag targets using
+the row height. Apply spacing to the list around the rows.
+
+The phone library uses rows and the desktop library uses a grid. Both
+expose `library-card`. On phones the player opens over the current page,
+so scope player rules to `[data-part="now-playing"]`. The phone lyrics
+screen has its own `[data-part="lyrics"][data-expanded]` root. A compact
+player, a track without timed lyrics or a page without a photo may omit
+parts. Keep the playback controls and the text readable in each case.
 
 ### Variables
 
@@ -344,7 +468,7 @@ The accent and the window background come from the theme (`--accent`,
 [data-part="player-bar"] {
   border-radius: calc(var(--radius) * 2);
 }
-[data-part="titlebar"] .logo {
+[data-part="titlebar"] [data-part="logo"] {
   display: none;
 }
 ```

@@ -11,12 +11,20 @@ everything) this lets a plugin really change how Glyph looks and works.
 
 Needs Glyph 0.16.2 (`"min_app": "0.16.2"`) and code (`main`).
 
+Glyph pauses CSS animations inside the frame while another window is active.
+The frame stays mounted, so switching windows preserves input and scroll state.
+
 ## The places
 
 | `place` | Where | Grows up to |
 | --- | --- | --- |
 | `home.top` | Home, above everything | 800 px |
 | `home.bottom` | Home, below everything | 800 px |
+| `shell.top` | Above the scrolling desktop page | 96 px |
+| `shell.bottom` | Below the scrolling desktop page | 96 px |
+| `queue` | In the scrollable desktop queue | 240 px |
+| `list` | Under the list header | 800 px |
+| `artist` | In the artist page body | 800 px |
 | `sidebar` | the bottom of the sidebar, when it is wide (computers) | 320 px |
 | `player` | the player bar, next to the playing song (computers) | 56 px |
 | `now_playing` | Now Playing, under the controls (computers) | 800 px |
@@ -27,6 +35,11 @@ Needs Glyph 0.16.2 (`"min_app": "0.16.2"`) and code (`main`).
 
 A slot is as tall as its content, up to that limit. An empty slot (no HTML)
 takes no room. One slot per place, eight per plugin.
+
+The five new places above require a build with shell support. Each desktop
+strip scrolls when the frames together exceed 96 px or 14% of the window
+height. These strips stay out of onboarding, plugin management, installation
+warnings, the server dashboard and immersive playback.
 
 ## In the manifest
 

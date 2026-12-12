@@ -74,18 +74,22 @@ install. The link behind it is `glyph://plugin/<id>`, so you can share it too.
 
 ## Looks
 
-Themes and extensions can also bring a **look**, and a look can change the
-whole interface: fonts (also its own), rounder or squarer corners, Glyph's
-icons, pictures for **Settings › Appearance › Background picture**, and a
-style sheet for every part of Glyph: the main window, settings, menus,
-dialogs, toasts and the mini player. Sizes, spacing, colours, what shows
-where, what is hidden.
+Themes and extensions can include a **look**. A look can move the navigation
+and player, reorder playback controls, arrange Home and change how Search,
+Library, playlists, albums, artist pages, the queue and lyrics appear. It can
+also bring fonts, icons and background pictures or change how menus, dialogs
+and the mini player look.
+
+To try a theme from a zip file, open **Settings › Plugins ›
+Install from .zip**. Select the file and review the installation prompt.
+You can switch themes under **Installed** with **Use**. Close Settings to see
+the result.
 
 - A theme's look shows while you use that theme. An extension's look shows
   while the extension is turned on.
-- **Settings › Plugins** always looks like Glyph: every look pauses while it
-  is open, so you can always turn a look off there. `Ctrl+Alt+P` (`⌘⌥P` on a
-  Mac) opens it, even when a look hides everything else.
+- Opening **Settings › Plugins** pauses all looks so you can switch themes
+  or turn off an extension. Press `Ctrl+Alt+P` (`⌘⌥P` on a Mac) to get there
+  even if a look hides the settings button.
 - A look only uses its own files (fonts, pictures, icons from its
   repository). It can't load anything from the internet.
 - The plugin's page lists what its look changes under **What it does**.
