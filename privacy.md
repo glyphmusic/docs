@@ -89,9 +89,13 @@ request needs you to be signed in.
 ## Export and delete
 
 * `GET /v1/sync/export` returns all your synced items as JSON.
-* **Settings › Account › Security › Delete account** removes your account, devices, synced items,
-  profile, images and short links at once. The handle is held for 30 days. The
-  library on each device stays.
+* **Settings › Account › Security › Delete account** removes your account,
+  sign-ins, synced items, profile, uploads, short links and playlist memberships.
+  It also removes follow connections in both directions, artist follows, blocks
+  between accounts and your contributions to community charts. The handle is held for
+  30 days. The library on each device stays. The
+  [server owner](self-hosting/accounts.md#delete-an-account) can also delete
+  an account. Operator bans remain in place.
 
 ## Your own server
 

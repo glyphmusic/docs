@@ -9,10 +9,17 @@ server.
 
 ## Rate limits
 
+After [signing in](cli.md#connect-to-a-server), check the selected server
+and preview the proposed limits. The JSON report lists the old and new
+values under `changes`. An empty object means the limits already match.
+
 ```bash
-glyph remote limits                         # show
-glyph remote limits --rate 120 --import-pages 3
+glyph servers
+glyph remote limits
+glyph remote limits --rate 120 --import-pages 3 --dry-run --json
 ```
+
+To apply those limits, run `glyph remote limits --rate 120 --import-pages 3`.
 
 | Who | Budget |
 | --- | --- |

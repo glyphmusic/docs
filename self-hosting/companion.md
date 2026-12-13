@@ -51,6 +51,7 @@ You only need the companion with a [Cloudflare server](cloudflare.md). A
    glyph cloudflare set YTDLP_SERVICE_URL https://ytdlp.example.com
    glyph cloudflare secret YTDLP_SERVICE_TOKEN     # the same secret as in .env
    glyph cloudflare secret COMPANION_ADMIN_TOKEN   # the same secret as in .env
+   glyph deploy
    ```
 5. **Check:** `https://ytdlp.example.com/v1/health` answers, and a YouTube search
    in the app returns YouTube results.
@@ -61,9 +62,8 @@ You only need the companion with a [Cloudflare server](cloudflare.md). A
   it: an HMAC over the method, the path, a timestamp and the body. The
   companion refuses changed requests, requests older than one minute and a
   signature it has already seen, so a recorded request is useless.
-* Status and updates (`glyph remote companion ...`) need the second secret,
-  `COMPANION_ADMIN_TOKEN`. Without it on the companion they are switched off;
-  the search-and-audio secret can never install anything.
+* Checking the remote tools and installing updates requires a second secret,
+  `COMPANION_ADMIN_TOKEN`, on both the Worker and companion.
 * Older Workers send the plain token. The companion still accepts that until
   you set `GLYPH_COMPANION_SIGNED_ONLY=1` in `.env`; do that once your Worker
   is up to date (update the companion first, then the Worker).
@@ -90,7 +90,13 @@ You only need the companion with a [Cloudflare server](cloudflare.md). A
 
 ## Switch it off and on
 
-From any computer, through the Worker (the Worker stops using it):
+After [signing in to the Worker](cli.md#connect-to-a-server), use
+`glyph companion status --server https://glyph.example.com` to see whether
+the Worker uses its companion. To check the running version, readiness and
+installed tools, run `glyph check companion --server https://glyph.example.com`.
+
+To pause YouTube for everyone on the Worker and then enable it again, run
+these commands separately.
 
 ```bash
 glyph companion off --server https://glyph.example.com

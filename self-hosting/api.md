@@ -1,10 +1,11 @@
 ---
-description: The HTTP API the app uses, for custom clients and tools.
+description: HTTP endpoints for Glyph clients and tools, including account lookup, self-service deletion and owner-only account deletion.
 ---
 
 # API reference
 
-All routes are under `/v1`. Request and response types come from the shared
+App clients use `/v1`. The [account administration API](#account-administration)
+uses `/admin/v1` and separate credentials. App request and response types come from the shared
 [`glyph-protocol`](https://github.com/glyphmusic/apps/tree/main/crates/glyph-protocol)
 crate. Errors are JSON `ApiError` objects with a `code`.
 
@@ -100,7 +101,8 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | POST | `/v1/account/login/approve` | a signed-in device approves a pairing code (and gets the new device's key-exchange message) |
 | POST | `/v1/account/token/refresh` | new access token |
 | GET | `/v1/account/handle/:h` | is a handle free |
-| GET / PATCH / DELETE | `/v1/account` | read, change handle, delete account |
+| GET / PATCH | `/v1/account` | read the signed-in account or change its handle |
+| DELETE | `/v1/account` | permanently delete the signed-in account. Send `{"confirm_handle":"alice"}` for `@alice`. Success returns HTTP 200 and `{}`. |
 | GET | `/v1/account/storage` | account storage usage and limit in bytes |
 | GET / PATCH / DELETE | `/v1/devices`, `/v1/devices/:id` | list, rename, remove devices |
 | GET / POST | `/v1/devices/playback/*` | Connect: list online devices, report state, poll and send playback commands |
@@ -129,6 +131,52 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | GET | `/v1/favicon?host=` | a linked site's small icon (64 px WebP, kept a week); signed in, so viewers never load the site |
 | GET | `/v1/profiles/:handle/images/:sha256` | stored profile or playlist image (accessible for `<img>` tags without auth) |
 | GET / POST / PUT / PATCH / DELETE | `/v1/mcp/*`, `/mcp` | server-relay MCP endpoint, OAuth pairing, long-polling (`/v1/mcp/pull`, `/v1/mcp/result`), session management and the saved access per area (`/v1/mcp/access`) |
+
+## Account administration
+
+These endpoints require a server with [accounts enabled](accounts.md#turn-them-on).
+Use HTTPS. To authenticate as the server owner, send the admin password
+in the JSON field `password` to `POST /admin/v1/login`. Use the returned `access_token`
+as `Authorization: Bearer <access_token>` on subsequent requests.
+Only the server owner can delete another account. A Glyph ID with dashboard
+access cannot perform that operation.
+
+| Method | Path | Result |
+| --- | --- | --- |
+| GET | `/admin/v1/accounts?q=ali&limit=100&offset=0` | An `accounts` array, `total`, `limit` and `offset`. Omit `q` to search all handles. Page size is 1 to 500. |
+| GET | `/admin/v1/accounts/{handle}` | Account ID, handle, storage, devices, `followers`, `following`, badges and admin, ban and companion status. |
+| DELETE | `/admin/v1/accounts/{handle}` | Permanently delete the confirmed account and its [associated data](accounts.md#delete-an-account). |
+
+### Confirm the account ID
+
+First read `GET /admin/v1/accounts/alice` and verify the returned `id` and
+`handle`. To preview the deletion in a terminal, use
+`glyph accounts delete alice --dry-run`. The preview uses a lookup only.
+**The HTTP DELETE request takes effect immediately.**
+
+Send the following JSON to `DELETE /admin/v1/accounts/alice` with
+`Content-Type: application/json`. Replace `u_example` with the ID you
+verified. The server requires `confirm_handle`. Including the optional
+`expected_id` prevents deletion if the handle now belongs to another account.
+
+```json
+{"confirm_handle":"alice","expected_id":"u_example"}
+```
+
+On success the server responds with HTTP 200.
+
+```json
+{"id":"u_example","handle":"alice","deleted":true}
+```
+
+| HTTP status | What to check |
+| --- | --- |
+| 400 | Supply a JSON body with a matching `confirm_handle`. |
+| 401 | The access token is missing, invalid or expired. |
+| 403 `owner_only` | Use an owner session authenticated with the admin password. |
+| 404 | Check the handle, server version and whether the admin API is enabled. |
+| 409 `account_changed` | Stop and verify the account again. Keep the ID check in place. |
+| 501 `not_supported` | The server has no account backend. |
 
 ## Jam
 

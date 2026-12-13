@@ -4,14 +4,19 @@ description: Fixes for your own Glyph server, the YouTube companion and AI assis
 
 # Your own server
 
-Setting a server up is explained under [Self-hosting](../self-hosting/overview.md).
-Start every search for a problem with:
+See [Self-hosting](../self-hosting/overview.md) for setup. Choose a first
+check based on what you want to test.
 
-```bash
-glyph doctor                     # config, keys, ports, reachability
-glyph check --server <url>       # connectivity and newer releases
-glyph version all                # what runs where
-```
+| Check | Command |
+| --- | --- |
+| Local settings, port and tools | `glyph doctor --offline` |
+| Also test API keys, public URL and updates | `glyph doctor` |
+| Public health endpoint without an admin login | `glyph version server --server https://api.example.com` |
+| Selected server and live limits after login | `glyph status --quick` |
+| Last 50 native server log lines, then follow new ones | `glyph logs -n 50 -f` |
+
+Use `glyph doctor --json` to read individual checks and suggested fixes.
+See the [CLI exit codes](../self-hosting/cli.md#exit-codes) if a script fails.
 
 ## The app says the server is not reachable
 
@@ -29,8 +34,8 @@ glyph version all                # what runs where
 ## No YouTube
 
 * On Cloudflare, YouTube runs on the [companion](../self-hosting/companion.md).
-  Is it on? `glyph remote companion on`. Is the machine running?
-  `docker compose exec companion glyph-server companion status`.
+  Check the Worker switch with `glyph companion status --server <url>`.
+  Run `glyph check companion --server <url>` for tool versions and readiness.
 * YouTube changed something: restart the companion to fetch the latest r-dlp
   (`docker compose restart companion`), or update with `glyph update companion`.
 * Every other source keeps working without the companion; only YouTube is
@@ -75,8 +80,12 @@ lists which keys are set and work. See
   [Accounts on your server](../self-hosting/accounts.md).
 * **Passkeys fail**: they only work on the domain they were set up for, over
   HTTPS. See [Domain and passkeys](../self-hosting/accounts.md#domain-and-passkeys).
-* **A user is at the device limit**:
-  `glyph remote accounts limit <handle> 10`.
+* If a user hits the device limit, inspect their devices with
+  `glyph accounts show <handle>`. You can [sign out an old device or
+  raise the limit](../self-hosting/accounts.md#device-limit).
+* If deletion fails with `owner_only`, sign in using the server owner's
+  admin password. If the API reports `account_changed`, stop and
+  [check the ID again](../self-hosting/api.md#confirm-the-account-id).
 
 ## AI assistants cannot connect
 

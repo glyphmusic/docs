@@ -21,6 +21,18 @@ The Worker also serves the [web player](../using-glyph/web-player.md) at
 
 ## Change options
 
+Inspect or preview a change to the generated project before applying it.
+These commands leave the file and the running Worker unchanged.
+
+```bash
+glyph config get RATE_LIMIT_PER_MIN --worker-config glyph-cloudflare/wrangler.json --json
+glyph cloudflare set RATE_LIMIT_PER_MIN 120 --dry-run --json
+glyph deploy --dry-run
+```
+
+To edit the project, use the commands below. If you have multiple projects,
+add `--config <path-to-wrangler.json>` to `glyph cloudflare` and `glyph deploy`.
+
 ```bash
 glyph cloudflare list
 glyph cloudflare set RATE_LIMIT_PER_MIN 120
@@ -63,15 +75,19 @@ Secrets: `YOUTUBE_API_KEY`, `JAMENDO_CLIENT_ID`, `SOUNDCLOUD_CLIENT_ID`,
 
 ## Live settings
 
-These change without a deploy, with the admin password:
+Sign in with the admin password to change a live limit without deploying.
+Preview the difference first.
 
 ```bash
-glyph remote login https://glyph.example.com
+glyph login https://glyph.example.com
+glyph status --quick
+glyph config set rate_limit_per_min 120 --server https://glyph.example.com --dry-run --json
 glyph config set rate_limit_per_min 120 --server https://glyph.example.com
-glyph companion off --server https://glyph.example.com
-glyph remote mcp off
-glyph remote accounts default-limit 5
 ```
+
+Live limits stored in D1 override the corresponding Worker variables.
+See [limits and protection](limits.md) and [account management](accounts.md#find-an-account)
+for more commands.
 
 ## YouTube
 
@@ -81,6 +97,7 @@ in Docker on any machine, then:
 ```bash
 glyph cloudflare set YTDLP_SERVICE_URL https://companion.example.com
 glyph cloudflare secret YTDLP_SERVICE_TOKEN
+glyph deploy
 ```
 
 ## Updates

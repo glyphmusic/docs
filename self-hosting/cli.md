@@ -1,50 +1,108 @@
 ---
-description: Every command and flag of the glyph CLI, with ready-to-run examples for common tasks: status, own server, Cloudflare, the YouTube companion, live settings, bans and remote management. Written so people and AI agents can act on it.
+description: Search Glyph CLI commands, manage accounts and servers, preview changes and use JSON reports in scripts and AI agents.
 ---
 
 # CLI reference
 
-The `glyph` command sets up, runs and manages a Glyph server: one on this
-machine, one on Cloudflare, or one anywhere else through its admin API.
-
-Install with `npm install --global glyph-server` (Node.js 22+). The package
-downloads the matching native binary and checks its SHA-256. Every help text
-ends with a link to this page:
+Use `glyph` to run a [native server](native.md), deploy a [Cloudflare
+Worker](cloudflare.md) or manage a running server. Install the CLI with
+Node.js 22 or newer. The npm package downloads the matching native release
+and checks its signed checksum and version.
 
 ```bash
-glyph help                 # all commands
-glyph <command> --help     # one command, e.g. glyph remote ban --help
+npm install --global glyph-server
+glyph version
+glyph help
+glyph commands accounts
+glyph accounts delete --help
 ```
 
-This page as Markdown: `https://docs.glyph.my/self-hosting/cli.md`. All docs in
-one file: `https://docs.glyph.my/llms-full.txt`. Agents can also search them
-through the docs MCP server at `https://docs.glyph.my/mcp`
-([Ask an AI](../getting-started/ask-an-ai.md)).
+## Connect to a server
+
+Use the admin password you chose during setup. Replace the example address
+with your own server. To check a public server before signing in, run
+`glyph version server --server https://api.example.com`.
+
+```bash
+glyph login https://api.example.com
+glyph servers
+glyph status --quick
+glyph stats
+```
+
+On a native server, `glyph logs -n 50 -f` prints the last 50 lines and follows
+new entries until you press Ctrl+C. Use `glyph remote use <url>` to switch
+the default server, or add `--server <url>` to target one command. Run
+`glyph logout --server <url>` to forget that login.
+
+**Check the target before editing.** `glyph accounts`, `glyph stats` and
+`glyph logs` use the selected server. `glyph config` and `glyph companion`
+operate on this machine unless you pass `--server <url>`. For a generated
+Worker project, use [`--worker-config`](#settings-one-command-three-places).
+
+## Find commands and options
+
+`glyph commands` lists the installed commands. Add words to search command
+paths, descriptions and option names. Every word must match. When both forms
+match, text output shows the shortcut once. Run `glyph help accounts list`
+or `glyph accounts list --help` for one command.
+
+To enable tab completion for the current shell, run the matching command.
+
+| Shell | Command |
+| --- | --- |
+| Bash | `source <(glyph completions bash)` |
+| Zsh with completion enabled | `source <(glyph completions zsh)` |
+| Fish | `glyph completions fish \| source` |
+| PowerShell | `glyph completions powershell \| Out-String \| Invoke-Expression` |
+
+`glyph completions elvish` prints an Elvish completion script.
+`glyph man > glyph.1` writes a manual page.
 
 ## For AI agents
 
-- Add `--json` to get machine-readable output. Errors then print
-  `{"error": {"code", "kind", "message", "hint"}}` on stdout, and the exit
-  code tells what went wrong (see [exit codes](#exit-codes)).
-- Read-only commands are safe to run any time: `glyph status`,
-  `glyph version all`, `glyph check all`, `glyph doctor`, `glyph config list`,
-  `glyph remote status`, `glyph remote stats`, `glyph remote ban list`,
-  `glyph remote accounts list`, `glyph remote accounts show <handle>`,
-  `glyph companion status`, `glyph remote keys list`, `glyph remote logs`.
-- Changes to a live server take effect at once and affect every user of it.
-  Run them with `--dry-run` first, show the operator what would change, and
-  only then run them for real. On a terminal they ask before changing
-  anything; `--yes` skips the question. Without a terminal (scripts, agents)
-  they do not ask.
-- Secrets are asked for without echo. Do not pass them as arguments (they end
-  up in shell history); use `--password-stdin` or the environment variables
-  named below in scripts.
+Start with the command reference from the installed binary. These examples
+read information or preview a change.
+
+```bash
+glyph commands accounts delete --json
+glyph help accounts delete --json
+glyph doctor --offline --json
+glyph status --quick --json
+glyph accounts list -q alex --all --json
+glyph accounts delete alex --server https://api.example.com --dry-run --json
+```
+
+| Output | What to read |
+| --- | --- |
+| `commands --json` | `version`, `global_options` and `commands`. Each entry includes a path, usage and arguments with required flags and choices where available. A search with no matches returns `"commands": []`. |
+| `help <command> --json` | `help` contains the formatted help text. |
+| `status --quick --json` | `server` is `null` if none is selected. With a selected server, `stats` is `null` because the CLI skips that request. |
+| `logs --json` | One JSON object per line with a `line` field. Use `--follow` to keep streaming. |
+| `setup --non-interactive --json` | Saved path, admin status, provider checks and warnings. |
+
+**JSON controls output.** Most live changes skip confirmation in JSON mode
+or without a terminal. Use `--dry-run` for a preview and check the target
+before applying changes. [Permanent account deletion](accounts.md#delete-an-account)
+requires explicit `--yes` in both cases. A preview never authorizes a later run.
+
+Read stdout and the [exit code](#exit-codes) together. Command errors include
+`error.code`, `error.kind`, `error.message` and `error.hint`. Diagnostics can
+return a report with a failing exit code. Interactive prompts, system service
+output, Compose and Wrangler deployments use text mode.
+
+For more context, use the [Markdown reference](https://docs.glyph.my/self-hosting/cli.md),
+[all pages in one file](https://docs.glyph.my/llms-full.txt) or the
+[docs MCP server](../getting-started/ask-an-ai.md).
 
 ## Common tasks
 
 | Goal | Command |
 | --- | --- |
 | See everything at a glance | `glyph status` |
+| Find an option or command | `glyph commands storage` |
+| Check the selected server without loading stats | `glyph status --quick` |
+| Check this machine without external services | `glyph doctor --offline` |
 | Find out why YouTube does not play | `glyph check companion` |
 | Stop a server from using its YouTube companion (everyone) | `glyph companion off --server <url>` |
 | Answer every companion request with 403 (on the companion machine) | `glyph companion off` |
@@ -56,16 +114,17 @@ through the docs MCP server at `https://docs.glyph.my/mcp`
 | Ban an address or a range | `glyph remote ban ip 203.0.113.0/24` |
 | Ban one device (survives reinstalling the app) | `glyph remote ban device somehandle <device-id>` |
 | Lift a ban | `glyph remote unban somehandle` (or the ban id, IP, hash) |
-| Sign out the devices of an account | `glyph remote accounts revoke somehandle` |
-| List all accounts on the server | `glyph remote accounts list` (optional `--search <text>`) |
-| Cap total accounts on the server | `glyph remote accounts max-accounts 100` (`0` = no limit) |
-| Set storage limit per account | `glyph remote accounts storage-limit 50` (in MB) |
+| Sign out the devices of an account | `glyph accounts revoke somehandle` |
+| Preview permanent account deletion | `glyph accounts delete somehandle --dry-run` |
+| List every matching account | `glyph accounts list -q alex --all` |
+| Cap total accounts on the server | `glyph accounts max-accounts 100` (`0` = no limit) |
+| Set storage limit per account | `glyph accounts storage-limit 50` (in MB) |
 | Lock a self-hosted server with a shared token | `glyph access` |
-| Give one account more devices | `glyph remote accounts limit somehandle 10` |
-| Let an account use the admin dashboard in the app | `glyph remote accounts admin somehandle` (`--off` takes it away) |
+| Give one account more devices | `glyph accounts limit somehandle 10` |
+| Let an account use the admin dashboard in the app | `glyph accounts admin somehandle` (`--off` takes it away) |
 | Stop AI assistants from controlling apps through the server | `glyph remote mcp off` |
-| Watch the server log | `glyph remote logs --follow` |
-| Switch between servers | `glyph remote list`, `glyph remote use <url>` |
+| Watch the native server log | `glyph logs --follow` |
+| Switch between servers | `glyph servers`, `glyph remote use <url>` |
 | Update a self-hosted server | `glyph update server` |
 
 ## Global options
@@ -86,34 +145,40 @@ through the docs MCP server at `https://docs.glyph.my/mcp`
 | 0 | done | |
 | 1 | other error | read the message |
 | 2 | wrong or missing arguments | `glyph <command> --help` |
-| 3 | not logged in to that server | `glyph remote login <url>` |
+| 3 | not logged in to that server | `glyph login <url>` |
 | 4 | server not reachable | check the address: `glyph check server --server <url>` |
-| 5 | wrong password, expired login or forbidden | log in again |
+| 5 | wrong password, expired login or insufficient permissions | check the required role and sign in again if necessary |
 | 6 | not found (account, device, ban, or an older server) | check the name; `glyph remote update` |
 | 7 | you answered "no", nothing changed | |
 
-`glyph doctor` exits 1 when it finds a problem.
+`glyph doctor --json` returns `ok`, `failures`, `warnings` and a list of
+`checks`. Each check gives a section, status, message and, where applicable,
+a suggested fix. Warnings alone leave the exit code at 0. Failed checks
+return the report and exit 1.
 
 ## Status, versions and updates
 
-Targets: `cli`, `server`, `companion`, `r-dlp`, `all`.
+Use `cli`, `server`, `companion` or `r-dlp` to select one component.
+`version` and `check` also accept `all`. Update one component at a time.
 
 | Command | Does |
 | --- | --- |
-| `glyph status [--server <url>]` | CLI version, the selected server, its sources, limits, accounts and bans |
+| `glyph status [--server <url>] [--quick]` | CLI version, selected server, sources and limits. The full view also loads usage stats, accounts and bans |
 | `glyph version [target]` | installed and running versions (default `cli`) |
 | `glyph check [target]` | connectivity, tools (r-dlp, yt-dlp, FFmpeg) and newer releases (default `all`) |
 | `glyph update [target] [--check]` | update one component (default `cli`); `--check` only looks |
-| `glyph doctor` | check config, keys, ports and reachability on this machine |
+| `glyph doctor [--offline]` | check config, tools and local port. Online checks also test keys, public reachability and updates |
 
-`version`, `check` and `update` take `--server <url>` (a remote server) or
-`--local` (only this machine). With npm and Docker Compose:
-`glyph check|version|update companion|r-dlp --compose-dir /path/to/project`.
-For a Cloudflare server: `glyph update server --worker-config wrangler.json`.
+`glyph version` works even if the local config is broken. Use `--local` to
+inspect tools on this machine when a remote server is selected.
+`glyph check companion --server <url>` checks the remote companion and
+its tools. For a Docker installation, run
+`glyph check companion --compose-dir /path/to/project` on the Docker host.
+For Cloudflare, use `glyph update server --worker-config wrangler.json`.
 
 ## Settings: one command, three places
 
-`glyph config` reads and changes settings wherever they live:
+Choose the target explicitly when you change live settings or a Worker project.
 
 | Where | Command | Applies |
 | --- | --- | --- |
@@ -125,15 +190,32 @@ For a Cloudflare server: `glyph update server --worker-config wrangler.json`.
 | --- | --- |
 | `glyph config list` | every option, its value, where it comes from and its default |
 | `glyph config get <key>` | one option (`keys.*` only shows whether it is set) |
-| `glyph config set <key> [value]` | change an option; `keys.*` without a value is asked for hidden |
+| `glyph config set <key> [value]` | change an option. On a terminal, omit a secret to enter it without echo |
+| `glyph config set <key> --stdin` | read one nonempty line for a local or live setting. Omit the positional value. |
 | `glyph config unset <key>` | back to the default |
 | `glyph config path` | path of `server.toml` |
+
+Preview a local edit or pass a secret through a pipe.
+
+```bash
+glyph config set rate_limit_per_min 120 --dry-run --json
+glyph config get rate_limit_per_min --json
+printf '%s\n' "$LASTFM_API_KEY" | glyph config set keys.lastfm_api_key --stdin --json
+```
+
+Local `get --json` and `list --json` report the value, source, environment variable and
+default. Keys only show whether they are set. Local edits report the previous
+and proposed file values and any environment variable overriding the file.
+A dry run validates the edit without writing the file. Live limit previews
+show the changed fields with `from` and `to` values.
 
 Live settings (`--server`): `require_account`, `rate_limit_per_min`,
 `youtube_daily_budget_units`, `youtube_per_day`, `youtube_require_account`,
 `import_max_pages`, `playlist_max_tracks`, `companion_enabled`, `mcp_relay`,
 `audio_cache_days`, `audio_cache_max_gb`, `d1_max_mb`, `account_max_mb`,
-`max_accounts`, `min_app_version` and `keys.<name>`.
+`max_accounts`, `min_app_version`, `stable_app_version`, `latest_app_version`
+and `keys.<name>`. Only the native server accepts live key changes.
+For a Worker, use [Cloudflare secrets](cloudflare.md#change-options).
 
 ## Own server
 
@@ -174,8 +256,8 @@ its companion instead, add `--server <url>`.
 
 ## Cloudflare
 
-These commands come with the npm package; the native binary lists them as
-`[npm package]` and points there.
+These commands come with the npm package. The native CLI points you to it
+when you run a Cloudflare command.
 
 | Command | Does |
 | --- | --- |
@@ -199,16 +281,37 @@ the apps, but also its site, docs, `/p/` links and jam invites.
 
 ## Remote management
 
-Manages any running server through its admin API. Log in once; the CLI keeps
-only a refresh token in the OS keychain, never the password.
+Log in with the server owner's admin password. The CLI keeps a refresh
+token in the OS keychain. If the keychain is unavailable, the CLI warns
+you and uses a private profile file. It never saves the password.
+
+For scripts, pipe the password through standard input.
 
 ```bash
-glyph remote login https://glyph.example.com
-echo "$ADMIN_PASSWORD" | glyph remote login https://glyph.example.com --password-stdin
+printf '%s\n' "$ADMIN_PASSWORD" | glyph login https://api.example.com --password-stdin --json
 ```
 
-The last login is the default server. `glyph remote use <url>` picks another,
-`--server <url>` overrides it for one command.
+### Shortcuts
+
+`glyph login`, `glyph logout`, `glyph stats`, `glyph accounts` and `glyph logs`
+are shortcuts for the corresponding `glyph remote` commands. `glyph servers`
+lists saved servers, just like `glyph remote list`. Existing scripts using
+the longer forms continue to work.
+
+```bash
+glyph accounts list --search alex --all --json
+glyph accounts show @alex
+glyph accounts delete @alex --dry-run
+```
+
+An account list returns up to 100 accounts by default. Use `--limit` to pick
+a page size from 1 to 500 and `--offset` to skip rows. With `--all`, the CLI
+fetches every matching page starting at that offset, using 500 rows per
+request by default. The JSON result has one `accounts` array. The `limit`
+field is the page size. If totals change or the server repeats accounts,
+the CLI stops with an error so you can retry the search.
+
+### Remote commands
 
 | Command | Does |
 | --- | --- |
@@ -225,17 +328,18 @@ The last login is the default server. `glyph remote use <url>` picks another,
 | `glyph remote cache [stats\|clear]` | cache statistics or clear it |
 | `glyph remote limits [flags]` | show limits, or change them with the flags below |
 | `glyph remote mcp [on\|off\|status]` | AI assistants (MCP) through this server |
-| `glyph remote accounts [list] [--search <q>] [--limit <n>] [--offset <n>]` | list accounts: handle, devices, sync size, last seen, ban state |
+| `glyph remote accounts list [--search <q>] [--limit <n>] [--offset <n>] [--all]` | handle, devices, sync size, last seen and ban state. `-q` is short for `--search` |
 | `glyph remote accounts max-accounts [n]` | maximum total accounts on this server (`0` = no limit) |
 | `glyph remote accounts storage-limit [mb]` | space per account in MB: synced data and pictures (1-10000) |
 | `glyph remote accounts default-limit [n]` | device limit for accounts without their own (1-100) |
-| `glyph remote accounts show <handle>` | limit, storage, devices: id, platform, last seen, hardware hash |
+| `glyph remote accounts show <handle>` | storage, follows, badges, companion blocks, device limits and signed-in devices |
+| `glyph remote accounts delete <handle>` | [permanently delete an account](accounts.md#delete-an-account) as the server owner. Preview with `--dry-run` |
 | `glyph remote accounts limit <handle> <n\|default>` | one account's own device limit |
 | `glyph remote accounts revoke <handle> [device]` | sign out one device, or all of them |
 | `glyph remote accounts admin <handle> [--off]` | admin role: the account sees the server dashboard in the app |
 | `glyph remote accounts reset-profile <handle> [--avatar] [--banner]` | remove the account's profile picture and/or banner (default: both) |
 | `glyph remote accounts badges <handle> [team] [plugin] [supporter]` | set the badges shown on the profile; no names removes them all. The `early` badge is given automatically |
-| `glyph remote logs [-n 100] [--follow]` | recent log lines |
+| `glyph remote logs [-n 100] [--follow]` | recent native server log lines |
 | `glyph remote update [--apply]` | look for a server update, `--apply` installs it |
 
 Key names: `youtube_api_key`, `jamendo_client_id`, `soundcloud_client_id`,

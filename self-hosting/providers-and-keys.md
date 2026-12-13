@@ -24,7 +24,16 @@ are switched off; `GET /v1/health` lists the active ones.
 ```bash
 glyph config set lastfm_api_key   # asks without echo
 ```
-Or as environment variables, which win over `server.toml`.
+Restart the native server after editing `server.toml`. In scripts, pipe a
+single line to keep the value out of your command history.
+
+```bash
+printf '%s\n' "$LASTFM_API_KEY" | glyph config set keys.lastfm_api_key --stdin --json
+glyph config get keys.lastfm_api_key --json
+```
+
+Local output shows whether the key is set. Environment variables take
+precedence over the file.
 {% endtab %}
 
 {% tab title="Cloudflare" %}
@@ -33,15 +42,20 @@ glyph cloudflare secret LASTFM_API_KEY
 ```
 {% endtab %}
 
-{% tab title="Remote" %}
+{% tab title="Running native server" %}
+Use the full key name to set a value and the provider name to test it.
+
 ```bash
-glyph remote keys set lastfm      # youtube, jamendo, soundcloud, spotify, lastfm
+glyph login https://api.example.com
+glyph remote keys set lastfm_api_key
+glyph remote keys test lastfm --json
 ```
 {% endtab %}
 {% endtabs %}
 
-Keys are never returned in responses or error messages. A source that fails or
-runs out of quota is skipped for 10 minutes.
+The [CLI reference](cli.md#remote-commands) lists the key names. A remote
+key listing can show the last four characters of a key. A source that
+fails or runs out of quota is skipped for 10 minutes.
 
 ## Quotas
 

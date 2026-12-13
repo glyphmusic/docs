@@ -1,5 +1,5 @@
 ---
-description: Run accounts and sync on your own server, with your own domain.
+description: Enable accounts and sync, find users, manage devices and admins, and preview or permanently delete an account on your own server.
 ---
 
 # Accounts on your server
@@ -37,18 +37,39 @@ final domain before real users sign up.
 
 ## Admin access
 
-The admin API is off until you set a password hash:
+`glyph setup cloudflare` asks for the server owner's admin password.
+For a manually configured Worker, run these commands from its project
+directory and paste the hash into Wrangler when prompted.
 
 ```bash
-glyph hash-password                       # prints a hash; the password is stored nowhere
-glyph cloudflare secret ADMIN_PASSWORD_HASH
-glyph remote login https://api.example.com
-glyph remote status
+glyph hash-password
+npx wrangler secret put ADMIN_PASSWORD_HASH
+```
+
+Sign in to your server and check the selected address.
+
+```bash
+glyph login https://api.example.com
+glyph servers
+glyph status --quick
 ```
 
 Admin logins are locked for 15 minutes after five wrong passwords and only work
 over HTTPS. The admin login checks Argon2id on the Worker; if the free plan's
 CPU limit stops it, it needs the Workers Paid plan.
+
+## Find an account
+
+```bash
+glyph accounts list -q ali --all
+glyph accounts show alice --json
+```
+
+`-q` matches part of a handle. Use `--all` to fetch every matching page.
+For a single account, use the exact handle with or without `@`. The detail
+view shows storage use, registered devices, follower and following counts,
+badges and whether the account can use the companion. Older servers can
+omit the two follow counts. See [paging and shortcuts](cli.md#shortcuts).
 
 ## Device limit
 
@@ -56,11 +77,13 @@ The limit is a server setting; the app only shows it.
 
 | Command | Effect |
 | --- | --- |
-| `glyph remote accounts default-limit` | show the default (5) |
-| `glyph remote accounts default-limit 5` | default for every account, 1–100 |
-| `glyph remote accounts limit alice 10` | own limit for `@alice` |
-| `glyph remote accounts limit alice default` | back to the default |
-| `glyph remote accounts show alice` | limit in force and devices |
+| `glyph accounts default-limit` | show the default (5) |
+| `glyph accounts default-limit 5` | set the default for accounts without an override (1 to 100) |
+| `glyph accounts limit alice 10` | own limit for `@alice` |
+| `glyph accounts limit alice default` | back to the default |
+| `glyph accounts show alice` | limit in force and devices |
+| `glyph accounts revoke alice <device-id>` | sign out one device using its ID from `show` |
+| `glyph accounts revoke alice` | sign out all devices and keep the account |
 
 Changes apply at once. Lowering a limit keeps existing devices signed in; new
 ones must wait until the account is below it. At the limit the sign-in page lets
@@ -68,7 +91,7 @@ the user remove a device first.
 
 ## Admins in the app
 
-`glyph remote accounts admin alice` lets `@alice` open the **Server** dashboard
+`glyph accounts admin alice` lets `@alice` open the **Server** dashboard
 in the app sidebar while signed in. The dashboard shows all accounts with their
 storage, how much space the server uses, charts over time and the Jam rooms
 running right now (listeners, queue length, how long they run). Admins can
@@ -79,14 +102,49 @@ lockouts, with the time left). Keys, updates, logs and handing out the role
 stay with you (the admin password). An admin cannot touch another admin's account.
 `--off` takes the role away; banning the account does too.
 
+## Delete an account
+
+Only the server owner can delete another person's account. For your own
+Glyph ID, see [account management](../glyph-id/account-management.md#security-and-account-deletion).
+
+**Preview first.** Specify the server explicitly and check the handle, ID,
+storage, devices and follow counts.
+
+```bash
+glyph accounts delete alice --dry-run --server https://api.example.com
+```
+
+**Deletion is permanent.** It removes the account, admin access, sign-ins,
+connected app sessions, synced data, uploads, profile, shares, playlist
+memberships and invitations. It removes follow connections in both directions,
+artist follows, blocks between accounts, community likes and plays. Other
+people's accounts remain intact. The handle stays reserved for 30 days.
+Local libraries on devices and bans set by the server operator stay in place.
+
+To proceed, run the command again without `--dry-run`. Check the details
+shown for this run, then type `@alice` to confirm or press Enter to cancel.
+
+```bash
+glyph accounts delete alice --server https://api.example.com
+```
+
+For scripts, `--dry-run --json` returns `dry_run: true`, `deleted: false`,
+the server address and account details. A dry run always stops before
+deletion, even with `--yes`. Without a terminal or with `--json`, actual
+deletion requires `--yes`.
+
+The CLI checks the ID it reads during the current command. A separate
+preview does not lock the account. To enforce an ID approved earlier, pass
+that ID as `expected_id` to the [admin API](api.md#confirm-the-account-id).
+
 ## Badges
 
 Profiles show badges next to the name. The admin gives **team**, **plugin** and
 **supporter**; the server gives **early** to accounts made before 1 July 2027.
 
 ```bash
-glyph remote accounts badges alice team supporter   # set exactly these
-glyph remote accounts badges alice                  # remove all badges
+glyph accounts badges alice team supporter   # set exactly these
+glyph accounts badges alice                  # remove all assigned badges
 ```
 
 ## Only signed-in users

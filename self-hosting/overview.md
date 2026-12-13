@@ -11,12 +11,19 @@ The app works with the public Glyph server, but every part can run on your own.
 | [Cloudflare](cloudflare.md) | free hosting, your own domain | yes (D1) | with a [companion](companion.md) |
 | [Own computer or VPS](native.md) | full control, one binary | not yet | built in (r-dlp / yt-dlp) |
 
-Both are managed with the same [`glyph` CLI](cli.md):
+Install the [Glyph CLI](cli.md) with Node.js 22 or newer. You can search
+available commands before setting up a server.
 
 ```bash
 npm install --global glyph-server
-glyph help
+glyph commands setup
+glyph version
 ```
+
+For an existing server, [sign in as the owner](cli.md#connect-to-a-server)
+and use `glyph status --quick` to check the selected server. To diagnose
+this machine without contacting external services, run `glyph doctor --offline`.
+Scripts and AI agents can [discover commands and read JSON reports](cli.md#for-ai-agents).
 
 Point the app at your server under **Settings › Server**.
 

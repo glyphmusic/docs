@@ -41,4 +41,10 @@ description: Manage your @handle, signed-in devices, connected apps, AI assistan
 * **Passkeys & password:** click **Manage sign-in** to create a one-time link (`POST /v1/account/passkey/link`) and open `/account/login/<id>` on the same origin to register a passkey or set/change your password.
 * **Recovery code:** generate a fresh one-time recovery code right on `id.glyph.my` (`POST /v1/account/recovery_code`). The new code replaces any previous recovery code and is shown once in a copyable monospace box.
 * **This browser:** signs out and removes the current browser from your device list (`POST /v1/devices/self/signout`).
-* **Delete account:** permanently deletes your Glyph ID, synced library, bookmarks, uploads, and sessions after confirming your `@handle` (`DELETE /v1/account`).
+* **Delete account** permanently removes your Glyph ID after you confirm your `@handle`. This affects both Glyph Music and Glyph Browser.
+
+Deletion removes your synced library, bookmarks, uploads, profile, shares
+and connected sessions. It also removes all incoming and outgoing follows,
+artist follows and your contributions to community charts. Your handle
+stays reserved for 30 days. Local libraries remain on your devices.
+See [Export and delete](../privacy.md#export-and-delete) for details.

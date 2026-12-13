@@ -7,30 +7,36 @@ description: Run the Glyph server as one binary on Windows, macOS, Linux or a VP
 The server is one binary for Windows, macOS and Linux.
 
 ```bash
-npm install --global glyph-server   # or download glyph-server from GitHub releases
-glyph setup                          # a few questions, writes server.toml
-glyph                                # run it
-glyph service install                # start at boot
+npm install --global glyph-server
+glyph setup
+glyph doctor --offline
+glyph serve
 ```
 
-`glyph setup` can turn on automatic HTTPS with Let's Encrypt for your domain.
-Install yt-dlp and FFmpeg for YouTube; r-dlp is used when available.
+`glyph setup` writes `server.toml` and can enable automatic HTTPS with
+Let's Encrypt. `glyph serve` runs in the foreground. To start at boot,
+stop the foreground process with Ctrl+C and run `glyph service install`.
+Install yt-dlp and FFmpeg for YouTube. Glyph uses r-dlp when available.
 
 ## Change options
 
 ```bash
 glyph config list
+glyph config set rate_limit_per_min 120 --dry-run
 glyph config set rate_limit_per_min 120
-glyph config set require_account true
-glyph config set tls.domain glyph.example.com
-glyph config set lastfm_api_key        # asks without echo
-glyph config unset rate_limit_per_min
-glyph doctor
+glyph config get rate_limit_per_min --json
+glyph doctor --offline
 ```
 
-`glyph config list` shows every option, its value, where it comes from
-(`server.toml`, an environment variable or the default) and what it does. API
-keys are never printed. Restart the server after a change.
+`--dry-run` validates the edit and displays the proposed change without
+writing the file. `glyph config path` shows which file the CLI uses. Pass
+`--config <file>` if the server runs with a different one. Restart the
+server after a file edit, or [change a live setting](cli.md#settings-one-command-three-places)
+with `--server <url>`.
+
+`glyph doctor --offline` checks local settings, tools and the listening
+port. Run `glyph doctor` to also test configured provider keys, the public
+URL and available updates.
 
 | Option | Default | Meaning |
 | --- | --- | --- |
@@ -50,8 +56,10 @@ keys are never printed. Restart the server after a change.
 | `tls.domain`, `tls.email` | - | automatic HTTPS |
 | `keys.*` | - | provider API keys |
 
-Every option also has an environment variable (shown by `glyph config list`),
-which wins over the file, handy for Docker.
+Run `glyph config list --json` to see each option's source and default.
+Where an environment variable is supported, it takes precedence over the
+file. For [API keys](providers-and-keys.md#set-keys), local output only
+shows whether a key is set.
 
 ## Private server
 
