@@ -59,6 +59,24 @@ disliked songs, genre choices); your liked songs and playlists stay.
 **Not interested in this song** in a song's menu keeps it out of your mixes and
 suggestions. *Allow this song again* undoes it.
 
+## Taste Match
+
+Open another person's profile to see how closely your tastes match. Glyph
+shows one percentage. You can discover songs from their top songs or save a
+mix of both people's favourites as a playlist.
+
+Choose **Settings › Account › Profile › Taste match** to let everyone,
+mutual follows (the default) or nobody compare with you. Your profile and
+top songs must be public. Blocking someone hides both profiles from each
+other. You can unblock them in your profile settings.
+
+When both profiles share Taste Match and use the server Taste engine, Glyph
+sends the server the relative shares of favourite genres, moods and decades
+with the top songs. The server compares genres (45%), moods (25%), decades
+(15%) and artists on the top songs (15%). It counts only categories available
+for both listeners. Other listeners receive just the overall score. If a
+taste summary is missing, Glyph compares the artists on the songs instead.
+
 ## Server or only this device
 
 By default the Glyph server helps: it gets taste signals (your top and skipped

@@ -165,7 +165,7 @@ passkey or a pairing code). Signed in, it has four tabs. See
 | Tab | Options |
 | --- | --- |
 | Overview | Handle (change once every 30 days), sync status and *Sync now*, *Library & API keys* (end-to-end encryption status), account storage usage bar, *Glyph links when sharing* (see [Sharing](sharing.md)), *Sign out*. |
-| Profile | Profile picture (square), banner (3:1), *Public profile*, *Show recently played*, *Listening now* and top artists switches, profile section order (other people see it too), and which playlists appear on your profile. |
+| Profile | Profile picture (square), banner (3:1), *Public profile*, *Show recently played*, *Listening now* and top artists switches, profile section order (other people see it too), and which playlists appear on your profile. Choose who can see [Taste Match](taste.md#taste-match) and manage blocked accounts. |
 | Devices | Pairing code (approve a new device), every signed-in device with *Remove* and *Sign out all*, device limit. |
 | Security | Set or change the password, add a passkey, make a recovery code, delete the account. |
 

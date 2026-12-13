@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Explain Taste Match, profile visibility and blocking in Glyph 0.18.3 with server 0.16.3.
+
 - Explain how to transfer locally saved songs and shared links from Liner.
 
 ## 0.11.6 - 2026-12-12
