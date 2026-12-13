@@ -64,13 +64,13 @@ their size. Each device keeps its own text size; it is not synced.
 
 ## Performance mode
 
-**Performance mode** makes Glyph lighter on older computers, laptops on
-battery and phones:
+**Performance mode** reduces the work Glyph does on older computers,
+laptops on battery and phones. The glow and its ASCII characters move together
+at a target of 60 fps with **Full effects** and 24 fps in **Performance mode**.
 
-* the background moves at half the frame rate and is drawn on a coarser grid,
-* the ASCII characters in the background are redrawn less often,
-* text and pictures no longer decode in, and ASCII loading placeholders stand still instead of animating,
-* panels and dialogs no longer blur what is behind them.
+* Glyph draws the background on a coarser grid.
+* Text and pictures appear without the decode effect. ASCII loading placeholders stay still.
+* Panels and dialogs no longer blur what is behind them.
 
 The colours and shapes stay the same. On first start, Glyph checks your device
 and recommends either full effects or performance mode. Each device keeps its

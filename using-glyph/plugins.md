@@ -13,8 +13,9 @@ before installation.
 
 ## Where plugins come from
 
-Glyph loads the list straight from GitHub on your device. The Glyph server is
-not involved, so plugins also work with your own server or in direct mode.
+Glyph loads the list straight from GitHub on your device. Plugins also
+work with your own server or in direct mode. If the Glyph service is
+unavailable, the list still works without download counts.
 
 | Section | Source | Can install |
 | --- | --- | --- |
@@ -22,6 +23,14 @@ not involved, so plugins also work with your own server or in direct mode.
 | **Community** | every GitHub repository with the topic [`glyph-plugin`](https://github.com/topics/glyph-plugin). Nobody checks these. | themes and extensions without code |
 
 The list is cached for an hour. **Refresh** loads it again.
+
+**Downloads** counts accounts that synced a confirmed installation of
+that plugin from its GitHub repository. Updates, reinstalls and extra
+devices count once. Local plugins and installs without sync are excluded.
+The server keeps the plugin identifier and account ID for deduplication
+until the account is deleted. Only totals are public. They can take five
+minutes to refresh. Older installs count if they were still confirmed in
+sync when counting started.
 
 ## Plugins are other people's work
 

@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.11.7 - 2026-12-13
 
+- App 0.18.4 and server 0.16.4: menus, dialogs and sliders work with the keyboard (Shortcuts), search results stay when you open a song and go back, the background and loading effects run at 60 fps with full effects and 24 fps in performance mode (Appearance), the phone's Now Playing sheet opens faster, a smart playlist is created and edited in one dialog, the playlist check is a dialog, and plugin pages show how many accounts installed a plugin (Plugins). The server side of the plugin counts is explained there too.
+- Plugin looks can follow scrolling and style the current song row and the active lyric line (Looks).
 - Explain Taste Match, profile visibility and blocking in Glyph 0.18.3 with server 0.16.3.
 
 - Explain how to transfer locally saved songs and shared links from Liner.

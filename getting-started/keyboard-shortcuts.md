@@ -55,6 +55,22 @@ The A-B loop repeats one part of a song, for example to learn a passage.
 | `Ctrl+J` | show / hide the queue |
 | `Ctrl+0` | open Settings |
 
+## Menus, dialogs and sliders
+
+| Keys | Does |
+| --- | --- |
+| `Up` / `Down` | move through the entries of a menu or a list |
+| `Left` | close a submenu or go back one menu level |
+| `Right` | open the highlighted submenu |
+| `Home` / `End` | first or last entry |
+| `Tab` | stays inside the open dialog and moves to its next control |
+| `Enter` / `Space` | choose the highlighted entry or press the focused button |
+| Arrows, `PageUp` / `PageDown` | change a focused slider by one or five steps |
+| `Home` / `End` on a slider | jump to its start or end |
+
+A focus ring shows which control has the keyboard. `Esc` closes the topmost
+dialog or menu first and returns to the button that opened it.
+
 ## App
 
 | Default | Does |

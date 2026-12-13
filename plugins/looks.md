@@ -383,7 +383,7 @@ These additional `data-part` values let you style individual pieces.
 | Library | `library`, `library-header`, `library-actions`, `library-filters`, `library-grid`, `library-card`, `library-artists` |
 | Playlists and albums | `list`, `list-header`, `list-summary`, `list-cover`, `list-info`, `list-kind`, `list-title`, `list-meta`, `list-actions`, `list-primary`, `list-secondary`, `play-button`, `local-search`, `local-search-field`, `list-sticky`, `list-columns`, `list-rows` |
 | Artists | `artist`, `artist-header`, `artist-photo`, `artist-info`, `artist-name`, `artist-meta`, `artist-actions`, `artist-about`, `artist-body`, `artist-popular`, `artist-tracks`, `artist-liked`, `artist-releases`, `artist-similar` |
-| Queue | `queue`, `queue-title`, `queue-current`, `queue-group`, `queue-row` |
+| Queue | `queue`, `panel-scroll`, `queue-title`, `queue-current`, `queue-group`, `queue-row` |
 | Playback | `player-tint`, `player-track`, `player-open`, `player-center`, `transport`, `timeline`, `player-actions`, `player-tools`, `player-title`, `player-artist`, `player-time`, `player-volume`, `slider-track`, `slider-fill`, `slider-thumb` |
 | Expanded player | `player-backdrop`, `now-playing-toolbar`, `now-playing-body`, `now-playing-controls`, `now-playing-cover`, `now-playing-meta`, `lyrics`, `lyrics-scroll`, `lyrics-line`, `lyrics-plain` |
 | Phones | `mobile-pane`, `mobile-header`, `mobile-dock`, `side-rail`, `mobile-drawer`, `drawer-profile`, `drawer-item`, `devices` |
@@ -432,6 +432,41 @@ so scope player rules to `[data-part="now-playing"]`. The phone lyrics
 screen has its own `[data-part="lyrics"][data-expanded]` root. A compact
 player, a track without timed lyrics or a page without a photo may omit
 parts. Keep the playback controls and the text readable in each case.
+
+### Scroll motion and active items
+
+Set `--glyph-scroll-motion: 1` on any scrolling element. Children can
+follow at different speeds using the distance travelled over the last
+40, 80 or 120 milliseconds. The first sample sets the starting position.
+Use a zero fallback for rest and reduced motion.
+
+| Variable | What it is |
+| --- | --- |
+| `--glyph-scroll-motion` | Set to 1 on the scroll container to enable motion signals. |
+| `--glyph-trail-x-40`, `--glyph-trail-x-80`, `--glyph-trail-x-120` | Signed horizontal distance in CSS pixels over each interval. |
+| `--glyph-trail-y-40`, `--glyph-trail-y-80`, `--glyph-trail-y-120` | Signed vertical distance in CSS pixels over each interval. |
+
+| Selector | What it selects |
+| --- | --- |
+| `[data-scrolling]` | An opted-in container during motion and the next 120 ms. |
+| `[data-part="song-row"][data-current="true"]` | The current track, including while paused. |
+| `[data-part="song-row"][data-selected="true"]` | A selected track. |
+| `[data-part="lyrics-scroll"][data-has-active="true"]` | Lyrics with a current timed line. |
+| `[data-part="lyrics-line"][data-offset]` | Signed line index relative to the active line. Zero is current, negative is past. Absent without an active line. |
+
+For example, let queue titles drift while keeping the row in place for dragging.
+
+```css
+[data-part="queue"] [data-part="panel-scroll"] { --glyph-scroll-motion: 1; }
+[data-part="queue-row"] [data-part="song-title"] {
+  translate: 0 clamp(-5px, var(--glyph-trail-y-40, 0px), 5px);
+}
+```
+
+The [Afterglow example](https://github.com/glyphmusic/plugins/tree/main/examples/afterglow)
+uses all three delays for past lyrics and blurs inactive lines on desktop
+and in both phone lyrics views. Use `translate` to preserve the built-in
+active line scale.
 
 ### Variables
 
