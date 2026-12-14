@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.10 - 2026-12-14
+
+- Explain how to review playlist findings on desktop and phones, and update the preview Markdown renderer to Marked 18.4.1.
+
 ## 0.11.9 - 2026-12-14
 
 - Correct the web player instructions for Glyph Drift and plugins, and show where to create a folder on a phone.

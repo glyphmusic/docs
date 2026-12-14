@@ -46,6 +46,16 @@ folders on your computer. See [Local files](local-files.md).
   *Account + offline* also downloads it. The playlist page shows which one it
   is. Without an account every playlist is local.
 
+### Playlist check
+
+Open the playlist check and select a finding to jump to the song without
+starting playback. On desktop the check stays beside the playlist. On a
+phone, reopen the check from the top bar to return to the same finding.
+
+Use the thumbs to rate a finding. When you are signed in, your rating can
+help rank findings for other listeners. Open the three-dot menu to hide a
+finding, search for the song or remove it from the playlist.
+
 ## Folders
 
 Sort your playlists into folders (Glyph 0.14.0 or newer). Make one with
