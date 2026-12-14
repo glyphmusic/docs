@@ -11,6 +11,11 @@ song, playlist, artist and album menus, commands in the quick search (Ctrl+K) an
 their own page, and run code (a script or WebAssembly) with the permissions shown
 before installation.
 
+The [web player](web-player.md) supports themes, looks, text changes and
+hidden settings. If a plugin also includes a script or WebAssembly code, only
+its visual and text changes apply in the browser. Plugins that contain only
+code require the desktop or phone app.
+
 ## Where plugins come from
 
 Glyph loads the list straight from GitHub on your device. Plugins also

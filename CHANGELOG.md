@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.9 - 2026-12-14
+
+- Correct the web player instructions for Glyph Drift and plugins, and show where to create a folder on a phone.
+
 ## 0.11.8 - 2026-12-13
 
 - Add a quick start for Glyph Server CLI 0.17.0, shell completions, command search, account paging and JSON examples for scripts. Explain local, live and Worker config previews, offline diagnostics and safe input through stdin.

@@ -107,9 +107,9 @@ Last.fm. Songs you play to the end lead the way, skipped songs steer it away,
 and it adds a few songs at a time, so it follows your mood. It does not need a
 Last.fm key.
 
-With **Advanced** on, turn it on under **Settings › Playback › Content › Glyph
-Drift (beta)**. It needs *Music taste & Daily Mixes* on and is not in the web
-player.
+In the apps and the [web player](web-player.md), enable **Advanced** in
+Settings. Open **Playback › Content**, turn on **Music taste & Daily Mixes**,
+then switch on **Glyph Drift (beta)**.
 
 ## Settings file
 

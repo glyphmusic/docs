@@ -70,7 +70,7 @@ filter.
 | Listening statistics | On by default. Counts listening time, plays, top artists and songs; turning it off deletes them. The statistics page itself (menus and search) shows with **Advanced** on. See [Accounts, sync and stats](accounts.md). |
 | Hide explicit songs | Leaves out songs marked explicit and YouTube songs without a rating (**?**). |
 | Radio when the queue ends | Keeps playing similar songs (needs Last.fm on the server or your own key). |
-| Glyph Drift (beta) | When the queue ends, keeps going from Glyph's own taste instead of Last.fm. Needs *Music taste & Daily Mixes*. Off by default (app only). **Advanced.** See [Taste](taste.md#glyph-drift-beta). |
+| Glyph Drift (beta) | When the queue ends, Glyph picks more songs based on your taste. Available in the apps and the web player. Requires *Music taste & Daily Mixes*. Off by default. **Advanced.** See [Taste](taste.md#glyph-drift-beta). |
 | Song suggestions | Shows *Recommended* songs under your playlists and on the home page. Off: no suggestions. |
 | Music taste & Daily Mixes | Learns your taste from plays, replays, skips and likes for Home, Daily Mixes, radio and search. On by default. See [Taste](taste.md). |
 | Server-powered Taste engine | The Glyph server helps with recommendations and mixes (on by default). Off: everything stays on this device. **Advanced.** |

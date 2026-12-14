@@ -46,8 +46,10 @@ Glyph shows the steps:
   your library while the tab is open.
 * **Music videos:** the *Video* view in Now Playing, see
   [Music videos](now-playing.md#music-videos).
-* **Taste and Daily Mixes:** see [Taste](taste.md). Glyph Drift is not in the
-  web player.
+* **Taste and Daily Mixes** include [Glyph Drift](taste.md#glyph-drift-beta),
+  which can keep music playing when the queue ends.
+* **[Plugins](plugins.md)** can add themes and looks, change text and hide
+  settings in the browser.
 * **Appearance:** colour themes, background visualizer, background pictures
   (stored in the browser), performance mode and GPU/CPU animations.
 
@@ -67,7 +69,7 @@ protocols require the installed app ([Install](../getting-started/install.md)):
   selection
 * Local YouTube extraction (`r-dlp` / `yt-dlp`) and full SoundCloud streams
 * [Speakers and TVs](devices.md) (Chromecast, AirPlay, UPnP/DLNA, Sonos, MPD)
-* [Plugins](plugins.md) (themes with looks, scripts and WebAssembly extensions)
+* Running scripts and WebAssembly code from [plugins](plugins.md)
 * Local HTTP MCP server (`127.0.0.1`), Discord Rich Presence, system tray and
   autostart
 
