@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.12 - 2026-12-15
+
+- Explain follow requests and the Requests page under Settings › Account, mutual friends on profiles, and server-managed badges with custom pictures and avatar frames. The API reference lists the badge and follow-request routes.
+- Note that the data saver uses the smallest normal AAC stream without a Glyph server.
+
 ## 0.11.11 - 2026-12-15
 
 - Explain what you and a friend need for Taste Match, the checklist in the profile settings and sharing a match as a link.

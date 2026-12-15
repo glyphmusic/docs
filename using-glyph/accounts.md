@@ -59,10 +59,16 @@ A *Top songs* card shows your most played songs; it has its own switch under
 **Settings › Account › Profile**, too.
 
 People can follow each other from a profile, and a profile shows followers and
-following. Admins can award **Glyph team**, **plugin maker**, **supporter** and
+following. People who follow each other are friends; on someone else's profile
+you see which of your friends are friends with them too (*Mutual friends*).
+Turn on **Follow requests** under **Settings › Account › Profile** to decide who
+may follow you: new followers then only ask, and you accept or decline them in
+your notifications or under **Settings › Account › Requests**. That page also
+lists the requests you sent, so you can take them back. Turning it off again accepts everyone who is
+still waiting. Admins can award **Glyph team**, **plugin maker**, **supporter** and
 **Bugcatcher** badges. Bugcatcher recognizes people who find and report bugs
 in Glyph. A small ladybug also appears on their profile picture. Accounts made
-before 1 July 2027 get the **early user** badge automatically.
+before 16 December 2026 get the **early user** badge automatically.
 
 ## Listening stats
 

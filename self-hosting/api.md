@@ -115,9 +115,13 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | POST | `/v1/plugins/sync/:id/ack` | this device has applied the entry |
 | PUT / GET / DELETE | `/v1/sync/plugins/:sha256` | packed `.zip` of an own or AI-made plugin; at most 8 MB; counts toward account storage |
 | GET / PATCH | `/v1/profile` | own profile settings (public flag, section order, visible playlists, `links` and `color`) |
-| GET | `/v1/profiles/:handle` | another user's public profile (signed in) |
+| GET | `/v1/profiles/:handle` | another user's public profile (signed in); `badges` (ids) and `badge_info` (name, picture and avatar frame of each) |
+| GET | `/v1/badges` | the server's badge list (public) |
+| GET | `/v1/badges/:sha256` | a badge picture or avatar frame (public, cached for a year) |
 | GET | `/v1/profiles/:handle/playlists/:id` | a playlist shown on the profile: its songs, the owner's `avatar`, `members` (`{ handle, avatar }`, who edits it with the owner) and `added_by` (song id -> handle, songs the owner added left out) |
-| PUT / DELETE | `/v1/profiles/:handle/follow` | follow or unfollow a profile (signed in) |
+| PUT / DELETE | `/v1/profiles/:handle/follow` | follow or unfollow a profile (signed in); when the person has `follow_requests` on, `PUT` only asks (`requested: true`) and `DELETE` also takes an open request back |
+| GET | `/v1/profile/requests` | open follow requests: `incoming` (who asked me) and `sent` (whom I asked), each `{ handle, avatar, at }` |
+| PUT / DELETE | `/v1/profile/requests/:handle` | accept or decline one incoming follow request |
 | PUT | `/v1/profile/now` | the song playing now; shown on the profile only while `show_now` is on |
 | PUT | `/v1/profile/artists` | top artists for the profile; shown only while `show_artists` is on |
 | GET | `/v1/playlists/search?q=` | search the playlists people show on their public profile (name contains `q`, 1 to 100 characters, newest first, at most 30); signed in |
@@ -145,6 +149,11 @@ access cannot perform that operation.
 | --- | --- | --- |
 | GET | `/admin/v1/accounts?q=ali&limit=100&offset=0` | An `accounts` array, `total`, `limit` and `offset`. Omit `q` to search all handles. Page size is 1 to 500. |
 | GET | `/admin/v1/accounts/{handle}` | Account ID, handle, storage, devices, `followers`, `following`, badges and admin, ban and companion status. |
+| POST | `/admin/v1/accounts/{handle}/badges` | `{ "badges": [...], "all": true }` sets the badges an admin gave. Without `all`, badges that are not built in stay as they were. |
+| GET | `/admin/v1/badges` | The badge list: `id`, `name` and `desc` by language, `icon` and `frame` URLs, `builtin`, `order`. |
+| PUT | `/admin/v1/badges/{id}` | `{ "name": {"en": "DJ"}, "desc": {...}, "color": "#rrggbb", "order": 120 }` adds or changes a badge. A new one needs `name.en`. |
+| POST | `/admin/v1/badges/{id}/delete` | Removes a badge that is not built in. |
+| PUT | `/admin/v1/badges/{id}/icon` or `/frame` | `{ "image": "<base64>" }` sets the picture or avatar frame (PNG, JPEG, WebP or GIF, up to 2 MB, stored as WebP); `{ "image": null }` removes it. |
 | DELETE | `/admin/v1/accounts/{handle}` | Permanently delete the confirmed account and its [associated data](accounts.md#delete-an-account). |
 
 ### Confirm the account ID

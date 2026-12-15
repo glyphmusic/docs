@@ -72,7 +72,7 @@ never your own files.
 
 | Quality | YouTube audio | Good for |
 | --- | --- | --- |
-| Low (data saver) | 48 kbps AAC | slow or metered connections |
+| Low (data saver) | 48 kbps AAC (without a Glyph server: the smallest normal AAC stream, often about 128 kbps) | slow or metered connections |
 | Standard | 96 kbps AAC | most connections |
 | High | best source, about 128 kbps; downloads use FLAC where available | fast connections |
 | Auto | chosen from your recent transfer speed | default |

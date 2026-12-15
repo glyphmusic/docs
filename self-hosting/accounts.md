@@ -139,13 +139,27 @@ that ID as `expected_id` to the [admin API](api.md#confirm-the-account-id).
 
 ## Badges
 
-Profiles show badges next to the name. The admin gives **team**, **plugin** and
-**supporter**; the server gives **early** to accounts made before 1 July 2027.
+Profiles show badges next to the name. The server keeps the list of badges, so
+a new badge shows in Glyph without an app update. Built in are **team**,
+**plugin**, **supporter**, **bugcatcher** (given by an admin) and **early**
+(accounts made before 16 December 2026).
+
+In the app, open the server dashboard, then **People**. Under **Badges** you can:
+
+- add a badge with an id (`a-z`, `0-9`, `-`) and a name per language,
+- upload its picture (shown next to the name),
+- upload an avatar frame (drawn over the profile picture),
+- delete a badge you made (built-in ones stay).
+
+Give a badge to someone on their page in the dashboard, or with the CLI:
 
 ```bash
 glyph accounts badges alice team supporter   # set exactly these
 glyph accounts badges alice                  # remove all assigned badges
 ```
+
+Older Glyph versions still show the built-in badges and skip the others.
+Badge pictures need blob storage (R2 on Cloudflare).
 
 ## Only signed-in users
 
