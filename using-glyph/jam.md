@@ -113,6 +113,11 @@ do.
   your Discord profile.
 * Profile pictures show when people have one (see
   [Accounts, sync and stats](accounts.md)).
+* Only the songs you add yourself shape your recommendations and play counts,
+  so other people's picks do not change what Glyph suggests to you. Every song
+  still counts in your listening statistics.
+* Your statistics show **Jam friends**: how long you were in Jams and with
+  whom, the person you listened with most at the top.
 * Up to 20 people and 200 queued songs per Jam.
 
 ## Something not working?

@@ -43,7 +43,7 @@ Shortcuts belong to this device: they are not synced or shared.
 | `Alt+2` | A-B loop: set the end; playback jumps back to the start from here |
 | `Alt+0` | A-B loop off |
 
-The A-B loop repeats one part of a song, for example to learn a passage.
+The A-B loop repeats one part of a song, for example to learn a passage. On a phone, pick A-B loop in the Now Playing menu (top right) to set the start, then tap the loop button under the seek bar to set the end. To keep the loop for a song, tap the pin (phone) or pick "Save for this song" in the seek bar's right-click menu (desktop): the song then always plays only that part until you remove it with the x or "A-B loop off".
 
 ## Navigation
 

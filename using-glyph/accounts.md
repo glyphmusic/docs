@@ -59,9 +59,10 @@ A *Top songs* card shows your most played songs; it has its own switch under
 **Settings › Account › Profile**, too.
 
 People can follow each other from a profile, and a profile shows followers and
-following. Badges next to the name show **Glyph team**, **plugin maker** and
-**supporter** (given by the Glyph team) and **early user** (accounts made before
-1 July 2027).
+following. Admins can award **Glyph team**, **plugin maker**, **supporter** and
+**Bugcatcher** badges. Bugcatcher recognizes people who find and report bugs
+in Glyph. A small ladybug also appears on their profile picture. Accounts made
+before 1 July 2027 get the **early user** badge automatically.
 
 ## Listening stats
 

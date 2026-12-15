@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.11 - 2026-12-15
+
+- Explain what you and a friend need for Taste Match, the checklist in the profile settings and sharing a match as a link.
+
 ## 0.11.10 - 2026-12-14
 
 - Explain how to review playlist findings on desktop and phones, and update the preview Markdown renderer to Marked 18.4.1.

@@ -65,10 +65,23 @@ Open another person's profile to see how closely your tastes match. Glyph
 shows one percentage. You can discover songs from their top songs or save a
 mix of both people's favourites as a playlist.
 
+To get a match with a friend, you both need a public profile, the **Top
+songs** card turned on and Taste match not set to *Nobody*. With *Mutual
+follows*, you also follow each other. Under **Settings › Account › Profile**,
+a short checklist below Taste match shows what is still missing, with a
+button to turn it on. Then play a few songs, so you both have top songs.
+
 Choose **Settings › Account › Profile › Taste match** to let everyone,
 mutual follows (the default) or nobody compare with you. Your profile and
 top songs must be public. Blocking someone hides both profiles from each
 other. You can unblock them in your profile settings.
+
+**Share** on the Taste Match card makes a link to the picture with both
+profile pictures and the score, like `https://glyph.my/m/AbC123xy`. Chat apps
+show the picture as a large preview; opened in a browser, the link shows the
+picture and a button to your profile. Sharing again with the same person
+keeps the link and puts in the new picture. The link is deleted with your
+account.
 
 When both profiles share Taste Match and use the server Taste engine, Glyph
 sends the server the relative shares of favourite genres, moods and decades
