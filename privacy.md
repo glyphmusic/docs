@@ -39,6 +39,12 @@ Not synced: recently played, play counts, lyrics offsets, downloaded files, the
 server address and other device-specific settings, such as shortcuts and your
 music folders.
 
+**Private listening** (Search privately in the search list, the player's more menu, or
+**Settings › Playback**) keeps
+the next song, or everything for 30 min, 1 h or 3 h, out of your listening
+statistics, taste, recently played, search history and the community charts.
+It works on this device only and ends when Glyph restarts.
+
 To find lyrics, the app also asks LyricsPlus and lrc.red directly with the
 song's title, artist, album, length and ISRC (a public song code). Both are run
 by other people, not by Glyph.

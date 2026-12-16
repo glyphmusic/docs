@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.14 - 2026-12-16
+
+- Explain how to start private listening, what it excludes from history and statistics, and when it ends.
+
 ## 0.11.13 - 2026-12-16
 
 - Explain how to add Android music folders, include subfolders and organize local music.
