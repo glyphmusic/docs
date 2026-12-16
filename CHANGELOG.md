@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.13 - 2026-12-16
+
+- Explain how to add Android music folders, include subfolders and organize local music.
+- Document how sidebar and player preferences interact with themes.
+
 ## 0.11.12 - 2026-12-15
 
 - Explain follow requests and the Requests page under Settings › Account, mutual friends on profiles, and server-managed badges with custom pictures and avatar frames. The API reference lists the badge and follow-request routes.

@@ -1,15 +1,16 @@
 ---
-description: Play music files from folders on your computer, browse them by folder, artist, album or song.
+description: Play music files from folders on your computer or Android phone, browse them by folder, artist, album or song.
 ---
 
 # Local files
 
-Glyph plays music files from folders on your computer: MP3, FLAC, OGG, M4A,
-AAC, WAV and MKA. Open **Library › Local files** (desktop).
+Glyph plays music files from folders on your computer or Android phone: MP3,
+FLAC, OGG, M4A, AAC, WAV and MKA. Open **Library › Local files** (on Android: tap
+your picture at the top left, then **Local files**).
 
 {% hint style="info" %}
 Files play from where they are. Glyph does not copy them, move them or upload
-them anywhere, and the list of folders stays on this computer: it is neither
+them anywhere, and the list of folders stays on this device: it is neither
 synced nor part of shared settings.
 {% endhint %}
 
@@ -17,7 +18,8 @@ synced nor part of shared settings.
 
 1. Open **Library › Local files** and click **Add folder** (or **Settings ›
    Cache & Storage › Local music folders › Open local files**).
-2. Pick one or more folders. Subfolders are included, up to 12 levels deep;
+2. Pick one or more folders (on Android one at a time, in the system folder
+   picker; the first time, allow Glyph to read your music). Subfolders are included, up to 12 levels deep;
    hidden folders (names starting with `.`) are skipped.
 3. Glyph reads the tags (title, artist, album) and the embedded cover of each
    file. The page shows how far it is (*Reading files 120 / 800*).
@@ -30,8 +32,8 @@ Glyph only forgets them.
 
 ## New and changed files
 
-Glyph reads the folders again the first time you open the page after starting
-Glyph, and when you click **Rescan**. Only new or changed files are read again, so a
+Glyph reads the folders again each time you open the page, when you come back
+to Glyph while the page is open, and when you click **Rescan**. Only new or changed files are read again, so a
 rescan of a large library is quick. Files you deleted disappear from the list.
 
 ## Browse
@@ -48,6 +50,27 @@ folder it searches that folder and every folder below it.
 
 **Play** and **Shuffle** play what the page lists; while it lists folders,
 artists or albums they play all your local songs.
+
+## Play a folder
+
+**Play** inside a folder plays only the songs right in it. Turn on **With
+subfolders** (next to the path) to play everything below it too. A folder that
+only holds other folders always plays everything below it.
+
+## Folders in your library
+
+Hold a folder (right-click on a computer) for more:
+
+* **Play**, **Shuffle** or **Play with subfolders**.
+* **Add to library**: the folder shows in Library like a playlist.
+* **Pin**: it moves to the top of Library and into the sidebar.
+* **Rename** and **Change icon**: only how it shows in Glyph; the folder on
+  your disk keeps its name.
+* **Move to folder**: puts it into one of your library folders, or a new one.
+
+All of this stays on this device: it is not synced and no songs are sent to
+other devices or people. Right-click the empty part of the page for **Add
+folder**, **New folder** and **Rescan**.
 
 ## Open with Glyph
 
@@ -71,6 +94,9 @@ Glyph's own folder, so they stay playable even if you delete the originals.
 
 * The format must be one of the formats above.
 * Click **Rescan** after copying new files.
+* Android: the folder must be on the phone or an SD card; folders of cloud
+  apps cannot be added. If Glyph says it cannot read the folder, allow
+  **Music and audio** for Glyph in the Android app settings.
 * Files that cannot be read are counted in a short message after the scan.
 
 ## Related error codes

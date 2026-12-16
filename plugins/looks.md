@@ -220,6 +220,10 @@ The side panel with the queue, lyrics and devices then opens on the left.
 Dragging the edges to resize and the tooltips follow. `"left"` is Glyph's
 normal layout. Phones are not changed. Glyph 0.13.6 or newer.
 
+Users can also pick the sidebar side and the player's place (bottom or top)
+in Settings > Appearance. Their choice wins over `sidebar_position` and
+`shell.player` (an `inset` player stays inset when they pick bottom).
+
 ## Startup animation
 
 `splash` replaces the Glyph note that the characters fly together into when
