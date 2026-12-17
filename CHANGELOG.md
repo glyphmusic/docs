@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0 - 2026-12-17
+
+- Explain playback recovery and the new storage, download, sync and network errors in Glyph 0.20.0.
+
 ## 0.11.14 - 2026-12-16
 
 - Explain how to start private listening, what it excludes from history and statistics, and when it ends.
