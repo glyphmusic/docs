@@ -32,6 +32,23 @@ Mention it when you [ask for help](README.md#still-stuck).
 
 ## It stops, pauses or stutters
 
+If a song repeatedly stops at the same point, note the playback time and
+the source. Open **Settings › About › Recent errors** and look for the
+code recorded at that time. A few codes help narrow this down.
+
+* [GX-PLAY-031](error-codes.md#gx-play-031) means part of the transfer was
+  missing. [GX-PLAY-032](error-codes.md#gx-play-032) means the audio ended
+  before the expected duration. Try the same song from a different source.
+* [GX-PLAY-033](error-codes.md#gx-play-033) means no audio arrived before
+  the stream ended. [GX-PLAY-034](error-codes.md#gx-play-034) means the
+  request timed out.
+* [GX-CMP-009](error-codes.md#gx-cmp-009) means YouTube still denied access
+  after Companion retried. [GX-CMP-010](error-codes.md#gx-cmp-010) means
+  Companion received an invalid or incomplete section of the stream.
+
+When reporting a problem, include the code, song, source and playback time.
+Keep stream URLs private. They may contain temporary credentials.
+
 * **Slow connection.** With quality *Auto*, Glyph steps down when playback
   stalls; a fixed *High* does not. Under **Settings › Playback › General** choose *Auto* or
   *Standard*. See [Quality](../using-glyph/downloads-and-quality.md#quality).
@@ -100,7 +117,7 @@ See [Error codes](error-codes.md) for every playback and source code (`GX-PLAY-*
 
 * [`gx-play-001`](error-codes.md#gx-play-001): Stream could not be opened
 * [`gx-play-006`](error-codes.md#gx-play-006) / [`gx-play-007`](error-codes.md#gx-play-007): No audio output device or output not responding
-* [`gx-play-009`](error-codes.md#gx-play-009): Audio stream link expired (HTTP 401/403)
+* [`gx-play-025`](error-codes.md#gx-play-025) means the audio source requires authorization (HTTP 401). [`gx-play-026`](error-codes.md#gx-play-026) means the source denied access (HTTP 403). Older versions used [`gx-play-009`](error-codes.md#gx-play-009) for both.
 * [`gx-play-012`](error-codes.md#gx-play-012) / [`gx-play-013`](error-codes.md#gx-play-013): Song could not be loaded or skipped
 * [`gx-src-001`](error-codes.md#gx-src-001) / [`gx-src-002`](error-codes.md#gx-src-002) / [`gx-src-003`](error-codes.md#gx-src-003): No legal source or YouTube playback failed
 

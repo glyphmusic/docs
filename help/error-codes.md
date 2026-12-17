@@ -109,9 +109,9 @@ Related guide: [Playback help](playback.md) · Agent endpoints: [errors.glyph.my
 
 ### GX-PLAY-009
 
-**Audio stream link expired**
+**Audio access refused (older versions)**
 
-- **What happened:** The upstream audio URL rejected the request with HTTP 401 or 403, usually because a temporary stream signature expired.
+- **What happened:** Earlier Glyph versions used one code for HTTP 401 and 403. New versions distinguish missing authorization (GX-PLAY-025) from access denied (GX-PLAY-026).
 - **What you can do:** Press Play again so Glyph resolves a fresh stream link.
 - **When to open an issue:** Open an issue if freshly resolved tracks immediately fail with this code.
 
@@ -234,6 +234,94 @@ Related guide: [Playback help](playback.md) · Agent endpoints: [errors.glyph.my
 - **What happened:** Handing off playback to another signed-in device or speaker did not succeed.
 - **What you can do:** Make sure the target device is online, signed into the same account, and has Glyph open, then try again.
 - **When to open an issue:** Open an issue if both devices are online and transfers always fail.
+
+### GX-PLAY-025
+
+**Audio request requires authorization (HTTP 401)**
+
+- **What happened:** The source did not accept the credentials for this audio request.
+- **What you can do:** Play the song again to request a new link. If you use a private server, check your sign-in.
+- **When to open an issue:** Report repeated failures after signing in again. Include the source and whether playback had started.
+
+### GX-PLAY-026
+
+**Audio request denied (HTTP 403)**
+
+- **What happened:** The media host refused this request. A 403 alone does not tell us whether the link expired or the host restricted access.
+- **What you can do:** Try the song again to get a new link. If the problem persists, try a different source from Wrong song.
+- **When to open an issue:** Report whether this happens on one song or many. Include the source and the time playback stopped. Never share signed media links.
+
+### GX-PLAY-027
+
+**Audio no longer available (HTTP 404 or 410)**
+
+- **What happened:** The audio host could not find the requested stream.
+- **What you can do:** Play the song again to refresh the link or select a different source from Wrong song.
+- **When to open an issue:** Report if several fresh links from the same source fail.
+
+### GX-PLAY-028
+
+**Audio requests rate limited (HTTP 429)**
+
+- **What happened:** The media host is limiting how often it will serve audio.
+- **What you can do:** Wait a few minutes before trying again. Repeated retries can prolong the limit.
+- **When to open an issue:** Report if the limit persists after a break. Include the source and approximate time.
+
+### GX-PLAY-029
+
+**Audio host failed (HTTP 5xx)**
+
+- **What happened:** The media host failed while serving audio.
+- **What you can do:** Try another song or source and try this one again later.
+- **When to open an issue:** Report the HTTP status, source and playback time if this keeps happening.
+
+### GX-PLAY-030
+
+**Audio position rejected (HTTP 416)**
+
+- **What happened:** The server could not serve the requested part of the audio file.
+- **What you can do:** Start the song from the beginning. If seeking still fails, try another source.
+- **When to open an issue:** Include the position and whether you were seeking or resuming playback.
+
+### GX-PLAY-031
+
+**Audio transfer cut short**
+
+- **What happened:** The response ended before all requested audio bytes arrived.
+- **What you can do:** Resume playback. If it always stops at the same time, try another source.
+- **When to open an issue:** Include the song, source and stopping position. Mention if it repeats on a different network.
+
+### GX-PLAY-032
+
+**Audio ended before the expected duration**
+
+- **What happened:** The decoder reached the end of the audio while the song still had time left.
+- **What you can do:** Resume playback or try another version of the song. For a damaged download, download it again.
+- **When to open an issue:** Include the song, source, expected duration and exact stopping position.
+
+### GX-PLAY-033
+
+**Stream ended before playback started**
+
+- **What happened:** The decoder reached the end of the stream without receiving a playable audio packet.
+- **What you can do:** Play the song from another source. For local audio, check that the file plays in another app.
+- **When to open an issue:** Report the source if new streams repeatedly fail before the first sound.
+
+### GX-PLAY-034
+
+**Audio request timed out**
+
+- **What happened:** The request for audio data exceeded the time limit.
+- **What you can do:** Try again. If playback keeps pausing, set audio quality to Auto and try another source.
+- **When to open an issue:** Report whether playback timed out at startup or at a specific position, and which source you used.
+
+### GX-PLAY-035
+
+**Audio decoder could not start**
+
+- **What happened:** Glyph could not start the audio decoder for this track.
+- **What you can do:** Restart Glyph and play the track again.
+- **When to open an issue:** Report the platform and whether the same thing happens with local files.
 
 ## SRC: Sources & Resolver
 
@@ -2204,6 +2292,22 @@ Related guide: [YouTube companion](../self-hosting/companion.md) · Agent endpoi
 - **What happened:** An internal Companion endpoint received invalid parameters or an unsupported HTTP method.
 - **What you can do:** Make sure Glyph server and Companion are running compatible versions.
 - **When to open an issue:** Open an issue if both server and Companion are on the latest release.
+
+### GX-CMP-009
+
+**YouTube denied audio access after a Companion retry**
+
+- **What happened:** YouTube still refused the media request after Companion retried it.
+- **What you can do:** Try another source. If you run Companion, check its YouTube connectivity and proxy status.
+- **When to open an issue:** Include the time, Companion version and whether other YouTube songs work. Keep tokens and stream URLs private.
+
+### GX-CMP-010
+
+**Invalid or incomplete media range from YouTube**
+
+- **What happened:** Companion did not receive the requested part of the YouTube stream in full or received a different byte range.
+- **What you can do:** Start the song again. If it stops at the same point, try another source.
+- **When to open an issue:** Report the song and the time playback stopped, including whether you had just used seek.
 
 ## RDLP: r-dlp Resolver
 
