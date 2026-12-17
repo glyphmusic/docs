@@ -873,6 +873,22 @@ Related guide: [Accounts and sync help](accounts-and-sync.md) · Agent endpoints
 - **What you can do:** Check your internet connection and save your profile changes again.
 - **When to open an issue:** Open an issue if profile updates always fail while signed in.
 
+### GX-SYNC-013
+
+**Sync queue could not be saved**
+
+- **What happened:** Glyph could not record pending changes locally before sending them.
+- **What you can do:** Keep the app open, check local storage and retry sync.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-SYNC-014
+
+**Sync progress could not be saved**
+
+- **What happened:** The local sync state or acknowledgement could not be written.
+- **What you can do:** Check local storage and retry sync before switching accounts.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
 ## AUTH: Sign-in & Devices
 
 Authentication, passkeys, tokens, device limits, handles, and access controls.
@@ -1377,6 +1393,46 @@ Related guide: [Downloads and audio quality](../using-glyph/downloads-and-qualit
 - **What you can do:** Play online or let Glyph re-download the track automatically.
 - **When to open an issue:** Open an issue if freshly downloaded tracks repeatedly become damaged.
 
+### GX-DL-012
+
+**Incomplete download**
+
+- **What happened:** The audio transfer ended before the expected number of bytes arrived.
+- **What you can do:** Check the connection and download the song again.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-DL-013
+
+**Inconsistent download ranges**
+
+- **What happened:** The server returned a missing, invalid or changed byte range or length.
+- **What you can do:** Restart the download. Try another source if the same song fails again.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-DL-014
+
+**Download returned a document**
+
+- **What happened:** The server sent a web page or document in place of audio.
+- **What you can do:** Check for a network sign-in page and try another source.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-DL-015
+
+**Source changed during copy**
+
+- **What happened:** The local audio file grew or shrank while Glyph was copying it.
+- **What you can do:** Wait for the other app to finish writing the file and retry.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-DL-016
+
+**Offline music index could not be saved**
+
+- **What happened:** Audio was copied but Glyph could not persist its entry in the local index.
+- **What you can do:** Check the offline folder and its permissions before importing or downloading again.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
 ## UPD: Updates
 
 App version checks, signatures, checksums, and self-updates.
@@ -1478,6 +1534,22 @@ Related guide: [Install and updates help](install-and-updates.md) · Agent endpo
 - **What happened:** The OS package installer could not be started for the downloaded update.
 - **What you can do:** On Android, allow installing unknown apps for Glyph. On desktop, download and run the installer from GitHub Releases.
 - **When to open an issue:** Open an issue with your OS version if installer launch keeps failing.
+
+### GX-UPD-013
+
+**Update checksum entry missing or ambiguous**
+
+- **What happened:** The signed manifest lacks a unique valid checksum for this asset.
+- **What you can do:** Wait for a corrected release. Keep signature verification enabled.
+- **When to open an issue:** Report the release tag, platform and asset name.
+
+### GX-UPD-014
+
+**Update exceeds the size limit**
+
+- **What happened:** Glyph stopped downloading an unexpectedly large update.
+- **What you can do:** Check the official release for your platform.
+- **When to open an issue:** Report the release tag, platform and asset name.
 
 ## PLG: Plugins, Themes & Backgrounds
 
@@ -1597,6 +1669,30 @@ Related guide: [Plugin troubleshooting](../plugins/troubleshooting.md) · Agent 
 - **What you can do:** Use a PNG, JPEG, or WebP picture within the size limit, or remove an old background first.
 - **When to open an issue:** No issue needed.
 
+### GX-PLG-015
+
+**Plugin code exceeds the size limit**
+
+- **What happened:** The plugin script or module exceeds the permitted size.
+- **What you can do:** Ask the author for a smaller package.
+- **When to open an issue:** Report persistent failures to the plugin author with the plugin version and code.
+
+### GX-PLG-016
+
+**Invalid plugin icon**
+
+- **What happened:** An icon has an unsupported format, size or shape.
+- **What you can do:** Ask the plugin author to check the icon requirements.
+- **When to open an issue:** Report persistent failures to the plugin author with the plugin version and code.
+
+### GX-PLG-017
+
+**Plugin files missing**
+
+- **What happened:** The plugin package is missing declared code or theme assets.
+- **What you can do:** Download a fresh package and check its contents.
+- **When to open an issue:** Report persistent failures to the plugin author with the plugin version and code.
+
 ## NET: Network & Connectivity
 
 Internet access, server reachability, TLS, timeouts, and rate limits.
@@ -1683,6 +1779,46 @@ Related guide: [Help overview](README.md) · Agent endpoints: [errors.glyph.my/a
 - **What you can do:** Check your network connection and retry.
 - **When to open an issue:** Open an issue if this occurs repeatedly on a reliable network.
 
+### GX-NET-011
+
+**Connection refused**
+
+- **What happened:** The destination rejected the connection attempt.
+- **What you can do:** Check the server address and port and confirm the service is running.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-NET-012
+
+**Connection interrupted**
+
+- **What happened:** The connection closed unexpectedly during a request.
+- **What you can do:** Reconnect and retry the operation.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-NET-013
+
+**Network or host unreachable**
+
+- **What happened:** The system has no working route to the destination.
+- **What you can do:** Check the network and VPN connection and verify the host address.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-NET-014
+
+**Request redirection failed**
+
+- **What happened:** The client could not follow a redirect or reached the redirect limit.
+- **What you can do:** Check the configured address and any sign-in page on the network.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-NET-015
+
+**Response could not be decoded**
+
+- **What happened:** The server returned data in an unexpected or damaged format.
+- **What you can do:** Check the server version and retry.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
 ## CFG: Settings & Configuration
 
 Configuration files, settings codes, equalizer presets, and platform features.
@@ -1753,6 +1889,14 @@ Related guide: [Settings file](../using-glyph/config-file.md) · Agent endpoints
 - **What you can do:** Restart Glyph. If you are using a development build, make sure UI and backend versions match.
 - **When to open an issue:** Open an issue with the command name from Details.
 
+### GX-CFG-009
+
+**Playback session could not be saved**
+
+- **What happened:** The queue or playback position may be missing on the next launch.
+- **What you can do:** Check access to the app data folder and retry playback.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
 ## FS: Local Files & Storage
 
 Disk access, permissions, local audio files, and cache storage.
@@ -1777,9 +1921,9 @@ Related guide: [Local files](../using-glyph/local-files.md) · Agent endpoints: 
 
 ### GX-FS-003
 
-**Folder not writable or disk full**
+**Incomplete file write**
 
-- **What happened:** Glyph could not write data because the disk is full or the directory is read-only.
+- **What happened:** The file writer stopped accepting data before the write finished.
 - **What you can do:** Free disk space or choose a writable directory in Settings.
 - **When to open an issue:** No issue needed when the disk is full.
 
@@ -1806,6 +1950,110 @@ Related guide: [Local files](../using-glyph/local-files.md) · Agent endpoints: 
 - **What happened:** Clearing cached covers, audio cache, or downloads failed, or an unknown storage category was requested.
 - **What you can do:** Pause playback and try clearing storage again in Settings > Storage.
 - **When to open an issue:** Open an issue if clearing cache fails repeatedly.
+
+### GX-FS-007
+
+**Device storage full**
+
+- **What happened:** The target drive ran out of space while writing.
+- **What you can do:** Free space on the destination and system drives, then repeat the operation.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-008
+
+**Local storage quota reached**
+
+- **What happened:** The operating system refused a write because this user or folder reached its quota.
+- **What you can do:** Free space under this account or ask the administrator to raise the local quota.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-009
+
+**Read-only storage**
+
+- **What happened:** The file system or storage medium is write protected.
+- **What you can do:** Check write protection or choose a writable destination.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-010
+
+**File or folder in use**
+
+- **What happened:** Another process holds a lock on the file or directory.
+- **What you can do:** Close other apps using the file, then retry.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-011
+
+**File exceeds the file system limit**
+
+- **What happened:** The destination cannot hold a single file of this size.
+- **What you can do:** Choose storage that supports larger files.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-012
+
+**Invalid or excessively long path**
+
+- **What happened:** The operating system rejected a file name or path.
+- **What you can do:** Use a shorter path without reserved characters.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-013
+
+**Destination already exists**
+
+- **What happened:** Creating a new file would overwrite an existing entry.
+- **What you can do:** Choose another name or an empty destination.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-014
+
+**File and folder conflict**
+
+- **What happened:** A folder was expected at a file path or a file was expected at a folder path.
+- **What you can do:** Select the correct file or folder again.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-015
+
+**Storage device unavailable**
+
+- **What happened:** The system could not access the selected drive or device.
+- **What you can do:** Reconnect or unlock the drive and check the folder in Settings.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-016
+
+**Too many open files**
+
+- **What happened:** The system or Glyph ran out of file handles.
+- **What you can do:** Close unused apps and restart Glyph.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-017
+
+**Insufficient memory**
+
+- **What happened:** The system could not allocate enough memory to complete the operation.
+- **What you can do:** Close memory-intensive apps and try again with a smaller batch.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-018
+
+**Folder still contains files**
+
+- **What happened:** The operating system refused to remove a nonempty directory.
+- **What you can do:** Check for hidden files and pause other apps writing to the folder.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-FS-019
+
+**Move across drives refused**
+
+- **What happened:** An operation required the source and destination on the same file system.
+- **What you can do:** Choose a folder on the same drive.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
 
 ## MOB: Android & Wear OS
 
@@ -1938,6 +2186,30 @@ Related guide: [Web player](../using-glyph/web-player.md) · Agent endpoints: [e
 - **What happened:** The browser or OS denied access to the clipboard.
 - **What you can do:** Allow clipboard access in browser site permissions or copy the text manually.
 - **When to open an issue:** No issue needed.
+
+### GX-WEB-007
+
+**Browser storage quota reached**
+
+- **What happened:** The browser refused to store data for this site because its quota was exhausted.
+- **What you can do:** Free space or increase site storage. Keep unsynced Glyph data when managing site storage.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-WEB-008
+
+**Browser storage blocked**
+
+- **What happened:** Site permissions or privacy settings prevented storage access.
+- **What you can do:** Allow site data for Glyph and try again.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
+
+### GX-WEB-009
+
+**Browser storage write failed**
+
+- **What happened:** The browser failed to commit a local change.
+- **What you can do:** Keep the tab open, check storage permissions and retry the edit.
+- **When to open an issue:** If this persists, include the code, platform and failing action. Omit private paths and credentials.
 
 ## MCP: AI Assistants (MCP)
 
@@ -2222,6 +2494,30 @@ Related guide: [Your own server help](server.md) · Agent endpoints: [errors.gly
 - **What happened:** The server rejected an unsatisfiable HTTP Range request (HTTP 416).
 - **What you can do:** Restart playback of the song from the beginning.
 - **When to open an issue:** Open an issue if seeking in the app triggers HTTP 416.
+
+### GX-SRV-023
+
+**Gateway timed out (HTTP 504)**
+
+- **What happened:** The gateway timed out waiting for an upstream service.
+- **What you can do:** Retry later and check the server status.
+- **When to open an issue:** Include the time, server version and action if this keeps happening.
+
+### GX-SRV-024
+
+**Server storage insufficient (HTTP 507)**
+
+- **What happened:** The remote service could not allocate storage for the request.
+- **What you can do:** Contact the server operator to check server storage.
+- **When to open an issue:** Include the time, server version and action if this keeps happening.
+
+### GX-SRV-025
+
+**Request conflict (HTTP 409)**
+
+- **What happened:** The request conflicts with the current state of a server resource.
+- **What you can do:** Refresh the affected item before retrying the change.
+- **When to open an issue:** Include the time, server version and action if this keeps happening.
 
 ## CMP: Companion
 
