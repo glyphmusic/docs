@@ -123,7 +123,8 @@ More in [Sound](sound.md).
 ## Appearance
 
 Use **General** for layout and visuals, **Home** for the home page and
-**Beta** for [Liquid Glass and Apple Music style](appearance.md#liquid-glass-and-apple-music-style).
+**Beta** for [Video mode](now-playing.md#music-videos) and
+[Liquid Glass and Apple Music style](appearance.md#liquid-glass-and-apple-music-style).
 
 | Option | What it does |
 | --- | --- |

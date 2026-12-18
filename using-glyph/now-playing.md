@@ -36,8 +36,11 @@ cover**: it shows or hides the current lyric line below the cover.
 
 ## Music videos
 
-Switch Now Playing to **Video**, press the screen button (TV) in the player
-bar, or pick **Watch video** in a song's menu, to watch the music video. This works on desktop, on phones and in the web player.
+Video mode is a beta and off by default. Turn on **Video mode** in
+**Settings › Appearance › Beta**; until then Glyph hides it.
+
+Switch Now Playing to **Video (beta)**, choose it in the **More** menu of the player
+bar, or pick **Watch video (beta)** in a song's menu, to watch the music video. This works on desktop, on phones and in the web player. Some videos may not load yet.
 
 * Filter the list by **All**, **Official**, **Live** or **Lyrics** videos,
   search for another one or press **Switch video**.

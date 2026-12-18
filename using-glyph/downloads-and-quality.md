@@ -82,6 +82,20 @@ only after several fast transfers. While streaming it can switch during a song,
 which may cause a short pause. Downloads choose once when they start. A manual
 choice is always kept.
 
+## Stats for nerds
+
+Want to see what you really hear? Open the **More options** menu in the player
+and choose **Stats for nerds**. It is also in the menu of the playing song, under
+**More**. On a phone: open Now Playing, tap the three dots, then **More**.
+
+A small window shows the codec, bitrate, sample rate, file size, buffer,
+dropouts, loudness and the output device. It stays open while you use Glyph, and
+you can drag it by its title on a computer. The copy button copies everything,
+for example for a bug report. Check it first: for local files it has the file path.
+
+The web player shows less, because a browser does not tell the codec, bitrate or
+output device.
+
 ## Songs ahead of time
 
 With the Glyph server, the next 5 songs in your queue are prepared ahead of time

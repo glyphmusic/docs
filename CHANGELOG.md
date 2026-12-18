@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.2 - 2026-12-18
+
+- Document Stats for nerds in Downloads and quality for Glyph 0.20.4.
+- Explain that Video mode is now a beta setting under Settings > Appearance > Beta in Now Playing and the Settings reference.
+
 ## 0.12.1 - 2026-12-18
 
 - Explain per-device sync choices, private listening, missing local songs, Liner imports and crossfade.
