@@ -257,7 +257,7 @@ glyph.songs.rules([
 ```
 
 All decoration fields and rule parts: [API reference › Mark
-songs](api.md#mark-songs--songs).
+songs](api.md#mark-songs-songs).
 
 ### Example: a "Saved" badge on downloaded songs
 

@@ -1,5 +1,5 @@
 ---
-description: Language, text size, colour themes, the background visualizer, ASCII effects, performance mode, animations (GPU or CPU) and the mini player.
+description: Layout, Liquid Glass, Apple Music style, themes, backgrounds, text size and performance settings.
 ---
 
 # Appearance
@@ -20,8 +20,39 @@ Everything here is under **Settings › Appearance**.
 | Mini player | a slim bar or a card with a big cover |
 | Performance | **Full effects** or **Performance mode** (see below) |
 | Animations | **Graphics card (GPU)** or **Processor (CPU)** draws the background (see below). With **Advanced** on. |
-| Save power in the background | pauses the glow and background videos when you switch windows. With **Advanced** on. |
+| Save power in the background | pauses the glow and background videos when you switch windows, and reduces background memory use on Windows. With **Advanced** on. |
 | Startup animation | streams of light form the logo when Glyph starts. With **Advanced** on. |
+
+## Layout
+
+On desktop, **Sidebar** puts navigation on the left or right and **Player**
+moves the player bar to the bottom or top. On phones, **Profile button**
+moves your picture and its menu to either side of the top bar.
+
+Under **Settings › Appearance › Home**, drag sections to reorder them or
+switch individual sections off. On phones the greeting stays in the header.
+
+## Liquid Glass and Apple Music style
+
+Open **Settings › Appearance › Beta**. Both choices stay on this device.
+
+* **Liquid Glass** changes navigation, menus and player controls. Start with
+  **Clear**, **Regular** or **Thick**. Adjust **Blur**, **Tint**, **Edge light**,
+  **Saturation** and, where supported, **Refraction**. **Liquidity** sets
+  how far controls stretch as you use them. Switching presets keeps that value.
+* **Apple Music style** changes the layout on wide screens, with or without
+  glass. It temporarily hides plugin styles and embedded plugin panels. Switch
+  it off to see them again.
+
+Performance mode, reduced transparency and forced colours pause glass effects.
+On phones, active glass lets you [collapse the mini player](mobile.md#touch-gestures-and-shortcuts).
+
+## Background playback on Windows
+
+With **Save power in the background** on, Glyph asks WebView2 to use less
+memory after a few seconds in the background. Minimizing the window lets it
+sleep while music continues. Restoring it wakes the interface. When another
+program such as an installer asks Glyph to quit, playback stops and Glyph exits.
 
 ## Background visualizer
 
@@ -55,7 +86,9 @@ Put your own picture behind Glyph instead of the glow:
 Signed in, your pictures are saved with your account (needs server 0.13.2 or
 newer) and show up on all your devices. They count toward your account
 storage, up to 4 MB per picture. Signed out, they stay on this device; in the
-browser player they are kept in the browser.
+browser player they are kept in the browser. To keep a different picture
+selected on one device, turn off **Background picture** in its
+[account sync settings](accounts.md#choose-what-syncs).
 
 ## Text size
 

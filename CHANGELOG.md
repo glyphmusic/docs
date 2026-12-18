@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.1 - 2026-12-18
+
+- Explain per-device sync choices, private listening, missing local songs, Liner imports and crossfade.
+- Document Liquid Glass, Apple Music style, the phone mini player and Windows background playback in Glyph 0.20.3.
+- Clarify Jam time limits and YouTube playback recovery in Server 0.18.0, including the optional Cloudflare One proxy in Companion 0.6.0.
+- Fix plugin reference links and add Browser and Framework to the repository and release guides.
+
 ## 0.12.0 - 2026-12-17
 
 - Explain playback recovery and the new storage, download, sync and network errors in Glyph 0.20.0.

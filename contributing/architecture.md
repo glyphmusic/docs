@@ -4,14 +4,17 @@ description: How the repositories, crates and web UI of Glyph fit together acros
 
 # Architecture
 
-Glyph is split into several small repositories. Every app shares the same core
-logic and Svelte interface; the server shares its wire types with the apps.
+Glyph is split into several small repositories. The desktop, Android and web editions
+of Glyph Music share a Svelte interface. The server and music apps share
+their protocol types.
 
 ## Repositories
 
 | Repository | Role |
 | --- | --- |
 | [glyphmusic/apps](https://github.com/glyphmusic/apps) | Desktop app (Tauri 2), Android app, web player (`glyph-ui`) and shared Rust core |
+| [glyphmusic/browser](https://github.com/glyphmusic/browser) | Native [Glyph Browser](../browser/README.md), bookmark sync and music handoff |
+| [glyphmusic/framework](https://github.com/glyphmusic/framework) | Rust SDK for other apps with search, a background player, queue management, crossfade and embedded players |
 | [glyphmusic/server](https://github.com/glyphmusic/server) | Self-hostable native server, Cloudflare Worker, `glyph` CLI and npm package |
 | [glyphmusic/companion](https://github.com/glyphmusic/companion) | Docker helper that gives a Cloudflare Worker YouTube search, audio and lyrics |
 | [glyphmusic/r-dlp](https://github.com/glyphmusic/r-dlp) | Standalone fast YouTube audio resolver used by the apps and companion |

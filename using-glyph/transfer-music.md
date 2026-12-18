@@ -63,8 +63,9 @@ You can also paste the copied songs straight into the search bar: Glyph opens
 
 ### Liner
 
-Open **Transfer music** and choose **Liner**. If Glyph finds Liner’s local
-library on this computer, choose **Select saved tracks**. You can also paste
+Open **Transfer music** and choose **Liner**. On desktop, click **Detect**
+beside **Choose files** to find saved Liner tracks. Review the tracks and
+select the ones you want to import. You can also paste
 links copied with **Share** in Liner, including individual tracks and albums.
 Review the song counts and choose where each list should go before transferring.
 

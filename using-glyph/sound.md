@@ -9,7 +9,7 @@ YouTube or SoundCloud players.
 
 | Setting | What it does |
 | --- | --- |
-| Crossfade | 0–20 seconds between songs |
+| Crossfade | 0 to 20 seconds of overlap. If a song ends in several seconds of silence, Glyph starts the next song earlier. |
 | Volume level | Loud, Normal or Quiet overall (with **Advanced** on) |
 | Normalize volume | gives every song one steady loudness across its whole length |
 | Equalizer | 10 bands, presets, your own curves; share them as code or file |

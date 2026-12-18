@@ -9,6 +9,8 @@ An account ([Glyph ID](../glyph-id/README.md)) is optional. One Glyph ID works a
 * Sign in under **Settings › Account** (or `glyph://settings/id` in Glyph Browser) with a password, a passkey, or a pairing code approved from a device that is already signed in or at **[id.glyph.my](https://id.glyph.my)**. On a server other than the official one
   you sign in in the app; that server's own sign-in page opens only after a
   warning, because a modified server could read your password there.
+* If **id.glyph.my** is already signed in when you connect a new device,
+  continue with that account or choose a different one.
 * Your library, settings and API keys sync **end-to-end encrypted**: only your
   devices can read them. Your password opens them on a new device; a pairing
   code, or on the official server your other devices, hand the key over without
@@ -70,17 +72,42 @@ still waiting. Admins can award **Glyph team**, **plugin maker**, **supporter** 
 in Glyph. A small ladybug also appears on their profile picture. Accounts made
 before 16 December 2026 get the **early user** badge automatically.
 
+## Choose what syncs
+
+On the device you want to customize, turn on **Advanced** and open
+**Settings › Account › Devices › Synced with your account**. Turn a group
+off to keep this device's own settings. For example, switch off **Background
+picture** to keep a different picture, blur, darkening and text contrast
+while still syncing your colour theme.
+
+You can also choose **Colours and look**, **Equalizer**, **Sound and quality**,
+**Playback and lists**, **Sources**, **Language**, **Stats, taste and sharing**
+and **Updates and other apps** separately.
+
 ## Listening stats
 
 On by default (**Settings › Playback › Content**). Glyph counts
 listening time, plays and skips and shows your top artists and songs per month,
 year or all time, plus when you listen. Signed in, all your devices add up.
-Turning stats off deletes them.
+Turning stats off deletes them. The choice syncs by default. If an older
+account had statistics disabled, signing in after the 0.19.9 update may
+reenable them once. You can turn them off again.
 
-**Your year in Glyph**: with stats on, and the statistics page open (it needs **Advanced** on), the page offers a recap of the
-year (and of last year): listening time, your top artist, favourite hour, day
-and month, top artists and songs. Save the top songs as a playlist or share
-them as a link.
+### Private listening
+
+Choose **Search privately** in the search list or **Private listening** in
+the player's more menu or **Settings › Playback › Content**. Pick **Next song**,
+**30 minutes**, **1 hour** or **3 hours**. Private activity stays out of search
+history, recently played, statistics, Taste and community charts. Choose
+**Stop private listening** to finish early. Restarting Glyph also ends the
+session. It applies only to this device.
+
+### Your year in Glyph
+
+With statistics enabled, turn on **Advanced** and open the statistics page.
+The recap for this year and last year shows listening time, favourite hours,
+days and months, top artists and songs. Save the top songs as a playlist or
+share them as a link.
 
 ## Delete your account
 

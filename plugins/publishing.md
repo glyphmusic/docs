@@ -135,7 +135,7 @@ it pinned before (for plugins inside `glyphmusic/plugins`, every commit that
 changed the manifest). Glyph 0.13.6 and newer use them in two ways:
 
 - **The newest doesn't fit.** If your newest version needs another Glyph
-  ([`min_app`](manifest.md#min_app), [`max_app`](manifest.md#max_app)),
+  ([`min_app`](manifest.md#min-app), [`max_app`](manifest.md#max-app)),
   Glyph offers the newest earlier version that fits instead. So raising
   `min_app` doesn't leave people on an older Glyph without your plugin.
 - **Going back.** A plugin's page in Glyph lists its versions. People can

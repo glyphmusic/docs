@@ -6,12 +6,14 @@ description: Every page, tab and option in Glyph's settings, where it is and wha
 
 Open the settings with the gear at the bottom of the sidebar or `Ctrl+0`. The
 search field at the top of the settings finds pages, tabs and single options;
-picking an option jumps to it and lights it up.
+picking an option jumps to it and lights it up. **More options** at the bottom
+of a page reveals less common settings for that page only. Glyph remembers
+which pages you expanded. Search opens hidden options for you.
 
 Paths on this page are written like **Settings › Playback › Content ›
 Shuffle**: page, tab (if the page has tabs), option. Options
-marked *device* stay on this computer; the others
-[sync with your account](accounts.md) and travel in
+marked *device* stay on this computer; other preferences can
+[sync with your account](accounts.md#choose-what-syncs) and travel in
 [shared settings](sharing.md).
 
 The settings sidebar puts the pages in groups: **Overview** on top, then
@@ -49,7 +51,7 @@ filter.
 | Playback & search | One choice for where searches, YouTube playback and recommendations run: *Glyph server* (fast, no API keys) or *This device* (direct and private). *Custom* shows when you set them apart. With **Advanced** on, each one is set on its own under *Sources* and *Content*. |
 | Streaming quality | Auto, Low, Standard or High for songs that stream. See [Quality](downloads-and-quality.md#quality). |
 | Download quality | The same for new downloads; High saves FLAC where the source has it. |
-| Crossfade | 0–20 seconds of overlap between songs (not for the YouTube or SoundCloud players). |
+| Crossfade | 0 to 20 seconds of overlap, starting earlier if a song ends in several seconds of silence (not for the YouTube or SoundCloud players). |
 | Audio output | The system default (follows when it changes) or a chosen device. *Device* |
 | Volume level | Loud, Normal or Quiet overall. **Advanced.** |
 | Normalize volume | Every song at the same loudness. |
@@ -67,6 +69,7 @@ filter.
 | Pause when other apps play | Android only, on by default. Glyph pauses when another app starts playing sound, like a YouTube video or a voice message. |
 | Play on afterwards | Android only, on by default. After a short sound (a voice message, a navigation prompt), Glyph plays on. After a video or a music app (like Spotify), and when the other sound played longer than 2 minutes, it stays paused until you press play. |
 | Media player buttons | Android only. The extra buttons in the phone's media player: *Add to Liked Songs* or *Shuffle + Repeat*. |
+| Private listening | Exclude the next song or a session of 30 minutes, 1 hour or 3 hours from history, statistics and recommendations. Restarting Glyph ends the session. [Private listening](accounts.md#private-listening). *Device* |
 | Listening statistics | On by default. Counts listening time, plays, top artists and songs; turning it off deletes them. The statistics page itself (menus and search) shows with **Advanced** on. See [Accounts, sync and stats](accounts.md). |
 | Hide explicit songs | Leaves out songs marked explicit and YouTube songs without a rating (**?**). |
 | Radio when the queue ends | Keeps playing similar songs (needs Last.fm on the server or your own key). |
@@ -119,13 +122,20 @@ More in [Sound](sound.md).
 
 ## Appearance
 
+Use **General** for layout and visuals, **Home** for the home page and
+**Beta** for [Liquid Glass and Apple Music style](appearance.md#liquid-glass-and-apple-music-style).
+
 | Option | What it does |
 | --- | --- |
 | Language | Interface language; empty follows the system. |
 | Text size | Small, Normal, Large or Extra large. *Device* |
 | Motion | *System* (follows the device), *Reduced* or *Normal*. *Device* |
+| Sidebar / Profile button | Choose left or right for the desktop sidebar or the profile menu on phones. |
+| Player | Place the desktop player bar at the top or bottom. |
+| Liquid Glass | Choose Clear, Regular or Thick and adjust the appearance and movement of controls with sliders including Liquidity. *Device* |
+| Apple Music style | Use the wide music layout independently of glass. Temporarily hides plugin styles and embedded panels. *Device* |
 | Background visualizer | *Automatic (per song)*, Beam, Band, Sunrise, Horizon, or **Solid** (with its own colour picker). |
-| Background picture | Your own picture (or one from a plugin) instead of the glow, with *Darken*, *Blur* and *Text contrast* (Auto, Light or Dark). Signed in, your pictures sync to all your devices. |
+| Background picture | Your own picture (or one from a plugin) instead of the glow, with *Darken*, *Blur* and *Text contrast* (Auto, Light or Dark). The selection syncs by default. Change this under **Account › Devices**. |
 | Glow strength | How strongly the glow shows. |
 | Music reaction | How strongly the glow moves with the music. |
 | Show covers as ASCII art | Draws covers through the ASCII ramp, in lists, folders and Now Playing. |
@@ -134,7 +144,7 @@ More in [Sound](sound.md).
 | Mini player | Bar or Card. |
 | Performance | **Full effects** or **Performance mode** (lighter background and effects). *Device* |
 | Animations | **Graphics card (GPU)** or **Processor (CPU)** for the moving background, with *Try again* after a GPU fallback. *Device* **Advanced.** |
-| Save power in the background | Pause the glow and background videos while another window is active. **Advanced.** |
+| Save power in the background | Pause the glow and background videos while another window is active. On Windows, reduce WebView2 memory use in the background. Music keeps playing when minimized. **Advanced.** |
 | Startup animation | Light streams form the logo at start. **Advanced.** |
 
 More in [Appearance](appearance.md).
@@ -159,14 +169,15 @@ pop-up in the app while Glyph is open.
 ## Account
 
 Signed out, this page signs you in or creates an account (browser, password,
-passkey or a pairing code). Signed in, it has four tabs. See
+passkey or a pairing code). Signed in, it has five tabs. See
 [Accounts, sync and stats](accounts.md).
 
 | Tab | Options |
 | --- | --- |
 | Overview | Handle (change once every 30 days), sync status and *Sync now*, *Library & API keys* (end-to-end encryption status), account storage usage bar, *Glyph links when sharing* (see [Sharing](sharing.md)), *Sign out*. |
-| Profile | Profile picture (square), banner (3:1), *Public profile*, *Show recently played*, *Listening now* and top artists switches, profile section order (other people see it too), and which playlists appear on your profile. Choose who can see [Taste Match](taste.md#taste-match) and manage blocked accounts. |
-| Devices | Pairing code (approve a new device), every signed-in device with *Remove* and *Sign out all*, device limit. |
+| Profile | Profile picture (square), banner (3:1), *Public profile*, *Follow requests*, *Show recently played*, *Listening now* and top artists switches, profile section order (other people see it too), and which playlists appear on your profile. Choose who can see [Taste Match](taste.md#taste-match) and manage blocked accounts. |
+| Requests | Accept or decline follow requests and withdraw requests you sent. |
+| Devices | Pairing code (approve a new device), every signed-in device with *Remove* and *Sign out all*, device limit. With **Advanced** on, [Synced with your account](accounts.md#choose-what-syncs) lets this device keep its own settings by group. |
 | Security | Set or change the password, add a passkey, make a recovery code, delete the account. |
 
 ## Server

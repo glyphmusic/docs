@@ -48,8 +48,12 @@ With **Let people in by hand** on, new people wait until you click
 
 You can also remove someone (the **×** next to their name). They cannot join
 this Jam again, not even after changing their @handle. **End Jam** ends it
-for everyone; a Jam also ends by itself after 10 minutes with no host connected
-(and no takeover), or after 12 hours at most.
+for everyone. The server also ends a Jam automatically:
+
+* If the host is alone for 15 minutes, the Jam ends even if music is playing.
+* With guests present, the Jam ends after 15 minutes without playback.
+* If the host disconnects and nobody takes over, the limit is 10 minutes.
+* A Jam lasts at most 12 hours.
 
 ## Join a Jam
 

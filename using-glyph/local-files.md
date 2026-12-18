@@ -84,8 +84,9 @@ the file.
 ## Playlists, likes and other devices
 
 Local songs work like any other song: like them, add them to playlists or the
-queue. On another device, where the file does not exist, Glyph looks the song
-up by title and artist in your sources instead.
+queue. If the file is missing on another device, the song appears unavailable
+there. Glyph does not substitute an online track. To play the local recording
+on that device, copy the file there and add its folder to Local files.
 
 Dragging music files onto a playlist is different: it **copies** them into
 Glyph's own folder, so they stay playable even if you delete the originals.

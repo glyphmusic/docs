@@ -10,7 +10,7 @@ are switched off; `GET /v1/health` lists the active ones.
 | Source | Needs | Key name |
 | --- | --- | --- |
 | Audius, Internet Archive, Deezer, LRCLIB | nothing | – |
-| YouTube search and audio | yt-dlp/r-dlp (native) or the [companion](companion.md) (Cloudflare) | `YTDLP_PATH` (native); `YTDLP_SERVICE_URL`, `YTDLP_SERVICE_TOKEN` (Worker) |
+| YouTube search and audio | yt-dlp/r-dlp (native) or the [companion](companion.md) (Cloudflare) | `YTDLP_PATH` (native); `YTDLP_SERVICE_URL`, `YTDLP_SERVICE_TOKEN` (Worker), optional [`GLYPH_WARP_PROXY`](companion.md#optional-cloudflare-one-proxy) (companion) |
 | YouTube playlist import | API key | `YOUTUBE_API_KEY` |
 | Jamendo | client id | `JAMENDO_CLIENT_ID` |
 | SoundCloud | client credentials (search, and SoundCloud links for *Transfer music*) | `SOUNDCLOUD_CLIENT_ID`, `SOUNDCLOUD_CLIENT_SECRET` |

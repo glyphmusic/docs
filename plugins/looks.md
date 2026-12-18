@@ -35,7 +35,7 @@ Every field is described in the [manifest reference](manifest.md#look).
 
 ## Which Glyph a look needs
 
-Set [`min_app`](manifest.md#min_app) to the newest version your look needs:
+Set [`min_app`](manifest.md#min-app) to the newest version your look needs:
 `0.12.11` for a look at all, `0.13.6` if it uses `app_icon`, an own font file,
 `mono`, `home`, `sidebar`, `tabs`, `sidebar_position` or `splash`, and `0.16.0`
 if it uses `spacing` or `spacings`. An older
@@ -394,7 +394,7 @@ These additional `data-part` values let you style individual pieces.
 | Plugin content | `plugin-slot` with `data-place`. Target individual frames by `data-plugin` and `data-slot`. |
 
 The song decorations are made by plugins with the `songs` permission (see
-[Mark songs](api.md#mark-songs--songs)). A plugin that is both a look and a
+[Mark songs](api.md#mark-songs-songs)). A plugin that is both a look and a
 script can style its own marks with the CSS classes it sets (`class` in a
 decoration) in its style sheet.
 

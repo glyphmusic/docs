@@ -38,8 +38,11 @@ See the [CLI exit codes](../self-hosting/cli.md#exit-codes) if a script fails.
   Run `glyph check companion --server <url>` for tool versions and readiness.
 * YouTube changed something: restart the companion to fetch the latest r-dlp
   (`docker compose restart companion`), or update with `glyph update companion`.
-* Every other source keeps working without the companion; only YouTube is
-  missing.
+* If YouTube rejects refreshed links, check the companion's
+  [optional Cloudflare One proxy](../self-hosting/companion.md#optional-cloudflare-one-proxy).
+  For HTTP 503 on YouTube streams, check that the companion is enabled and
+  that its service token matches the Worker's. Cached songs and playback on
+  the device may still work. Other sources are unaffected.
 
 ## Apps get "429" or "Too many requests"
 

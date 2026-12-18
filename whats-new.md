@@ -1,16 +1,16 @@
 ---
-description: Where to find the release notes of the apps, the server, the companion and r-dlp.
+description: Release notes for Glyph Music, Browser, Framework, Server, Companion and r-dlp.
 ---
 
 # What's new
 
-Every release of every part of Glyph (the desktop, Android and web apps, the
-server and CLI, the companion and r-dlp) is listed newest first at
-**[glyph.my/changelog](https://glyph.my/changelog)**. You can filter it by part.
-
-Each repository also keeps its own `CHANGELOG.md`:
+[glyph.my/changelog](https://glyph.my/changelog) lists releases of Glyph Music,
+Server and CLI, Companion and r-dlp, newest first. Filter by component or
+open a project's release notes below.
 
 * [Apps (desktop, Android, web)](https://github.com/glyphmusic/apps/blob/main/CHANGELOG.md)
+* [Glyph Browser](https://github.com/glyphmusic/browser/releases)
+* [Glyph Framework](https://github.com/glyphmusic/framework/blob/main/CHANGELOG.md)
 * [Server and CLI](https://github.com/glyphmusic/server/blob/main/CHANGELOG.md)
 * [Companion](https://github.com/glyphmusic/companion/blob/main/CHANGELOG.md)
 * [r-dlp](https://github.com/glyphmusic/r-dlp/blob/main/CHANGELOG.md)

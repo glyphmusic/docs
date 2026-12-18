@@ -4,7 +4,8 @@ description: Where config.toml lives, options that exist only in the file, and s
 
 # Settings file
 
-Everything in the settings window is stored in `config.toml`:
+Glyph stores most settings in `config.toml`. Some interface preferences,
+including Liquid Glass and Apple Music style, use local app storage instead.
 
 | System | Path |
 | --- | --- |
@@ -21,9 +22,13 @@ download_parallelism = 5   # 1..10
 download_adaptive = true   # follow your connection speed
 ```
 
-Settings that belong to one device stay in its file and are never synced:
-shortcuts, mouse wheel steps, text size, performance and animation modes,
-background pictures, notifications, music folders and the download folder.
+Shortcuts, mouse wheel steps, text size, performance and animation modes,
+notification preferences, music folders and the download folder stay on
+the device where you set them.
+
+When signed in, the background selection, darkening, blur and text contrast
+sync by default. You can [keep them local](accounts.md#choose-what-syncs).
+Uploaded pictures count toward account storage.
 
 ```toml
 [visuals]

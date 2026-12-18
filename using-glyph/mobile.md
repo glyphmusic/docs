@@ -30,10 +30,16 @@ to download the APK and keep it updated.
   Glyph. Say "play my favourite songs by … on Glyph", "play … on Glyph", "play
   songs like … on Glyph" or "search for … on Glyph". Pause, play and next work
   by voice too.
+* **Song credits:** open **Song info** in the player to see writers, producers
+  and performers when MusicBrainz has credits. Tap **Show all** for the full
+  list grouped by role.
 * **Lyrics under cover:** the menu of the full-screen player switches the
   lyric line below the cover on or off.
 * **Swipe the player bar:** swipe left or right on the mini player bar to skip
   a song, or swipe up to open Now Playing and the lyrics.
+* **Collapse the player:** with [Liquid Glass](appearance.md#liquid-glass-and-apple-music-style) active and the tabs at the bottom, drag the mini player
+  down or tap its chevron to reduce it to the cover in the bottom dock. Tap the
+  cover to expand it again.
 * **Pull to refresh Home:** at the very top of Home, pull down and let go to
   load fresh recommendations.
 * **Shake to send feedback:** shake your phone to open **Send feedback**. Tick

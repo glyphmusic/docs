@@ -257,6 +257,10 @@ made by whoever sent it:
 
 ## Error responses and error codes
 
+For YouTube audio and video, a disabled companion or a companion refusing
+the Worker results in HTTP 503. Clients can try playback locally. Refreshing
+the same link will not restore the companion. See [Playback recovery](companion.md#playback-recovery).
+
 Every non-2xx JSON response returns `{ "code": "<slug>", "error_code": "GX-AREA-NNN", "message": "..." }` (plus optional `retry_after_s`). Internal companion and OAuth error responses include `"code": "GX-AREA-NNN"`.
 
 * Full directory: [Error codes](../help/error-codes.md)

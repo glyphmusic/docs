@@ -86,7 +86,46 @@ You only need the companion with a [Cloudflare server](cloudflare.md). A
   is off.
 * The tunnel runs over HTTP/2 instead of QUIC (since companion 0.5.1). Home
   routers and Docker Desktop drop idle UDP, and QUIC then hung for seconds.
-* If the machine is off, only YouTube is missing. Every other source keeps working.
+* Other sources keep working when the companion is offline. Cached YouTube
+  songs may still play. For uncached streams, see [Playback recovery](#playback-recovery).
+
+## Playback recovery
+
+Companion 0.6.0 bundles Server 0.18.0 and r-dlp 0.3.3. If a YouTube audio
+or video transfer breaks, the server requests the first missing byte. It
+checks the stream identity, offset and size before joining the parts. This
+also works during transcoding. The Worker retries failed cache reads and can
+refill missing chunks.
+
+If the companion is disabled or refuses the Worker, the Worker returns HTTP
+503 for affected YouTube audio and video requests. Glyph can then try playback
+on the device from the same position. An operator should check the companion
+status and that the service tokens match.
+
+## Optional Cloudflare One proxy
+
+The companion tries YouTube directly first. If a lookup fails or YouTube
+rejects a refreshed media link, it can retry through a local HTTP proxy.
+This is separate from the Cloudflare Tunnel that carries Worker requests.
+
+1. On the Docker Desktop host, connect Cloudflare One in **Local proxy** mode.
+   The companion defaults to `http://host.docker.internal:40000`.
+2. From the directory containing the Compose file, check the connection:
+
+   ```bash
+   docker compose exec companion curl -fsS --max-time 8 -x http://host.docker.internal:40000 https://www.cloudflare.com/cdn-cgi/trace
+   ```
+
+   Look for `warp=on` or `warp=plus`. The output contains your public IP.
+3. To change the address, set `GLYPH_WARP_PROXY` in `.env` to an HTTP origin
+   reachable from the container, without credentials, a path or a query.
+   Set `GLYPH_WARP_PROXY=` to disable retries through the proxy. Removing the
+   variable restores the default. Apply changes with
+   `docker compose up -d --force-recreate companion`.
+
+On Linux, a container on a bridge network usually cannot reach a proxy bound
+to the host's loopback address. Use a private address reachable from the
+container and keep the proxy inaccessible from the public internet.
 
 ## Switch it off and on
 
@@ -103,8 +142,10 @@ glyph companion off --server https://glyph.example.com
 glyph companion on --server https://glyph.example.com
 ```
 
-Or directly on the companion machine. While off, it answers every request with
-403 and the app shows no YouTube results. The switch survives restarts.
+You can also run the commands below on the companion machine. While off, the
+companion refuses requests with HTTP 403. The Worker handles that response
+as described under [Playback recovery](#playback-recovery). The switch
+survives restarts.
 
 ```bash
 docker compose exec companion glyph-server companion status

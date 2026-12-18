@@ -26,9 +26,12 @@ Server** first.
 
 ### "This Jam has ended."
 
-The host clicked **End Jam**, started a new Jam (which ends the old one), stayed
-disconnected for 10 minutes without anyone taking over, or the Jam ran for 12
-hours. Ask the host for the new link.
+A Jam ends if the host spends 15 minutes alone, even while music plays.
+With guests, it ends after 15 minutes without playback. The other limits
+are 10 minutes without a connected host or takeover and 12 hours in total.
+
+The host can also click **End Jam** or start another Jam. Ask the host for
+a fresh link once the new Jam starts.
 
 ### "This Jam is full."
 
