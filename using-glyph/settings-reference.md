@@ -198,6 +198,7 @@ passkey or a pairing code). Signed in, it has five tabs. See
 | Share Jam join button | Replaces **Listen on Glyph** with a **Join Jam** button while you are in a Jam. Off by default. |
 | Discord application ID | Your own Discord app, for its name and pictures. **Advanced.** |
 | AI assistants (MCP) | Lets assistants such as Claude control Glyph: *On this computer* or *Through the server*, the address and token, and what they may do. See [AI assistants](ai-assistants.md). *Device* |
+| Control with Stream Deck | Lets the Glyph plugin for Stream Deck on this computer show the song and control Glyph. Off by default, desktop only. See [Stream Deck](integrations.md#stream-deck). *Device* |
 
 ## Transfer music
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.3 - 2026-12-20
+
+- Document Stream Deck controls and the new Integrations and Settings options in Glyph 0.20.6.
+
 ## 0.12.2 - 2026-12-18
 
 - Document Stats for nerds in Downloads and quality for Glyph 0.20.4.
@@ -140,3 +144,5 @@
 - Document local music folders, Zen mode, configurable shortcuts, player controls, download folders, equalizer bass and headroom, and appearance settings.
 - Add a settings reference and a guide to asking AI assistants for help through the public documentation MCP server.
 - Update account, privacy, device, search, lyrics and self-hosting documentation to match the app and server.
+
+
