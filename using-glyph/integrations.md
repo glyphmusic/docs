@@ -42,6 +42,18 @@ this is on). **Direct** mode is also there: sign in with Discord on Android or p
 a token, at your own risk. You can keep the token end-to-end encrypted in your
 Glyph account, so the web player can use it without pasting it again.
 
+## Stream Deck
+
+Control Glyph with an Elgato Stream Deck on the same computer (Windows and
+macOS). Turn on **Settings › Integrations › Stream Deck**, then download
+`glyph-<version>-stream-deck.streamDeckPlugin` from the
+[Glyph releases](https://github.com/glyphmusic/apps/releases), open it and drag its keys onto your device: the playing
+song with its cover, play and pause, next, previous, like, volume, mute, shuffle,
+repeat, playlists and sound output. The sound output key switches between two
+outputs you pick, such as speakers and headphones. Grey keys mean that Glyph is
+closed or the switch is off. The plugin talks to Glyph directly on your
+computer, not through the Glyph server.
+
 ## Mini player
 
 A small window that stays on top. Right-click its button in the player bar to
