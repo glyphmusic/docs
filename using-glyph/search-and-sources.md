@@ -82,9 +82,9 @@ them freely.
 
 ## YouTube
 
-YouTube needs a resolver. Glyph includes **r-dlp**, its own fast resolver, and
-can also use **yt-dlp** if it is installed (**Settings › Playback › Sources ›
-YouTube extractor**). *Local* resolves on your computer; *Server* lets your Glyph server
+YouTube needs a resolver. Glyph offers **r-dlp**, its own fast resolver, and
+can also use **yt-dlp**. Both are optional downloads in **Settings › Playback ›
+Sources › YouTube extractor**. *Local* resolves on your computer; *Server* lets your Glyph server
 (and its companion) do it. *Use YouTube only* never falls back to other sources
 or previews.
 

@@ -429,7 +429,7 @@ Related guide: [Search and sources](../using-glyph/search-and-sources.md) · Age
 
 **Native YouTube resolver paused**
 
-- **What happened:** The built-in native YouTube resolver paused temporarily after an upstream error and fell back to other resolvers.
+- **What happened:** The built-in native YouTube search resolver paused temporarily after an upstream error and fell back to other resolvers.
 - **What you can do:** Wait a short time for automatic recovery or keep yt-dlp enabled in Settings > Sources.
 - **When to open an issue:** Open an issue if the native resolver stays paused permanently.
 

@@ -88,7 +88,7 @@ filter.
 | --- | --- |
 | Online search via | *Glyph server* (default) or *This device*: who asks the online sources. Not about your own files: those are in [Local files](local-files.md). *Device* |
 | YouTube playback | *Local* finds YouTube audio on this device, *Server* lets the Glyph server do it; when the server finds nothing, this device tries itself. *Device* |
-| YouTube extractor | r-dlp (built in, fast) or yt-dlp. *Device* |
+| YouTube extractor | r-dlp (optional download, fast) or yt-dlp. *Device* |
 | yt-dlp (optional) | Install or update yt-dlp, see its version. Not needed with r-dlp. *Device* |
 | Use YouTube and SoundCloud | Full songs from both. When YouTube audio cannot be loaded, and for SoundCloud, their official player appears in Now Playing (on Linux in the browser). Off: only the free sources and previews. |
 | Use YouTube only | Never fall back to another source or a preview. *Device* |

@@ -17,8 +17,8 @@ Work through these in order and try the song again after each step.
    that **Use YouTube and SoundCloud** is on. **YouTube playback** chooses where
    the audio is looked up: *Local* on this computer, or *Server*; when the server
    finds nothing, this computer tries itself. **YouTube extractor** switches
-   between the built-in r-dlp and yt-dlp, which can be installed and updated on
-   the same page.
+   between r-dlp and yt-dlp. Both are optional downloads that can be installed
+   and updated on the same page.
 4. **Audio output.** If Glyph says the output does not respond, or the song
    loads forever, right-click the volume button and pick another output or
    *System default*.
