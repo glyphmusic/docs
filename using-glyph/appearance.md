@@ -100,6 +100,8 @@ their size. Each device keeps its own text size; it is not synced.
 **Performance mode** reduces the work Glyph does on older computers,
 laptops on battery and phones. The glow and its ASCII characters move together
 at a target of 60 fps with **Full effects** and 24 fps in **Performance mode**.
+On phones the background always moves at a much lower rate, so the phone stays
+cool and the battery lasts longer.
 
 * Glyph draws the background on a coarser grid.
 * Text and pictures appear without the decode effect. ASCII loading placeholders stay still.

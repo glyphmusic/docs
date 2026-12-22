@@ -140,7 +140,7 @@ The server only relays calls to your running app; it never sees your library.
 New tools need a server that knows them: if an assistant says a tool is
 unknown through the server, the server needs an update; on this computer they
 work right away.
-Server owners can turn this off with `glyph remote mcp off`.
+Server owners can turn this off with `glyph mcp off`.
 
 ## Related error codes
 

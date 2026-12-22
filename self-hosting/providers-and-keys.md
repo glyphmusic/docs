@@ -47,8 +47,8 @@ Use the full key name to set a value and the provider name to test it.
 
 ```bash
 glyph login https://api.example.com
-glyph remote keys set lastfm_api_key
-glyph remote keys test lastfm --json
+glyph keys set lastfm_api_key
+glyph keys test lastfm --json
 ```
 {% endtab %}
 {% endtabs %}

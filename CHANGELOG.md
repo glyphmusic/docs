@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.4 - 2026-12-22
+
+- Document the shorter CLI commands, grouped help and plain output option in Server 0.19.0.
+- Explain optional YouTube resolver downloads in Glyph 0.21.0.
+- Update the appearance and AI assistant pages.
+
 ## 0.12.3 - 2026-12-20
 
 - Document Stream Deck controls and the new Integrations and Settings options in Glyph 0.20.6.

@@ -51,7 +51,7 @@ requests in 15 minutes ban that IP, account or device for 15 minutes. Raise the
 budget if your users share one network:
 
 ```bash
-glyph remote limits --rate 120
+glyph limits --rate 120
 ```
 
 See [Limits and protection](../self-hosting/limits.md).
@@ -71,7 +71,7 @@ lists which keys are set and work. See
 ## Cloudflare: storage full or the daily limit reached
 
 * R2 full: old cached audio and covers go first, user images never. Raise the
-  ceiling (`glyph remote limits --r2-max-gb 10`) or keep audio shorter
+  ceiling (`glyph limits --r2-max-gb 10`) or keep audio shorter
   (`--audio-days 7`).
 * The free plan allows 100,000 requests a day. After that the Worker answers
   with errors until midnight UTC. Jam falls back to asking regularly once its
@@ -96,7 +96,7 @@ lists which keys are set and work. See
   and the token in the assistant must be the current one; *New token* voids
   the old one.
 * **Through the server**: you must be signed in and Glyph must be open. The
-  server owner may have turned it off (`glyph remote mcp on` turns it on).
+  server owner may have turned it off (`glyph mcp on` turns it on).
   "Request declined" means the request was not allowed in Glyph; try again and
   click **Allow** when the codes match.
 

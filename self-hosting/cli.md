@@ -13,9 +13,18 @@ and checks its signed checksum and version.
 npm install --global glyph-server
 glyph version
 glyph help
+glyph help all
 glyph commands accounts
 glyph accounts delete --help
 ```
+
+`glyph help` shows the commands most people need and `glyph help all` lists
+every command. On a computer where nothing is set up, `glyph` alone shows
+what to do first. Use `glyph serve` to start a server with default settings.
+
+Terminals show colors: green works, yellow needs a look, red failed. Files and
+pipes get plain text. Turn colors off with `--no-color` or the `NO_COLOR`
+environment variable.
 
 ## Connect to a server
 
@@ -31,7 +40,7 @@ glyph stats
 ```
 
 On a native server, `glyph logs -n 50 -f` prints the last 50 lines and follows
-new entries until you press Ctrl+C. Use `glyph remote use <url>` to switch
+new entries until you press Ctrl+C. Use `glyph use <url>` to switch
 the default server, or add `--server <url>` to target one command. Run
 `glyph logout --server <url>` to forget that login.
 
@@ -43,8 +52,7 @@ Worker project, use [`--worker-config`](#settings-one-command-three-places).
 ## Find commands and options
 
 `glyph commands` lists the installed commands. Add words to search command
-paths, descriptions and option names. Every word must match. When both forms
-match, text output shows the shortcut once. Run `glyph help accounts list`
+paths, descriptions and option names. Every word must match. Run `glyph help accounts list`
 or `glyph accounts list --help` for one command.
 
 To enable tab completion for the current shell, run the matching command.
@@ -108,12 +116,12 @@ For more context, use the [Markdown reference](https://docs.glyph.my/self-hostin
 | Answer every companion request with 403 (on the companion machine) | `glyph companion off` |
 | Let only signed-in apps use the server | `glyph config set require_account true --server <url>` |
 | Allow fewer requests per client | `glyph config set rate_limit_per_min 30 --server <url>` |
-| Limit YouTube songs per user and day | `glyph remote limits --youtube-per-day 200` |
-| Keep YouTube for signed-in accounts | `glyph remote limits --youtube-require-account true` |
-| Ban an account, its addresses and its devices | `glyph remote ban account somehandle` |
-| Ban an address or a range | `glyph remote ban ip 203.0.113.0/24` |
-| Ban one device (survives reinstalling the app) | `glyph remote ban device somehandle <device-id>` |
-| Lift a ban | `glyph remote unban somehandle` (or the ban id, IP, hash) |
+| Limit YouTube songs per user and day | `glyph limits --youtube-per-day 200` |
+| Keep YouTube for signed-in accounts | `glyph limits --youtube-require-account true` |
+| Ban an account, its addresses and its devices | `glyph ban account somehandle` |
+| Ban an address or a range | `glyph ban ip 203.0.113.0/24` |
+| Ban one device (survives reinstalling the app) | `glyph ban device somehandle <device-id>` |
+| Lift a ban | `glyph unban somehandle` (or the ban id, IP, hash) |
 | Sign out the devices of an account | `glyph accounts revoke somehandle` |
 | Preview permanent account deletion | `glyph accounts delete somehandle --dry-run` |
 | List every matching account | `glyph accounts list -q alex --all` |
@@ -122,9 +130,9 @@ For more context, use the [Markdown reference](https://docs.glyph.my/self-hostin
 | Lock a self-hosted server with a shared token | `glyph access` |
 | Give one account more devices | `glyph accounts limit somehandle 10` |
 | Let an account use the admin dashboard in the app | `glyph accounts admin somehandle` (`--off` takes it away) |
-| Stop AI assistants from controlling apps through the server | `glyph remote mcp off` |
+| Stop AI assistants from controlling apps through the server | `glyph mcp off` |
 | Watch the native server log | `glyph logs --follow` |
-| Switch between servers | `glyph servers`, `glyph remote use <url>` |
+| Switch between servers | `glyph servers`, `glyph use <url>` |
 | Update a self-hosted server | `glyph update server` |
 
 ## Global options
@@ -134,6 +142,7 @@ For more context, use the [Markdown reference](https://docs.glyph.my/self-hostin
 | `--json` | machine-readable output, errors included |
 | `--dry-run` | show what a change would do, change nothing |
 | `-y`, `--yes` | do not ask before changes |
+| `--no-color` | plain text without colors (env `NO_COLOR`) |
 | `--config <file>` | `server.toml` to use (env `GLYPH_CONFIG`, default `./server.toml`) |
 | `--bind <addr>` | address to listen on (default `0.0.0.0:8787`) |
 | `--version` | CLI version |
@@ -148,7 +157,7 @@ For more context, use the [Markdown reference](https://docs.glyph.my/self-hostin
 | 3 | not logged in to that server | `glyph login <url>` |
 | 4 | server not reachable | check the address: `glyph check server --server <url>` |
 | 5 | wrong password, expired login or insufficient permissions | check the required role and sign in again if necessary |
-| 6 | not found (account, device, ban, or an older server) | check the name; `glyph remote update` |
+| 6 | not found (account, device, ban, or an older server) | check the name; `glyph update server` |
 | 7 | you answered "no", nothing changed | |
 
 `glyph doctor --json` returns `ok`, `failures`, `warnings` and a list of
@@ -221,7 +230,7 @@ For a Worker, use [Cloudflare secrets](cloudflare.md#change-options).
 
 | Command | Does |
 | --- | --- |
-| `glyph` / `glyph serve` | run the server |
+| `glyph serve` | run the server. `glyph` alone does the same once `server.toml` exists |
 | `glyph setup` | answer a few questions, writes `server.toml` |
 | `glyph service install\|uninstall\|status` | run at boot (systemd, launchd, Windows service) |
 | `glyph access` | require a shared bearer token (asked for twice, 32-256 characters) |
@@ -291,12 +300,11 @@ For scripts, pipe the password through standard input.
 printf '%s\n' "$ADMIN_PASSWORD" | glyph login https://api.example.com --password-stdin --json
 ```
 
-### Shortcuts
+### Short and long forms
 
-`glyph login`, `glyph logout`, `glyph stats`, `glyph accounts` and `glyph logs`
-are shortcuts for the corresponding `glyph remote` commands. `glyph servers`
-lists saved servers, just like `glyph remote list`. Existing scripts using
-the longer forms continue to work.
+Commands for a running server need no prefix: `glyph limits`, `glyph ban`,
+`glyph keys`. The older long forms such as `glyph remote limits` and
+`glyph remote ban` continue to work in existing scripts.
 
 ```bash
 glyph accounts list --search alex --all --json
@@ -315,32 +323,32 @@ the CLI stops with an error so you can retry the search.
 
 | Command | Does |
 | --- | --- |
-| `glyph remote login <url> [--password-stdin]` | log in with the admin password |
-| `glyph remote logout` | forget the login |
-| `glyph remote list` | servers you are logged in to (`*` = default) |
-| `glyph remote use <url>` | make a logged-in server the default |
-| `glyph remote status` | version, uptime, sources, limits, companion |
-| `glyph remote stats` | accounts, active users (1/7/30 days), bans, cache |
-| `glyph remote keys [list]` | keys, masked |
-| `glyph remote keys set <name> [value]` | store a key (asked hidden when no value) |
-| `glyph remote keys unset <name>` | remove a key |
-| `glyph remote keys test <provider>` | test a source's keys: `youtube`, `jamendo`, `soundcloud`, `spotify`, `lastfm` |
-| `glyph remote cache [stats\|clear]` | cache statistics or clear it |
-| `glyph remote limits [flags]` | show limits, or change them with the flags below |
-| `glyph remote mcp [on\|off\|status]` | AI assistants (MCP) through this server |
-| `glyph remote accounts list [--search <q>] [--limit <n>] [--offset <n>] [--all]` | handle, devices, sync size, last seen and ban state. `-q` is short for `--search` |
-| `glyph remote accounts max-accounts [n]` | maximum total accounts on this server (`0` = no limit) |
-| `glyph remote accounts storage-limit [mb]` | space per account in MB: synced data and pictures (1-10000) |
-| `glyph remote accounts default-limit [n]` | device limit for accounts without their own (1-100) |
-| `glyph remote accounts show <handle>` | storage, follows, badges, companion blocks, device limits and signed-in devices |
-| `glyph remote accounts delete <handle>` | [permanently delete an account](accounts.md#delete-an-account) as the server owner. Preview with `--dry-run` |
-| `glyph remote accounts limit <handle> <n\|default>` | one account's own device limit |
-| `glyph remote accounts revoke <handle> [device]` | sign out one device, or all of them |
-| `glyph remote accounts admin <handle> [--off]` | admin role: the account sees the server dashboard in the app |
-| `glyph remote accounts reset-profile <handle> [--avatar] [--banner]` | remove the account's profile picture and/or banner (default: both) |
-| `glyph remote accounts badges <handle> [team] [plugin] [supporter] [bugcatcher]` | set the badges shown on the profile; no names removes them all. The `early` badge is given automatically |
-| `glyph remote logs [-n 100] [--follow]` | recent native server log lines |
-| `glyph remote update [--apply]` | look for a server update, `--apply` installs it |
+| `glyph login <url> [--password-stdin]` | log in with the admin password |
+| `glyph logout` | forget the login |
+| `glyph servers` | servers you are logged in to (`*` = default) |
+| `glyph use <url>` | make a logged-in server the default |
+| `glyph status --quick` | version, uptime, sources, limits, companion |
+| `glyph stats` | accounts, active users (1/7/30 days), bans, cache |
+| `glyph keys [list]` | keys, masked |
+| `glyph keys set <name> [value]` | store a key (asked hidden when no value) |
+| `glyph keys unset <name>` | remove a key |
+| `glyph keys test <provider>` | test a source's keys: `youtube`, `jamendo`, `soundcloud`, `spotify`, `lastfm` |
+| `glyph cache [stats\|clear]` | cache statistics or clear it |
+| `glyph limits [flags]` | show limits, or change them with the flags below |
+| `glyph mcp [on\|off\|status]` | AI assistants (MCP) through this server |
+| `glyph accounts list [--search <q>] [--limit <n>] [--offset <n>] [--all]` | handle, devices, sync size, last seen and ban state. `-q` is short for `--search` |
+| `glyph accounts max-accounts [n]` | maximum total accounts on this server (`0` = no limit) |
+| `glyph accounts storage-limit [mb]` | space per account in MB: synced data and pictures (1-10000) |
+| `glyph accounts default-limit [n]` | device limit for accounts without their own (1-100) |
+| `glyph accounts show <handle>` | storage, follows, badges, companion blocks, device limits and signed-in devices |
+| `glyph accounts delete <handle>` | [permanently delete an account](accounts.md#delete-an-account) as the server owner. Preview with `--dry-run` |
+| `glyph accounts limit <handle> <n\|default>` | one account's own device limit |
+| `glyph accounts revoke <handle> [device]` | sign out one device, or all of them |
+| `glyph accounts admin <handle> [--off]` | admin role: the account sees the server dashboard in the app |
+| `glyph accounts reset-profile <handle> [--avatar] [--banner]` | remove the account's profile picture and/or banner (default: both) |
+| `glyph accounts badges <handle> [team] [plugin] [supporter] [bugcatcher]` | set the badges shown on the profile; no names removes them all. The `early` badge is given automatically |
+| `glyph logs [-n 100] [--follow]` | recent native server log lines |
+| `glyph update server [--check]` | install a server update, `--check` only looks |
 
 Key names: `youtube_api_key`, `jamendo_client_id`, `soundcloud_client_id`,
 `soundcloud_client_secret`, `spotify_client_id`, `spotify_client_secret`,
@@ -374,14 +382,14 @@ Cloudflare location within a minute.
 
 | Command | Bans |
 | --- | --- |
-| `glyph remote ban account <handle>` | the account, the last address of each of its devices and their hardware |
-| `glyph remote ban account <handle> --no-ip --no-hardware` | only the account |
-| `glyph remote ban device <handle> <device-id>` | one device: its hardware and last address |
-| `glyph remote ban ip <address\|range>` | an IPv4/IPv6 address or CIDR range, e.g. `203.0.113.0/24` |
-| `glyph remote ban hardware <hash>` | a hardware hash from `accounts show` |
-| `glyph remote ban install <id>` | one app installation |
-| `glyph remote ban list` | every ban in force, with its id |
-| `glyph remote unban <target>` | a ban id, `@handle` (the account and everything banned with it), an address/range or a hash |
+| `glyph ban account <handle>` | the account, the last address of each of its devices and their hardware |
+| `glyph ban account <handle> --no-ip --no-hardware` | only the account |
+| `glyph ban device <handle> <device-id>` | one device: its hardware and last address |
+| `glyph ban ip <address\|range>` | an IPv4/IPv6 address or CIDR range, e.g. `203.0.113.0/24` |
+| `glyph ban hardware <hash>` | a hardware hash from `accounts show` |
+| `glyph ban install <id>` | one app installation |
+| `glyph ban list` | every ban in force, with its id |
+| `glyph unban <target>` | a ban id, `@handle` (the account and everything banned with it), an address/range or a hash |
 
 Every `ban` takes `--reason <text>` (a note for you, never shown to the
 user) and `--days <n>` (lifted after that; default: until `unban`).

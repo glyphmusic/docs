@@ -164,7 +164,7 @@ Badge pictures need blob storage (R2 on Cloudflare).
 ## Only signed-in users
 
 ```bash
-glyph remote limits --require-account true
+glyph limits --require-account true
 ```
 
 Every `/v1/*` route then needs a valid account token; guests get HTTP 401

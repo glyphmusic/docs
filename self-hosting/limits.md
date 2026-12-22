@@ -15,11 +15,11 @@ values under `changes`. An empty object means the limits already match.
 
 ```bash
 glyph servers
-glyph remote limits
-glyph remote limits --rate 120 --import-pages 3 --dry-run --json
+glyph limits
+glyph limits --rate 120 --import-pages 3 --dry-run --json
 ```
 
-To apply those limits, run `glyph remote limits --rate 120 --import-pages 3`.
+To apply those limits, run `glyph limits --rate 120 --import-pages 3`.
 
 | Who | Budget |
 | --- | --- |
@@ -60,8 +60,8 @@ request.
 ## Storage ceilings (Cloudflare)
 
 ```bash
-glyph remote limits --d1-max-mb 500 --r2-max-gb 10
-glyph remote limits --audio-days 15
+glyph limits --d1-max-mb 500 --r2-max-gb 10
+glyph limits --audio-days 15
 ```
 
 * **R2** holds cached audio, covers and user images. When full, expired and then
@@ -80,10 +80,10 @@ Cloudflare's own plan limits apply on top: 100,000 requests a day, D1 5 GB, R2
 | Command | Effect |
 | --- | --- |
 | `glyph companion off --server <url>` | stop YouTube at once; every other source keeps working |
-| `glyph remote mcp off` | no AI assistant access through this server |
-| `glyph remote limits --require-account true` | only signed-in apps |
-| `glyph remote limits --youtube-per-day 200` | at most 200 YouTube songs per account (guests: per address) and day |
-| `glyph remote limits --youtube-require-account true` | YouTube audio and downloads only for signed-in accounts; guests keep every other source (Worker with accounts) |
+| `glyph mcp off` | no AI assistant access through this server |
+| `glyph limits --require-account true` | only signed-in apps |
+| `glyph limits --youtube-per-day 200` | at most 200 YouTube songs per account (guests: per address) and day |
+| `glyph limits --youtube-require-account true` | YouTube audio and downloads only for signed-in accounts; guests keep every other source (Worker with accounts) |
 
 ## Bans
 
@@ -91,11 +91,11 @@ Operator bans last until lifted (or `--days`), unlike the automatic 15-minute
 ones above:
 
 ```bash
-glyph remote ban account somehandle        # account, its addresses and hardware
-glyph remote ban ip 203.0.113.0/24
-glyph remote ban device somehandle d_1a2b  # one device, survives reinstalling
-glyph remote ban list
-glyph remote unban somehandle
+glyph ban account somehandle        # account, its addresses and hardware
+glyph ban ip 203.0.113.0/24
+glyph ban device somehandle d_1a2b  # one device, survives reinstalling
+glyph ban list
+glyph unban somehandle
 ```
 
 Banned clients get HTTP 403 `banned` on every request. Addresses of accounts
