@@ -13,12 +13,14 @@ Work through these in order and try the song again after each step.
    the sources directly (see [Direct mode](../using-glyph/direct-mode-and-keys.md)).
 2. **Another song.** If other songs play, only this one is the problem: try the
    same song from another result in search.
-3. **YouTube songs.** Under **Settings › Playback › Sources › YouTube** (with **Advanced** on) check
-   that **Use YouTube and SoundCloud** is on. **YouTube playback** chooses where
-   the audio is looked up: *Local* on this computer, or *Server*; when the server
-   finds nothing, this computer tries itself. **YouTube extractor** switches
-   between r-dlp and yt-dlp. Both are optional downloads that can be installed
-   and updated on the same page.
+3. **YouTube songs.** Under **Settings › Playback › Sources** (with **Advanced** on) check
+   that **Use YouTube and SoundCloud** is on. Without an account, YouTube songs
+   play in YouTube's official player. Signed in, **YouTube playback** chooses
+   where the audio is looked up: *Local* on this device, or *Server*; when the
+   server finds nothing, this device tries itself. On a computer, **YouTube
+   extractor** switches between [r-dlp](../components/r-dlp.md) and yt-dlp.
+   Glyph ships neither: on a computer, install one on the same page for *Local*
+   or for this fallback.
 4. **Audio output.** If Glyph says the output does not respond, or the song
    loads forever, right-click the volume button and pick another output or
    *System default*.
@@ -59,13 +61,26 @@ Keep stream URLs private. They may contain temporary credentials.
 * **Bluetooth** drops out when the signal is weak. Try the computer's own
   speakers to see if the problem is Glyph or the headphones.
 
+## YouTube does not start in the web player
+
+Some browsers block YouTube from starting by itself. Signed in, Glyph then
+plays the song through the Glyph server. Without an account, press play again.
+See
+[Web player](../using-glyph/web-player.md#when-your-browser-blocks-youtube).
+
+## Download is missing or does nothing
+
+Downloading through a Glyph server needs a sign-in, and only some sources allow
+it. See [Downloads](../using-glyph/downloads-and-quality.md#download-for-offline).
+
 ## Only 30-second previews
 
 The song was only found on Deezer, which gives previews. Turn on **Use YouTube
 and SoundCloud** under **Settings › Playback › Sources** (with **Advanced** on) and move YouTube above
 Deezer. On a Cloudflare server YouTube needs the
-[companion](../self-hosting/companion.md); without it, this computer looks the
-song up itself, or choose *Local* for YouTube so it always does.
+[companion](../self-hosting/companion.md). Without it, a signed-in computer with
+r-dlp or yt-dlp installed looks the song up itself; choose *Local* for YouTube
+so it always does.
 
 ## No sound, but the song is running
 
@@ -96,8 +111,9 @@ it is off.
 * The file must be MP3, FLAC, OGG, M4A, AAC, WAV or MKA.
 * A file that was moved or renamed outside Glyph shows up again after a
   rescan.
-* On another device the file does not exist; Glyph then plays the same song
-  from your online sources. See [Local files](../using-glyph/local-files.md).
+* On another device the file does not exist, so the song appears unavailable
+  there. Glyph does not play an online song instead. Copy the file over and add
+  its folder. See [Local files](../using-glyph/local-files.md).
 
 ## An artist page shows no songs
 

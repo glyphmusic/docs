@@ -41,8 +41,10 @@ Glyph Browser's settings live in a built-in tab styled to match Glyph Music. Pre
 
 | Setting | Options / Behavior |
 | --- | --- |
-| **Connection status** | Live indicator showing whether Glyph Music is reachable on `127.0.0.1:47613`, with an **Open** button. |
-| **Local polling** | Enable or disable background checks for a running local Glyph Music instance. |
+| **Connect to Glyph Music** | On by default. Off: the browser never talks to the Glyph Music app. |
+| **Glyph Music** | Shows whether it is running on this device, with **Check**, and **Open** when it is not. |
+| **Watch player** | Check in the background for a running Glyph Music, so the toolbar dot stays current. |
+| **Local channel** | The address used on this computer only, `127.0.0.1:47613`. |
 
 ## About (`glyph://settings/about`)
 

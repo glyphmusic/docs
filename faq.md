@@ -37,14 +37,54 @@ Deezer and Last.fm. See [Transfer music](using-glyph/transfer-music.md).
 <details>
 <summary>Can I listen offline?</summary>
 
-Yes, for sources that allow downloads: songs, albums or whole playlists. Choose
-where they are saved under **Settings › Cache & Storage › Download folder**.
+Yes, for sources that allow downloads: songs, albums or whole playlists. Through
+a Glyph server this needs a sign-in. On a computer, choose where they are saved
+under **Settings › Cache & Storage › Download folder**.
+</details>
+
+<details>
+<summary>Why does Glyph ask me to sign in to download?</summary>
+
+Downloads through a Glyph server need a signed-in account. Without one you can
+still listen: songs from open sources play in full, and others play in YouTube's
+official player. In [direct mode](using-glyph/direct-mode-and-keys.md) there is
+no sign-in, and songs from YouTube cannot be downloaded.
+</details>
+
+<details>
+<summary>How do I install r-dlp?</summary>
+
+r-dlp finds YouTube audio on your computer. Glyph does not ship with it. Turn on
+**Advanced**, open **Settings › Playback › Sources** and click **Install r-dlp**.
+Glyph downloads and checks it. Playing YouTube on your device needs a sign-in.
+</details>
+
+<details>
+<summary>What is this song I am hearing?</summary>
+
+Use [Identify music](using-glyph/identify-music.md), in the search field of the
+desktop and Android app.
+</details>
+
+<details>
+<summary>Should I use the app or the web player?</summary>
+
+The [web player](using-glyph/web-player.md) needs no install and runs in your
+browser. The apps add more, such as downloads, the equalizer and local files.
+</details>
+
+<details>
+<summary>Can I listen without it counting?</summary>
+
+Yes. Turn on [private listening](using-glyph/accounts.md#private-listening): for
+the next song, for a while, or until you turn it off.
 </details>
 
 <details>
 <summary>Can Glyph play the music files on my computer?</summary>
 
-Yes. Add your music folders under **Library › Local files**. Glyph plays MP3,
+Yes. Add your music folders under **Library › Local files**, on a computer or
+an Android phone. Glyph plays MP3,
 FLAC, OGG, M4A, AAC, WAV and MKA files from where they are and never uploads
 them. See [Local files](using-glyph/local-files.md).
 </details>

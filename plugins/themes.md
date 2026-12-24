@@ -87,11 +87,11 @@ Aurora (`#3ee6c1` on `#0b0a3a` `#1f8f9e` `#7cf5c8`), Sakura (`#ffb7d0` on
 - **Keep one hue family**, getting lighter and a bit less saturated from dark
   to bright. Ember goes deep brown → orange → warm yellow. A ramp that jumps
   between unrelated hues looks muddy where they blend.
-- **dark** should be really dark: lightness around 10–20 %. It covers large
+- **dark** should be really dark: lightness around 10 to 20 %. It covers large
   areas; too bright and the whole window looks washed out.
-- **middle** carries the theme. Make it saturated: lightness 40–55 %,
+- **middle** carries the theme. Make it saturated: lightness 40 to 55 %,
   saturation 70 % or more.
-- **bright** is a highlight: lightness 70–85 %. Pure white looks harsh; a
+- **bright** is a highlight: lightness 70 to 85 %. Pure white looks harsh; a
   tinted near-white glows.
 - A small hue shift along the ramp adds depth: Aurora goes from night blue
   through teal to mint.

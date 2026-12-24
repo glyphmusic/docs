@@ -85,9 +85,9 @@ user's language, then English.
 | `slider` | bar with the value beside it | `min` (0), `max` (100), `step`, `unit` (8 characters, e.g. `%`), `default` | number |
 | `select` | dropdown | `options` (1-50 × `{ "value", "label" }`), `default` (a value) | the option's value |
 | `text` | text field | `placeholder`, `secret` (secure credential), `required`, `default` (non-secret only) | text (500 characters) |
-| `button` | button | `caption` (the text on the button; default: the label) | – (sends an `action` event) |
-| `link` | button that opens a web page | `url` (https), `caption` | – |
-| `note` | text only, no control | `label` (optional), `desc` (the text) | – |
+| `button` | button | `caption` (the text on the button; default: the label) | none (sends an `action` event) |
+| `link` | button that opens a web page | `url` (https), `caption` | none |
+| `note` | text only, no control | `label` (optional), `desc` (the text) | none |
 
 Glyph stores non-secret values per plugin (`<data>/plugins/<id>/values.json`) and
 sends a `setting` event on every change. Your code reads them with `ui.get`

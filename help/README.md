@@ -13,6 +13,8 @@ shows, then the steps that fix it, quickest first.
 | A song does not start, stops, stutters, only plays 30 seconds, no sound | [Playback](playback.md) |
 | Cannot join a Jam, out of sync, *Not available for you*, *Host offline* | [Jam](jam.md) |
 | A speaker or TV is missing or stays silent | [Speakers and TVs](../using-glyph/devices.md#your-device-is-not-showing) |
+| A notification or release reminder is missing, or the bell is gone | [Notifications](../using-glyph/notifications.md) |
+| Downloads ask you to sign in, or YouTube audio needs r-dlp | [FAQ](../faq.md) |
 | Sign-in, device limit, lost password, sync out of date | [Accounts and sync](accounts-and-sync.md) |
 | No results, a link does not open, transfer does not find songs, lyrics | [Search, links and transfer](search-and-transfer.md) |
 | Windows or macOS blocks Glyph, update failed, Linux does not start | [Install and updates](install-and-updates.md) |

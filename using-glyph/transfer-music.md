@@ -8,7 +8,8 @@ Glyph copies your lists and the song details, never audio files. Every song is
 matched to a legal full source, ISRC first; songs without one yet stay in the
 list and are tried again when you play them.
 
-Open **Settings › Transfer music** or **Library › Transfer music**.
+Open **Settings › Transfer music** or **Library › Transfer music**. *Transfer
+music* is in the apps, not in the web player.
 
 ## Whole libraries
 

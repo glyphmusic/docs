@@ -24,9 +24,12 @@ way they do. Contributors will find the code paths at the end.
 
 ## 1. Discovery: two sources, straight from GitHub
 
-Glyph builds its catalog itself. It does not ask the Glyph server, so plugins
-work with your own server, with the public one, and in direct mode. Two
+Glyph builds its catalog itself. It does not ask the Glyph server for it, so
+plugins work with your own server, with the public one, and in direct mode. Two
 requests run at the same time.
+
+The web player reads the same two sources in the browser. It applies themes,
+looks, texts and hidden rows, but runs no plugin code.
 
 ### Listed plugins: the index
 
@@ -149,7 +152,8 @@ link) does this:
    plugins without code only. Updates of a plugin you already have don't ask
    again, unless they want new permissions or hosts: then the warning lists
    just those. Plugins from the `glyphmusic` organisation are Glyph's own and
-   skip this step (see [Trust and safety](security.md)).
+   skip this step, unless they ask for clipboard access (see
+   [Trust and safety](security.md)).
 2. **Checks again.** The listing must still be valid (see above).
 3. **Same id from another repository?** If `<data>/plugins/<id>/origin.json`
    names a different repository, the install is refused ("another plugin
@@ -234,11 +238,10 @@ If the setting names a plugin that isn't installed (removed, or synced from a
 device that has it), Glyph uses the default theme and keeps the setting.
 Install the plugin and the theme comes back.
 
-### Each frame
+### Where the colours go
 
-Glyph's UI reads its colours from a small set of theme tokens. Before every
-frame, Glyph looks up the current theme's colours (built-in or plugin) and
-sets them:
+Glyph's interface reads its colours from a small set of theme values. When the
+theme changes, Glyph looks up its colours (built-in or plugin) and sets them:
 
 | Theme field | Token | Where you see it |
 | --- | --- | --- |
@@ -246,7 +249,8 @@ sets them:
 | `glow` | the background glow palette while **nothing plays** | the soft light and the ASCII characters behind everything |
 | `base` | the window background | the near-black behind the glow |
 
-Panels, text and borders are not themed: they are translucent black and white
+Panels, text and borders are not themed by a theme's colours (a
+[look](looks.md) can change them): they are translucent black and white
 on top of the background, so they stay readable on any theme. That's also why
 `base` must stay almost black (see [Designing a theme](themes.md)).
 
@@ -293,6 +297,22 @@ The skip-warning preference does not bypass this confirmation.
 - **Listed** plugins are pinned to a commit. Pushing does nothing until a pull
   request moves `rev` to the new commit.
 
+### Synced plugins
+
+Signed in, a plugin you install is synced to your other devices, also when
+they are offline at that moment. **Sync across devices** on its detail view
+keeps it on this device only. Your own plugins with code (from a `.zip` or made
+by AI) arrive switched off until you turn them on. Plugins that ask for the
+clipboard are not installed by sync: install them on each device.
+
+### Automatic installs
+
+The Glyph server can name official (**By Glyph**) plugins to install
+automatically between two dates, for example a seasonal theme (Jolly, 10
+December 2026 to 15 January 2027). The desktop and Android apps do this, the
+web player does not. Glyph says once that the plugin was added automatically;
+you can turn it off or remove it.
+
 ## Extensions: texts, rows and pages
 
 When Glyph loads the plugin list (start-up, install, removal, switching a
@@ -305,7 +325,7 @@ plugin on or off, Reload) it collects from every **switched-on** plugin:
   compares the row's label with the hidden labels and skips matches.
 - **Settings pages.** Each running plugin with an `own` section becomes a tab
   under Settings › Plugins, after Installed and Browse.
-- **Sections on Glyph's pages.** Before a page draws, Glyph builds the
+- **Sections on Glyph's pages.** When a page opens, Glyph builds the
   plugins' sections for it; each goes under the row its `after` names, or to
   the end of the page.
 
@@ -386,14 +406,14 @@ switched on and came from **Listed** or the plugins folder.
 1. Glyph compiles the module, links the three `glyph` functions, and calls
    `glyph_start` with a budget of work ("fuel").
 2. It sends a `ready` event with the plugin's settings values.
-3. Every frame Glyph answers the calls that arrived and checks what changed:
+3. Glyph answers the calls that arrive and watches what changes:
    a new song sends `track`, play or pause sends `playback` (to plugins with
    the `playback` permission only). Settings changes, button presses, song
    menu picks and timers send their events right away.
 4. A call (`{"fn": "player.next"}`) is checked against the manifest's
    permissions on the plugin's thread. Storage, timers, `app.now` and
-   `net.fetch` are handled right there; everything else goes to Glyph's UI
-   thread, which answers it. Player, queue, library, search, lyrics and stats
+   `net.fetch` are handled right there; everything else goes to Glyph's app
+   core, which answers it. Player, queue, library, search, lyrics and stats
    use the same code as Glyph's [AI assistant tools](../using-glyph/ai-assistants.md),
    so plugins see Glyph the way assistants do.
 5. Each event gets a fresh budget. A plugin that uses it up, or traps, misses
@@ -407,12 +427,11 @@ manifest's hosts only, no redirects, no cookies.
 
 - To **GitHub**: the requests above, with a `User-Agent` of `Glyph/<version>`.
   No login, no token, nothing about you or your library.
-- To the **Glyph server**: nothing plugin-related.
+- To the **Glyph server**: requests for download counts and automatic installs.
+  Signed in, also your synced plugins (see [Synced plugins](#synced-plugins)).
 - From **plugin code**: only what its `network` hosts receive through
   `net.fetch`, and only for plugins with the `network` permission.
-- Installed plugins, their settings values and storage, and the catalog stay
-  on your device. Plugins are not part of account sync; only the theme setting
-  is, as part of your appearance settings.
+- Plugin settings values and storage, and the catalog, stay on your device.
 
 ## Code map
 
@@ -420,16 +439,13 @@ For contributors to Glyph:
 
 | What | Where |
 | --- | --- |
-| manifest, rules, catalog, install, search and order | `glyph-apps/crates/glyph-core/src/plugins.rs` |
-| sandbox: module, ABI, limits, storage, timers, network | `glyph-apps/crates/glyph-core/src/plugin_host.rs` |
-| app state: load, install, warning, updates, deep link | `glyph-apps/src/app/plugins.rs` |
-| plugin calls and events, settings values | `glyph-apps/src/app/plugin_api.rs` |
-| Settings › Plugins (list, detail, warning) | `glyph-apps/src/ui/settings/plugins.rs` |
-| plugin pages, sections, hidden rows | `glyph-apps/src/ui/settings/plugin_ui.rs` |
-| plugin texts | `glyph-apps/src/i18n.rs` (`set_overrides`) |
-| song menu entries | `glyph-apps/src/ui/lists/ctx_menu.rs` |
-| theme registry, colours per frame | `glyph-apps/src/theme.rs` (`PluginTheme`, `colors`, `set_theme`) |
-| `glyph://plugin/<id>` | `glyph-apps/src/instance.rs`, `src/app/poll.rs` |
+| manifest, rules, catalog, install | `glyph-apps/crates/glyph-core/src/plugins/` |
+| sandboxes: WebAssembly and scripts, limits, storage, network | `glyph-apps/crates/glyph-core/src/plugin_host.rs`, `plugin_script.rs`, `plugin_policy.rs` |
+| load, sync, plugin calls and events | `glyph-apps/crates/glyph-app/src/plugins.rs`, `plugin_api.rs` |
+| Settings › Plugins, sections and pages | `glyph-apps/glyph-ui/src/lib/settings/Plugins.svelte`, `PluginDetail.svelte`, `PluginSection.svelte`, `plugins-state.svelte.ts` |
+| looks, themes, slots, song marks | `glyph-apps/glyph-ui/src/lib/skin.ts`, `theme.ts`, `plugin-slots.svelte.ts`, `plugin-songs.svelte.ts` |
+| web player | `glyph-apps/glyph-ui/src/lib/api/web-plugins.ts` |
+| `glyph://plugin/<id>` | `glyph-apps/crates/glyph-app/src/links.rs`, `glyph-apps/crates/glyph-tauri/src/instance.rs` |
 | settings (`plugins.*`, `visuals.theme`) | `glyph-apps/crates/glyph-core/src/config.rs` |
 | website | `glyph-server/crates/glyph-server-core/src/site/plugins.rs`, `plugins.html` |
 | index, rules for CI and makers | `glyphmusic/plugins`: `scripts/manifest.mjs`, `build-index.mjs`, `validate.mjs` |

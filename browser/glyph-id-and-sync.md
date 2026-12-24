@@ -17,7 +17,7 @@ Once signed in, Glyph Browser shows your `@handle`, avatar, account storage usag
 
 ## Bookmark sync
 
-Turn **Bookmark sync** on under **`glyph://settings/id`** to sync your saved bookmarks across signed-in Glyph Browsers:
+**Bookmark sync** under **`glyph://settings/id`** (on by default once you are signed in) syncs your saved bookmarks across signed-in Glyph Browsers:
 
 * Bookmarks sync as `browser_bookmark` items through the same `/v1/sync/push` and `/v1/sync/pull` endpoints used by Glyph Music.
 * Sync uses last-writer-wins with deletion tombstones, so adding or removing a bookmark on one device propagates cleanly to your other devices.

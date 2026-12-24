@@ -37,7 +37,8 @@ official server); signing in on the Glyph ID page has none. The app you are
 signing in to is full. Remove one of its devices:
 
 * on the sign-in page in the browser, which lists your devices,
-* or on a signed-in device under **Settings › Account › Devices** › **Remove**.
+* or on a signed-in device under **Settings › Account › Devices** › **Sign out**
+  next to the device.
 
 Then sign in again. A passkey sign-in also lets you remove a device first. The
 limit itself is set by the server owner.

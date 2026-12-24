@@ -22,6 +22,14 @@ When the server configures `min_app_version`, older Glyph apps (identified by
 their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 `/v1/health`, site pages and `/web` stay open.
 
+## Who may call what
+
+Guests can use search, lookups, lyrics, covers and the other music routes unless
+the server [requires accounts](accounts.md#only-signed-in-users).
+`/v1/download*`, YouTube audio (`/v1/audio/youtube/*`) and video
+(`/v1/video/resolve`, `/v1/video/youtube/*`) always need a signed-in account,
+else HTTP 401 `account_required`.
+
 ## Music
 
 | Method | Path | Does |
@@ -31,9 +39,9 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | GET | `/v1/search/playlists?q=` | Search public Deezer playlists with 3 to 100 characters. Returns up to 25 matches within the server track limit, or an empty list when Deezer is disabled. |
 | POST | `/v1/search/pick` | `SearchPickRequest` (`query`, `track`, `listened_ms`, `duration_ms`, `skipped`): records an anonymous search pick to improve ranking; answer `{ "recorded" }` |
 | POST | `/v1/resolve` | `ResolveRequest` → playback source (`?direct=1` returns direct provider URLs without proxying) |
-| GET | `/v1/audio/:provider/:id` | audio stream with byte ranges; `?quality=low\|standard\|high` |
-| POST | `/v1/download` | track → download reference, or `null` if not allowed |
-| GET | `/v1/download/:provider/:id` | download stream |
+| GET | `/v1/audio/:provider/:id` | audio stream with byte ranges; `?quality=low\|standard\|high`. YouTube: signed in |
+| POST | `/v1/download` | track → download reference, or `null` if not allowed; signed in |
+| GET | `/v1/download/:provider/:id` | download stream; signed in |
 | GET | `/v1/lyrics?title=&artist=&album=&duration=` | lyrics from LRCLIB; duration in seconds |
 | GET | `/v1/similar?artist=&title=` | similar songs (Last.fm) |
 | GET | `/v1/artist?name=` | whole artist page (bio, photo, banner, top songs, discography, similar artists), cached 14 days |
@@ -41,6 +49,7 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | POST | `/v1/artist/follows` | sync the whole followed-artist list of the signed-in account |
 | POST | `/v1/artists/meta` | `{ names }`: verified pictures and badges for artist cards in one batch |
 | GET | `/v1/chart` | public popular tracks chart |
+| POST | `/v1/community/playlist-check` | `{ keys, vote? }`: ratings of playlist check findings. 1 to 100 keys; a vote (`-1`, `0`, `1`) rates one key and needs an account |
 | GET | `/v1/community/charts?limit=` | most saved and most played songs across Glyph listeners, 1 to 50 and 20 by default (`most_liked`, `most_played`) |
 | POST | `/v1/community/like` | `{ track, on }`: count or uncount a song for this listener in the community charts |
 | POST | `/v1/community/likes` | `{ tracks }` (300 at most): sync the whole liked list of this listener; answer `{ "count" }` |
@@ -53,6 +62,7 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | POST | `/v1/spatial/check` | `{ items: [{ track, video? }] }`: which of these songs have a real surround version. The server answers from its cache and checks the rest itself (yt-dlp, at most 8 items), one `fact` per song in the same order (`spatial`) |
 | POST | `/v1/versions/resolve` | `{ track }`: official slowed, super slowed, ultra slowed and sped up versions, found once for everyone and cached (`versions`, `cached`) |
 | POST | `/v1/versions/pick` | `{ base, version, label, kind }`: what listeners pick ranks first (`ok`, `versions`) |
+| POST | `/v1/tracks/artists` | a JSON array of 1 to 8 Deezer track ids → the artist credits of each |
 | POST | `/v1/tracks/availability` | `{ tracks: [{ key, title, artist }] }`: which songs are marked unavailable globally; answer `{ unavailable: [key] }` |
 | POST | `/v1/tracks/unavailable` | `{ track, unavailable, reason? }`: mark a song unavailable or playable again; answer with the resulting state |
 | POST | `/v1/match/alternatives` | other versions of a song, ranked, with streamable audio URLs (`wrong_song`) |
@@ -65,10 +75,21 @@ their `User-Agent`) receive HTTP 426 with code `app_outdated` on API routes;
 | POST | `/v1/taste/theme` | `{ theme, query?, hide_explicit?, taste? }`: shared cached songs for a mood or genre, plus an optional taste mix (`taste`) |
 | GET | `/v1/taste/onboarding` | starter artists for the taste picker (`taste`) |
 | POST | `/v1/taste/recommend` | recommendations, Daily Mixes and radio from taste signals (`taste_engine`) |
+| GET | `/v1/covers/:hash` | a cached cover picture |
+| GET | `/v1/access` | answers `{ "ok": true }` when the [private server](limits.md#private-server) token is right |
 
 A search result keeps its `source` and `id`. If another source finds the same
 song later, the track is sent again with more ids; replace it by
 (`source`, `id`).
+
+## Plugins and services
+
+| Method | Path | Does |
+| --- | --- | --- |
+| GET | `/v1/plugins/downloads` | how many synced accounts installed each plugin (public, needs accounts) |
+| GET | `/v1/plugins/campaigns` | official Glyph plugins that apps install automatically between two dates (public) |
+| GET | `/v1/services` | the Glyph products and services with their addresses (public) |
+| GET | `/v1/supporters/stats` | public hosting numbers: the monthly goal and support received |
 
 ## Docs
 
@@ -89,9 +110,14 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | Method | Path | Does |
 | --- | --- | --- |
 | POST | `/v1/share` | signed in: create a short link |
+| PUT | `/v1/share/match?with=<handle>&score=<0..100>` | signed in: store a Taste Match picture (the request body) and get a short `/m/<id>` link; sharing again with the same person replaces the picture and keeps the link |
+| GET | `/m/:id`, `/m/:id/image` | the Taste Match page and its picture |
+| POST | `/v1/playlists/saves` | `{ keys, on? }`: how many listeners saved each public playlist (up to 50 keys). With `on`, save or unsave one. Signed in, except when only reading Deezer playlists |
 | GET / DELETE | `/v1/share/:id` | read; the owner can delete |
 | GET | `/p/:id` | short link: redirects browsers to `/web/p/:id` when the web player is served; bots and servers without `/web` receive the preview page |
-| GET | `/p/:id/audio/:n` | direct audio stream for song `n` of a shared link (also accepts a filename or extension like `/audio/3.m4a`); no listener account needed |
+| GET | `/p/:id/listen/:n`, `/p/:id/cover` | where song `n` plays, and the playlist picture |
+| GET | `/p/:id/audio/:n` | direct audio stream for song `n` of a shared link (also accepts a filename or extension like `/audio/3.m4a`); no listener account needed. Songs that only play from YouTube are not served this way |
+| GET | `/embed/p/:id`, `/oembed?url=` | embeddable player for a shared link and its oEmbed data |
 
 ## Accounts and sync
 
@@ -100,10 +126,16 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | POST | `/v1/account/login/start`, `/v1/account/login/poll` | browser sign-in and pairing codes for apps |
 | POST | `/v1/account/login/approve` | a signed-in device approves a pairing code (and gets the new device's key-exchange message) |
 | POST | `/v1/account/token/refresh` | new access token |
+| various | `/v1/account/password*`, `/v1/account/passkey/*`, `/v1/account/recover`, `/v1/account/recovery_code`, `/v1/account/link/*`, `/v1/account/login/*` | password, passkey and recovery-code sign-in used by the apps and the sign-in page (`/account/login/:id`) |
 | GET | `/v1/account/handle/:h` | is a handle free |
 | GET / PATCH | `/v1/account` | read the signed-in account or change its handle |
 | DELETE | `/v1/account` | permanently delete the signed-in account. Send `{"confirm_handle":"alice"}` for `@alice`. Success returns HTTP 200 and `{}`. |
 | GET | `/v1/account/storage` | account storage usage and limit in bytes |
+| DELETE | `/v1/account/data` | `{ "app": "music" \| "browser" \| "all", "confirm_handle" }`: delete that app's synced data and keep the account |
+| GET / DELETE | `/v1/account/services`, `/v1/account/services/:id` | services signed in with this account; remove one |
+| POST | `/v1/account/redeem` | signed in: redeem a supporter code |
+| POST | `/v1/devices/self/signout`, `/v1/devices/all/signout` | sign out this device, or every device |
+| PUT / GET / DELETE | `/v1/sync/covers/:name` | the account's own playlist pictures; counts toward account storage |
 | GET / PATCH / DELETE | `/v1/devices`, `/v1/devices/:id` | list, rename, remove devices |
 | GET / POST | `/v1/devices/playback/*` | Connect: list online devices, report state, poll and send playback commands |
 | POST | `/v1/sync/push` | send changed items |
@@ -115,16 +147,21 @@ on GitHub). On a `docs.` host the paths have no `/docs` prefix
 | POST | `/v1/plugins/sync/:id/ack` | this device has applied the entry |
 | PUT / GET / DELETE | `/v1/sync/plugins/:sha256` | packed `.zip` of an own or AI-made plugin; at most 8 MB; counts toward account storage |
 | GET / PATCH | `/v1/profile` | own profile settings (public flag, section order, visible playlists, `links` and `color`) |
-| GET | `/v1/profiles/:handle` | another user's public profile (signed in); `badges` (ids) and `badge_info` (name, picture and avatar frame of each) |
+| GET | `/v1/profiles/:handle` | profile by handle, including `badges` and `badge_info`. Guests get 404 for private profiles and profiles whose owner has blocked anyone. |
+| PUT / DELETE | `/v1/profiles/:handle/block` | block or unblock an account (signed in) |
+| PUT / DELETE | `/v1/profile/avatar`, `/v1/profile/banner` | upload (the picture as the request body) or remove your picture or banner |
+| PUT | `/v1/profile/recent`, `/v1/profile/top` | recently played and top songs; public lists and Taste Match have their own switches |
+| GET | `/v1/profile/activity` | who followed you, and when you and they first followed each other |
+| POST | `/v1/profile/discover` | up to 20 `{ artist, title? }` chart rows → public profiles that like them |
 | GET | `/v1/badges` | the server's badge list (public) |
 | GET | `/v1/badges/:sha256` | a badge picture or avatar frame (public, cached for a year) |
-| GET | `/v1/profiles/:handle/playlists/:id` | a playlist shown on the profile: its songs, the owner's `avatar`, `members` (`{ handle, avatar }`, who edits it with the owner) and `added_by` (song id -> handle, songs the owner added left out) |
+| GET | `/v1/profiles/:handle/playlists/:id` | songs and owner avatar for a playlist shown on a visible profile. Only signed-in viewers receive collaborator details in `members` and song credits in `added_by`. |
 | PUT / DELETE | `/v1/profiles/:handle/follow` | follow or unfollow a profile (signed in); when the person has `follow_requests` on, `PUT` only asks (`requested: true`) and `DELETE` also takes an open request back |
 | GET | `/v1/profile/requests` | open follow requests: `incoming` (who asked me) and `sent` (whom I asked), each `{ handle, avatar, at }` |
 | PUT / DELETE | `/v1/profile/requests/:handle` | accept or decline one incoming follow request |
 | PUT | `/v1/profile/now` | the song playing now; shown on the profile only while `show_now` is on |
 | PUT | `/v1/profile/artists` | top artists for the profile; shown only while `show_artists` is on |
-| GET | `/v1/playlists/search?q=` | search the playlists people show on their public profile (name contains `q`, 1 to 100 characters, newest first, at most 30); signed in |
+| GET | `/v1/playlists/search?q=` | search public profile handles. Signed-in viewers also get matching playlists. The query accepts 1 to 100 characters. |
 | GET | `/v1/collab` | shared playlists you are a member of, direct invites for you, and your own shared playlists with their pending invites; signed in |
 | GET | `/v1/collab/:handle/:id` | a shared playlist with its songs, who added each song and its people (owner or member, else 404) |
 | POST | `/v1/collab/:handle/:id/edit` | `{ add?: Track[], remove?: string[], name?: string, order?: string[] }`: a member adds, removes or reorders songs or renames the playlist (`order` lists every song id) (`409 not_ready` while the owner's device has not shared the playlist yet) |
@@ -155,6 +192,20 @@ access cannot perform that operation.
 | POST | `/admin/v1/badges/{id}/delete` | Removes a badge that is not built in. |
 | PUT | `/admin/v1/badges/{id}/icon` or `/frame` | `{ "image": "<base64>" }` sets the picture or avatar frame (PNG, JPEG, WebP or GIF, up to 2 MB, stored as WebP); `{ "image": null }` removes it. |
 | DELETE | `/admin/v1/accounts/{handle}` | Permanently delete the confirmed account and its [associated data](accounts.md#delete-an-account). |
+
+Other owner routes, all behind the same login. The [CLI](cli.md) uses them.
+
+| Path | Does |
+| --- | --- |
+| `/admin/v1/bans`, `/bans/remove` | [bans](cli.md#bans) |
+| `/admin/v1/grace`, `/grace/remove` | [grace](cli.md#grace-no-automatic-limits-for-testers-and-agents) |
+| `/admin/v1/blocks`, `/blocks/clear` | running automatic blocks |
+| `/admin/v1/limits`, `/keys`, `/keys/test`, `/account-defaults` | live settings and API keys |
+| `/admin/v1/stats`, `/history`, `/jams`, `/logs`, `/me` | numbers, charts, running Jams, log lines |
+| `/admin/v1/cache/stats`, `/cache/clear` | the cache |
+| `/admin/v1/update/*`, `/companion/*`, `/app-releases` | updates, companion status and app versions |
+| `/admin/v1/accounts/{handle}` (`PUT`), `.../revoke`, `.../admin`, `.../companion`, `.../profile/reset` | device limit, sign-out, admin role, companion block, profile pictures |
+| `/admin/v1/supporters`, `/supporters/goal` | supporter ledger and monthly goal |
 
 ### Confirm the account ID
 

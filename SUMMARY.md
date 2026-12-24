@@ -11,7 +11,9 @@
 
 ## Using Glyph
 
+* [Home](using-glyph/home.md)
 * [Search and sources](using-glyph/search-and-sources.md)
+* [Identify music](using-glyph/identify-music.md)
 * [Library, playlists and queue](using-glyph/library-and-queue.md)
 * [Taste, Daily Mixes and Drift](using-glyph/taste.md)
 * [Local files](using-glyph/local-files.md)
@@ -25,6 +27,7 @@
 * [Play on speakers and TVs](using-glyph/devices.md)
 * [Jam: listen together](using-glyph/jam.md)
 * [Accounts, sync and stats](using-glyph/accounts.md)
+* [Notifications](using-glyph/notifications.md)
 * [Web player](using-glyph/web-player.md)
 * [Android app](using-glyph/mobile.md)
 * [AI assistants (MCP)](using-glyph/ai-assistants.md)

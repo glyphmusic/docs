@@ -84,8 +84,9 @@ account OAuth metadata, so MCP clients connect with zero authentication.
 ## Inside Glyph's own MCP server
 
 If you already let an assistant [control Glyph](../using-glyph/ai-assistants.md),
-it has four built-in reference tools: `docs_search`, `docs_read`, `error_lookup`
-and `error_search`. They are always available, also when the assistant may not touch
+it has five built-in reference tools: `docs_search`, `docs_read`, `error_lookup`,
+`error_search` and `plugin_api_search` (for making plugins). They are always
+available, also when the assistant may not touch
 playback or playlists, because they read nothing of yours. So the assistant
 that plays your music can also explain a setting or any `gx-...` error code.
 

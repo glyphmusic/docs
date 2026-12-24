@@ -6,7 +6,10 @@ description: Fast native desktop and Android browser built for Glyph, with encry
 
 **Glyph Browser** is a standalone native browser for Windows, macOS, Linux, and Android. It pairs a minimal dark frame and built-in `glyph://settings` with optional encrypted [Glyph ID](../glyph-id/README.md) bookmark sync and one-click handoff to Glyph Music.
 
-Download the latest release at **[browser.glyph.my/download](https://browser.glyph.my/download)** (or **[glyph.my/download](https://glyph.my/download)**).
+{% hint style="info" %}
+Glyph Browser is not released yet. There is no public download so far; these
+pages describe the version in development.
+{% endhint %}
 
 {% hint style="info" %}
 No account is required. Glyph Browser has no ads, no analytics, and no telemetry. Your open tabs, browsing history, and local bookmarks stay on your device.

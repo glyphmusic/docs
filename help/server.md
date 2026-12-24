@@ -33,6 +33,11 @@ See the [CLI exit codes](../self-hosting/cli.md#exit-codes) if a script fails.
 
 ## No YouTube
 
+* Streaming YouTube and downloading music through a server needs a signed-in
+  account. Guests hear YouTube in its official player. A native server has no
+  accounts, so it streams no YouTube and apps connected to it cannot download
+  songs (see
+  [Own computer or VPS](../self-hosting/native.md#youtube-and-downloads)).
 * On Cloudflare, YouTube runs on the [companion](../self-hosting/companion.md).
   Check the Worker switch with `glyph companion status --server <url>`.
   Run `glyph check companion --server <url>` for tool versions and readiness.

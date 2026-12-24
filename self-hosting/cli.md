@@ -117,11 +117,12 @@ For more context, use the [Markdown reference](https://docs.glyph.my/self-hostin
 | Let only signed-in apps use the server | `glyph config set require_account true --server <url>` |
 | Allow fewer requests per client | `glyph config set rate_limit_per_min 30 --server <url>` |
 | Limit YouTube songs per user and day | `glyph limits --youtube-per-day 200` |
-| Keep YouTube for signed-in accounts | `glyph limits --youtube-require-account true` |
 | Ban an account, its addresses and its devices | `glyph ban account somehandle` |
 | Ban an address or a range | `glyph ban ip 203.0.113.0/24` |
 | Ban one device (survives reinstalling the app) | `glyph ban device somehandle <device-id>` |
 | Lift a ban | `glyph unban somehandle` (or the ban id, IP, hash) |
+| No rate limits for this computer while testing | `glyph grace me --for 2h` |
+| See who has a grace, and for how long | `glyph grace list` |
 | Sign out the devices of an account | `glyph accounts revoke somehandle` |
 | Preview permanent account deletion | `glyph accounts delete somehandle --dry-run` |
 | List every matching account | `glyph accounts list -q alex --all` |
@@ -219,9 +220,8 @@ A dry run validates the edit without writing the file. Live limit previews
 show the changed fields with `from` and `to` values.
 
 Live settings (`--server`): `require_account`, `rate_limit_per_min`,
-`youtube_daily_budget_units`, `youtube_per_day`, `youtube_require_account`,
-`import_max_pages`, `playlist_max_tracks`, `companion_enabled`, `mcp_relay`,
-`audio_cache_days`, `audio_cache_max_gb`, `d1_max_mb`, `account_max_mb`,
+`youtube_daily_budget_units`, `youtube_per_day`, `import_max_pages`,
+`playlist_max_tracks`, `companion_enabled`, `mcp_relay`, `audio_cache_days`, `audio_cache_max_gb`, `d1_max_mb`, `account_max_mb`,
 `max_accounts`, `min_app_version`, `stable_app_version`, `latest_app_version`
 and `keys.<name>`. Only the native server accepts live key changes.
 For a Worker, use [Cloudflare secrets](cloudflare.md#change-options).
@@ -279,7 +279,7 @@ when you run a Cloudflare command.
 | `glyph cloudflare domain <host>` | serve on your own domain |
 
 Values: `RATE_LIMIT_PER_MIN`, `YOUTUBE_DAILY_BUDGET_UNITS`, `REQUIRE_ACCOUNT`,
-`YOUTUBE_REQUIRE_ACCOUNT`, `ACCOUNT_MAX_MB`, `MAX_ACCOUNTS`, `MIN_APP_VERSION`,
+`ACCOUNT_MAX_MB`, `MAX_ACCOUNTS`, `MIN_APP_VERSION`,
 `PUBLIC_ORIGIN`, `SHARE_ORIGIN`, `SERVICE_DOMAIN`, `YTDLP_SERVICE_URL`. Secrets: provider keys
 such as `YOUTUBE_API_KEY`,
 `YTDLP_SERVICE_TOKEN`, `COMPANION_ADMIN_TOKEN`, `COMPANION_ACCESS_CLIENT_ID`,
@@ -332,7 +332,7 @@ the CLI stops with an error so you can retry the search.
 | `glyph keys [list]` | keys, masked |
 | `glyph keys set <name> [value]` | store a key (asked hidden when no value) |
 | `glyph keys unset <name>` | remove a key |
-| `glyph keys test <provider>` | test a source's keys: `youtube`, `jamendo`, `soundcloud`, `spotify`, `lastfm` |
+| `glyph keys test <provider>` | test a source's keys: `youtube`, `jamendo`, `soundcloud`, `spotify`, `lastfm`. A refused Last.fm key shows the reason |
 | `glyph cache [stats\|clear]` | cache statistics or clear it |
 | `glyph limits [flags]` | show limits, or change them with the flags below |
 | `glyph mcp [on\|off\|status]` | AI assistants (MCP) through this server |
@@ -361,11 +361,11 @@ Key names: `youtube_api_key`, `jamendo_client_id`, `soundcloud_client_id`,
 | `--require-account true\|false` | API and media only for signed-in apps |
 | `--rate <n>` | requests per minute per client |
 | `--youtube-budget <units>` | YouTube API units per day |
-| `--youtube-per-day <n>` | YouTube songs per account (guests: per address) and day; `0` = no limit |
-| `--youtube-require-account true\|false` | YouTube audio and downloads only for signed-in accounts (Worker with accounts) |
+| `--youtube-per-day <n>` | YouTube songs per account and day; `0` = no limit |
 | `--import-pages <n>` | max pages per playlist import |
 | `--playlist-max-tracks <n>` | max songs per playlist (1-50000) |
 | `--audio-days <n>` | days companion audio stays in R2 (Worker) |
+| `--cloudflare-plan auto\|free\|paid` | which Cloudflare plan the Worker sizes its work for (Worker, default `auto`) |
 | `--r2-max-gb <n>` | total R2 storage ceiling (Worker) |
 | `--d1-max-mb <n>` | D1 database ceiling (Worker) |
 | `--account-max-mb <n>` | space per account in MB: synced data and pictures (default 50) |
@@ -406,6 +406,35 @@ How it works, and what the server keeps:
   next request. Until then, ban the account.
 - Bans live in `bans.json` next to `server.toml` (own server) or in D1
   (Cloudflare). At most 10,000 bans.
+
+### Grace: no automatic limits for testers and agents
+
+A grace lifts the requests per minute, the automatic 15-minute block and the
+YouTube songs per day, for a while. A block that is already running stops
+counting too.
+
+| Command | Who gets it |
+| --- | --- |
+| `glyph grace me` | this computer's internet address: apps, browsers and agents on it (IPv4 and IPv6) |
+| `glyph grace ip <address\|range>` | an address, or a range up to `/16` (IPv6: `/32`) |
+| `glyph grace account <handle>` | an account, wherever it is signed in |
+| `glyph grace list` | shows everyone who has one, with id, time left and note |
+| `glyph grace remove <target>` | ends it early: id, `@handle`, address, range or `me` |
+
+`--for <time>` sets how long (`30m`, `2h`, `7d`; default `24h`, at most `90d`)
+and `--note <text>` says what it is for. Giving it again starts the time anew.
+Add `--yes` in scripts.
+
+- It ends on its own and applies everywhere within a minute.
+- Bans, the sign-in requirement, and the limits on sign-ins and on single
+  features (such as reports or follows) stay in force.
+- Everyone behind the same router shares its address, and so its grace.
+- One IPv6 address counts as its `/64`. The addresses are stored as written,
+  next to the bans.
+
+Admin API: `GET /admin/v1/grace`, `POST /admin/v1/grace` with
+`{"target": "me" | "ip" | "account", "value": "...", "minutes": 120, "note": "..."}`
+and `POST /admin/v1/grace/remove` with `{"target": "..."}`.
 
 More: [limits and protection](limits.md), [YouTube companion](companion.md),
 [own computer or VPS](native.md), [Cloudflare](cloudflare.md),

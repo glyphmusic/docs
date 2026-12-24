@@ -25,10 +25,11 @@ Glyph shows the steps:
 
 ## What works in the browser
 
-* **Search and playback:** search all enabled sources, play full songs from
-  direct sources (Audius, Jamendo, Internet Archive) and YouTube (via the
-  official YouTube embed), plus 30-second previews from Deezer. Upcoming songs
-  in your queue preload automatically.
+* **Search and playback:** search all enabled sources and play full songs from
+  direct sources (Audius, Jamendo, Internet Archive) and from YouTube (in its
+  official player), plus 30-second previews from Deezer. Without an account,
+  Glyph tries the direct sources first and YouTube after them. Upcoming songs in
+  your queue preload automatically.
 * **Library and end-to-end encrypted sync:** sign in with your `@handle` to
   sync your liked songs, playlists, followed artists, saved albums, listening
   statistics and settings end-to-end encrypted with your desktop and phone apps.
@@ -41,6 +42,11 @@ Glyph shows the steps:
 * **Mini player:** in browsers that support Document Picture-in-Picture, the
   mini player opens as a floating window on top of other tabs (with a popup
   fallback elsewhere).
+* **Notifications:** choose what notifies you under **Settings ›
+  Notifications**.
+* **Discord Rich Presence:** under **Settings › Integrations**, either through
+  a running desktop app on your account or directly with a Discord token, see
+  [Integrations](integrations.md).
 * **AI assistants (MCP):** signed in, you can turn on server-relay MCP under
   **Settings › Integrations** so remote assistants can control playback and read
   your library while the tab is open.
@@ -53,25 +59,33 @@ Glyph shows the steps:
 * **Appearance:** colour themes, background visualizer, background pictures
   (stored in the browser), performance mode and GPU/CPU animations.
 
-{% hint style="info" %}
-No audio from the web player passes through the Glyph server. Direct sources
-stream straight from the provider, and YouTube tracks play through the official
-`youtube-nocookie.com` embed.
-{% endhint %}
+## When your browser blocks YouTube
+
+Direct sources stream straight from the provider, and YouTube songs play in the
+official YouTube player (`youtube-nocookie.com`). Some browsers, Safari among
+them, do not let that player start by itself.
+
+* **Signed in:** if the browser blocks YouTube, or no sound starts within 15
+  seconds, the song plays as audio through the Glyph server instead. If that
+  fails too, the song stops and Glyph tells you that YouTube and the Glyph
+  server are blocked.
+* **Without an account:** press play again. The Glyph server does not stream
+  audio to guests.
 
 ## Available only in the desktop and phone apps
 
 Features that need native audio processing, local file access or home-network
 protocols require the installed app ([Install](../getting-started/install.md)):
 
-* Offline downloads and [local music folders](local-files.md)
+* Offline downloads, [local music folders](local-files.md) and [Identify
+  music](identify-music.md)
 * Equalizer, crossfade, volume levelling, spatial audio and output device
   selection
 * Local YouTube extraction (`r-dlp` / `yt-dlp`) and full SoundCloud streams
 * [Speakers and TVs](devices.md) (Chromecast, AirPlay, UPnP/DLNA, Sonos, MPD)
+* [Jam](jam.md): hosting and joining
 * Running scripts and WebAssembly code from [plugins](plugins.md)
-* Local HTTP MCP server (`127.0.0.1`), Discord Rich Presence, system tray and
-  autostart
+* Local HTTP MCP server (`127.0.0.1`), Stream Deck, system tray and autostart
 
 ## Self-hosting the web player
 

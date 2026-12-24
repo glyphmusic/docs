@@ -61,8 +61,9 @@ your repo (topic: glyph-plugin)          glyphmusic/plugins (index.json)
               5. a theme becomes "plugin:<id>" next to the built-in themes
 ```
 
-Glyph does all of this itself, straight from GitHub. The Glyph server is not
-involved, so plugins work with any server and in direct mode. [How plugins
+Glyph does all of this itself, straight from GitHub. It needs no Glyph server
+for this, so plugins work with any server and in direct mode. Plugin code runs
+in the desktop and Android apps, not in the web player. [How plugins
 work](how-it-works.md) explains every step.
 
 ## Two places a plugin can come from

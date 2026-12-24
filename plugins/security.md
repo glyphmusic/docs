@@ -21,7 +21,7 @@ your own risk.** Glyph says this in three places:
 
 Plugins whose repository belongs to the `glyphmusic` organisation on GitHub
 are Glyph's own. They show a **By Glyph** chip, install without the warning
-(also when an update asks for more), and their detail view says they are made
+(also when an update asks for more, except for clipboard access), and their detail view says they are made
 by Glyph instead of the own-risk note. "What it does" still lists everything
 they may do. Glyph decides this from the repository owner only (any case,
 exactly `glyphmusic`, so `glyphmusic-fake` does not count), never from the
@@ -166,10 +166,16 @@ it does*. Each slot is locked:
 - Loading the catalog talks to GitHub only (`raw.githubusercontent.com`,
   `api.github.com`), without a login. GitHub sees your IP address and Glyph's
   version, as with any website.
-- Glyph doesn't report which plugins you install or use, to the Glyph server or
-  anyone else. Plugin code may contact the hosts its warning named.
-- Your installed plugins stay on your device. Account sync carries your theme
-  setting (as part of your appearance settings) but not the plugins themselves.
+- Signed out, your installed plugins stay on your device. Glyph does not report
+  what you use. It asks the Glyph server for public download counts and for
+  plugins to [install automatically](how-it-works.md#automatic-installs).
+- Signed in, plugins sync across your devices (turn off **Sync across devices**
+  on a plugin to keep it on one). The server then stores which plugins you have
+  and counts your account once in each plugin's download number. Your own
+  plugins with code (from a `.zip` or made by AI) arrive switched off until you
+  turn them on. Listed plugins arrive switched on or off as you had them.
+  Plugins that ask for the clipboard are not installed by sync.
+- Plugin code may contact the hosts its warning named.
 
 ## Report a plugin
 

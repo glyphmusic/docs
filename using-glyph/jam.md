@@ -10,7 +10,8 @@ moment. Friends add songs to one shared queue, vote for what plays next and
 react to what is playing.
 
 Jam needs an account on the Glyph server for everyone taking part (see
-[Accounts, sync and stats](accounts.md)).
+[Accounts, sync and stats](accounts.md)) and the desktop or Android app. The web
+player cannot host or join a Jam.
 
 ## Start a Jam
 
@@ -44,7 +45,8 @@ Under **Friends may** you decide, any time during the Jam:
 | Let people in by hand | off |
 
 With **Let people in by hand** on, new people wait until you click
-**Let in** (or **×**) next to their name under **Waiting to join**.
+**Let in** (or **×**) next to their name under **Waiting to join**, or in your
+[notifications](notifications.md), where new joins show up too.
 
 You can also remove someone (the **×** next to their name). They cannot join
 this Jam again, not even after changing their @handle. **End Jam** ends it

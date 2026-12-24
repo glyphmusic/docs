@@ -13,18 +13,19 @@ It is off until you turn it on under **Settings › Integrations › AI assistan
 ## What assistants may do
 
 Under the same settings you choose, per area, whether assistants get
-**None**, **Read** or **Write** (write includes read). The per-area choices
-(*Playback and search*, *Cross-device settings*) and the list of connected
-sessions show with **Advanced** on; until then the new-install defaults below
-apply:
+**None**, **Read** or **Write** (write includes read). The **Permissions** and
+the list of **Connected sessions** show with **Advanced** on; until then the
+new-install defaults below apply. The five areas are *Playback and search*,
+*Playlists and likes*, *Cross-device settings*, *Listening statistics* (None or
+Read) and *Plugins & themes* (not in the web player):
 
 | Area | Read | Write |
 | --- | --- | --- |
 | Playback and search | what plays, the queue, recent songs, online/network devices, lyrics, search, recommendations, new releases, similar artists, albums, the Jam | play, pause, skip, seek, volume, shuffle, repeat, edit queue, start radio, sleep timer, switch or play on another device, play an album, start, join or leave a Jam, open a page in Glyph, mini player, rename a device, write lyrics |
 | Playlists and likes | your playlists, followed artists, liked songs, saved albums, hidden artists, downloads | create, rename, delete and edit playlists (order, description, cover, copy, merge, remove doubles), like/unlike songs, follow/unfollow artists, save albums, hide artists, clear the history, download (also on another device), delete downloads, make share links |
-| Settings | your Glyph settings, equalizer presets and how much space Glyph uses | change those settings, save or delete equalizer presets, clear the cache |
+| Cross-device settings | your Glyph settings, equalizer presets and how much space Glyph uses | change those settings, save or delete equalizer presets, clear the cache |
 | Listening statistics | your statistics (when they are on) | - |
-| Plugins *(desktop)* | installed plugins, their settings and catalog details | switch plugins on or off, change their settings, check (`check_own_plugin`) and install (`install_own_plugin`) your own local plugins, and take a picture of the app (`screenshot`); this needs plugin access on |
+| Plugins & themes *(desktop)* | installed plugins, their settings and catalog details | switch plugins on or off, change their settings, check (`check_own_plugin`) and install (`install_own_plugin`) your own local plugins, and take a picture of the app (`screenshot`); this needs plugin access on |
 
 New installs start with *Write* for playback and search and for settings, *Read*
 for playlists and likes, and *None* for statistics and plugins. Assistants only
@@ -76,9 +77,9 @@ before anything changes.
 | `appearance` | theme, glow shape and colour, glow strength, music response, ASCII covers and effects, start animation, background picture, its darkness and blur, text contrast, text size, colour behind lists |
 | `audio` | quality, download quality, crossfade, loudness, normalize, hide explicit songs, equalizer, bass, headroom, audio channels (mono, stereo, spatial), data saver |
 | `playback` | shuffle style, skip songs that cannot play, search longer, pause when another app plays, play on afterwards, phone media buttons |
-| `player` | shuffle, repeat, queue panel, mini player style, Now Playing download button, lyrics, lyric line and cover colour |
+| `player` | shuffle, repeat, queue panel, mini player style, lyrics, lyric line and cover colour |
 | `recommendations` | music taste, help from the server, artist tags, Drift Radio, suggestion rows |
-| `notifications` | new Glyph versions, new songs from followed artists |
+| `notifications` | which kinds pop up and which show behind the bell, and the bell itself |
 | `plugins` | update plugins by themselves |
 | `stats`, `sharing`, `integrations`, `providers`, `updates`, `lists` | statistics, Glyph links and profile sections, Discord, sources, updates, list order |
 
@@ -88,18 +89,22 @@ and plugin updates stay on the device that answers (`get_settings` lists them
 under `this_device`). Device settings (output device, volume, download folder,
 cache size, server address, shortcuts) and API keys are never shown or changed.
 
-Three tools are always there, whatever the settings say. `plugin_api_search`
+Five tools are always there, whatever the settings say. `plugin_api_search`
 searches everything a plugin can use or change: manifest fields, permissions,
 functions, events, look parts, style sheet hooks and variables, icon names,
 Glyph's text keys and these docs. `docs_search` and `docs_read` look things up
 in these docs (through the [docs MCP server](../getting-started/ask-an-ai.md)),
-so an assistant can explain how something in Glyph works. They read nothing of
+so an assistant can explain how something in Glyph works. `error_lookup` and
+`error_search` explain Glyph's error codes. None of them reads anything of
 yours.
 
 ## On this computer
 
-The MCP server listens on `127.0.0.1` only and needs a token. *Copy configuration*
-puts a ready `mcpServers` entry on your clipboard:
+Use this for an assistant on the same computer. Signed out, it is what you get
+when you switch the server on. Signed in, Glyph picks *Through the server*; with
+**Advanced** on, choose *On this computer*. The MCP server listens on `127.0.0.1`
+only and needs a token. *Copy config* puts a ready `mcpServers` entry on your
+clipboard:
 
 ```json
 {
@@ -113,13 +118,14 @@ puts a ready `mcpServers` entry on your clipboard:
 }
 ```
 
-*New token* makes the old one stop working.
+*New token* (with **Advanced** on) makes the old one stop working. Phones only
+work through the server.
 
 ## Through the server
 
-For assistants that run elsewhere (for example in the browser), choose *Through
-the server*. You need to be signed in, and Glyph (the desktop app or the
-[web player](web-player.md)) must be open.
+For assistants that run elsewhere (for example in the browser), use *Through
+the server*. You need to be signed in, and Glyph (the desktop app, the phone app
+or the [web player](web-player.md)) must be open.
 
 1. Add the server's MCP address (shown in the settings, e.g.
    `https://api.glyph.my/mcp`) to your assistant.

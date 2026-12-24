@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.12.5 - 2026-12-24
+
+- Search: how results are ranked, how to find a certain version, and the best matches with **Show all**.
+- New Home page: customizing Home, listening picks, Glyph charts, finding people and new releases.
+- New Identify music page: name songs from a file, video link or recording, and what is sent to Shazam.
+- New Notifications page: the bell, release reminders and the buttons at the top right.
+- Explain smart playlists, the playlist check, earlier playlist versions, library views and the listening timeline.
+- Explain pausing songs and artists, Audio Intelligence and the Drift buttons. Taste Match works without sharing your top songs.
+- Cover Now Playing backgrounds, saved A-B loops, song info, cover zoom, Smart downloads and how the playback cache cleans up.
+- Match the settings reference with the current settings. Cover account setup, blocking, supporter codes and taking part in Glyph charts.
+- Correct the web player page: when a browser blocks YouTube, signed-in listeners get the song through the Glyph server.
+- Correct the Android page: local music folders, Discord and Identify music work on phones.
+- Public profiles can be opened without signing in. Explain who sees what and how to turn it off.
+- Correct the privacy page: recently played, play counts and lyrics timing sync end-to-end encrypted. List Shazam, charts and playlist ratings.
+- State that music downloads and YouTube audio through a server need a signed-in account.
+- Add missing routes to the API reference and update the CLI, companion, plugin and contributor pages.
+- Mark Glyph Browser as not released yet and remove links that do not work.
+
 ## 0.12.4 - 2026-12-22
 
 - Document the shorter CLI commands, grouped help and plain output option in Server 0.19.0.

@@ -17,9 +17,13 @@ server_url = "off"
 ```
 
 Accounts, sync, short share links and MCP through the server need a server and
-are not available in direct mode.
+are not available in direct mode. So YouTube songs play in YouTube's official
+player: Glyph fetches and downloads YouTube audio only for signed-in listeners.
+Downloads from other sources work without an account.
 
 ## Your own keys
+
+Enter keys under **Settings › Server › API keys** (with **Advanced** on).
 
 Sources without a key are skipped. Audius, Internet Archive, Deezer,
 MusicBrainz and LRCLIB need none.
@@ -58,6 +62,6 @@ They override the file and are never written back or synced:
 [providers]
 enabled  = ["audius", "jamendo", "archive", "spotify", "deezer", "musicbrainz", "lastfm", "lrclib"]
 priority = ["audius", "jamendo", "soundcloud", "youtube"]   # full-song sources, first wins
-youtube_mode = "server"   # or "local"
+youtube_mode = "server"   # or "local"; both need a sign-in
 youtube_only = false
 ```

@@ -36,7 +36,8 @@ The frame stays mounted, so switching windows preserves input and scroll state.
 A slot is as tall as its content, up to that limit. An empty slot (no HTML)
 takes no room. One slot per place, eight per plugin.
 
-The five new places above require a build with shell support. Each desktop
+`shell.top`, `shell.bottom`, `queue`, `list` and `artist` need Glyph 0.18.1
+(`"min_app": "0.18.1"`). Each desktop
 strip scrolls when the frames together exceed 96 px or 14% of the window
 height. These strips stay out of onboarding, plugin management, installation
 warnings, the server dashboard and immersive playback.

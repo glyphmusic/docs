@@ -40,7 +40,8 @@ A Jam takes up to 20 people. Someone has to leave first.
 ### "Waiting for the host…" or "The host did not let you in."
 
 The host has **Let people in by hand** on. They see you under **Waiting to join**
-in their Connect panel and click **Let in**. If the host is away from Glyph,
+in their Connect panel and in their
+[notifications](../using-glyph/notifications.md), and click **Let in**. If the host is away from Glyph,
 ask them in your chat. You can close the panel meanwhile.
 
 ### "You are no longer in this Jam."

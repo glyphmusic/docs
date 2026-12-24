@@ -34,7 +34,7 @@ Music handoff on desktop stays strictly on your machine. Nothing is sent through
 2. If Glyph Music is not running yet when you click **Play in Glyph**, Glyph Browser opens the `glyph://open` URI scheme to launch Glyph Music and retries briefly once it comes up.
 3. On Android, handoff uses the native `glyph://open` Android intent directly.
 
-You can check the live connection status or turn local status polling off under **`glyph://settings/music`**. If handoff fails, Glyph Browser displays [`gx-brw-003`](troubleshooting.md#gx-brw-003-glyph-music-handoff-failed).
+You can check the live connection status or turn **Watch player** off under **`glyph://settings/music`**. If handoff fails, Glyph Browser displays [`gx-brw-003`](troubleshooting.md#gx-brw-003-glyph-music-handoff-failed).
 
 ## Turn the connection off
 

@@ -30,10 +30,10 @@ The top toolbar provides Back, Forward, Reload/Stop, Home, the unified address/s
 * **Zoom:** `Ctrl +` / `Ctrl -` / `Ctrl 0`, or the zoom row in the menu. A small percentage pill shows in the address bar while a page is zoomed; click it to reset.
 * **Find in page:** `Ctrl F` opens a find bar above the page. `Enter` jumps to the next match, `Shift Enter` to the previous one.
 * **Print:** `Ctrl P` or **Print** in the menu.
-* **Tab persistence:** turn **Reopen tabs** on under `glyph://settings` to restore your open tabs on launch.
+* **Tab persistence:** **Reopen tabs** (on by default, under `glyph://settings`) restores your open tabs on launch.
 * **Bookmarks:** click the star icon in the address bar on any page to bookmark or unbookmark it. Bookmarks show in the browser menu and on `glyph://bookmarks`.
 * **Local history:** browsing history and recent pages always remain strictly local on your device, even when Glyph ID bookmark sync is turned on.
-* **Right-click menus:** on Windows, a right-click inside a page opens Glyph's own menu instead of the webview's, so a site cannot hide it: open a link in a new tab, copy its address, open or copy a picture, or **Play in Glyph Music** for links to songs and videos. Right-click a tab, a bookmark or a shortcut for the things you can do there. A right-click inside a text field gives Cut, Copy, Paste and Select all.
+* **Right-click menus:** on Windows, a right-click inside a page opens Glyph's own menu instead of the webview's, so a site cannot hide it: open a link in a new tab, copy its address, open or copy a picture, go back or forward, reload, bookmark, or **Play in Glyph Music** for links to songs and videos. Selected text can be searched on the web or in Glyph Music. Right-click a tab, a bookmark or a shortcut for the things you can do there. A right-click inside a text field gives Cut, Copy, Paste and Select all.
 
 ## Keyboard shortcuts
 
@@ -45,7 +45,7 @@ Shortcuts apply when the browser frame has focus so websites keep their own keyb
 | `Ctrl W` / middle click | Close the current tab |
 | `Ctrl Shift T` | Reopen the last closed tab |
 | `Ctrl Tab` / `Ctrl Shift Tab` | Next / previous tab (also `Ctrl PgDn` / `Ctrl PgUp`) |
-| `Ctrl 1`–`Ctrl 8` / `Ctrl 9` | Go to that tab / the last tab |
+| `Ctrl 1` to `Ctrl 8` / `Ctrl 9` | Go to that tab / the last tab |
 | `Ctrl L` | Focus the address bar |
 | `Ctrl R` / `F5` | Reload the active tab |
 | `Ctrl F` | Find in page |

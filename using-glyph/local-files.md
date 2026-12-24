@@ -16,8 +16,9 @@ synced nor part of shared settings.
 
 ## Add a folder
 
-1. Open **Library › Local files** and click **Add folder** (or **Settings ›
-   Cache & Storage › Local music folders › Open local files**).
+1. Open **Library › Local files** and click **Add folder**. On a computer you
+   can also start at **Settings › Cache & Storage › Local music folders › Open
+   local files**.
 2. Pick one or more folders (on Android one at a time, in the system folder
    picker; the first time, allow Glyph to read your music). Subfolders are included, up to 12 levels deep;
    hidden folders (names starting with `.`) are skipped.

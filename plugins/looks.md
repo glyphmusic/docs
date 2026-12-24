@@ -37,8 +37,8 @@ Every field is described in the [manifest reference](manifest.md#look).
 
 Set [`min_app`](manifest.md#min-app) to the newest version your look needs:
 `0.12.11` for a look at all, `0.13.6` if it uses `app_icon`, an own font file,
-`mono`, `home`, `sidebar`, `tabs`, `sidebar_position` or `splash`, and `0.16.0`
-if it uses `spacing` or `spacings`. An older
+`mono`, `home`, `sidebar`, `tabs`, `sidebar_position` or `splash`, `0.16.0`
+if it uses `spacing` or `spacings`, and `0.18.1` if it uses `shell`. An older
 Glyph ignores parts it doesn't know and would install the plugin without
 them, so the index check refuses a lower `min_app`.
 
@@ -47,7 +47,7 @@ them, so the index check refuses a lower `min_app`.
 - A **theme's** look shows while people use that theme, together with its
   colours.
 - An **extension's** look shows while the extension is turned on.
-- Pictures always show up in **Settings › Appearance › Background picture**
+- Pictures always show up in **Settings › Appearance › Background**
   (with the plugin's name under them) while the plugin is installed and on.
   People pick them there; a look never switches the background by itself.
 - **Settings › Plugins** always looks like Glyph. While it (or a plugin's
@@ -317,9 +317,24 @@ file names in Glyph's icon folder
 ([assets/icons/ui](https://github.com/glyphmusic/apps/tree/main/assets/icons/ui)),
 without `.svg`. Icons you don't list stay Glyph's.
 
+### Icons on hover
+
+Two optional fields change what happens while the pointer is on a button
+(Glyph 0.17.8 or newer):
+
+- `icons_hover` swaps in a second picture, for example an open lid:
+  `"icons_hover": { "gift": "icons/gift-open.svg" }`. Same rules as `icons`.
+- `icon_hover` picks a movement per icon: `"icon_hover": { "heart": "hop" }`.
+  Choose `hop`, `wiggle`, `grow`, `spin`, `turn`, `swing`, `sparkle`,
+  `shake`, `lid`, `glow`, `ring`, `scan` or `gears`. `none` turns off Glyph's
+  own movement for that icon.
+
 ## Background pictures
 
-Up to 8 pictures, `.png`, `.jpg` or `.webp`, at most 8 MB each. Big screens
+Up to 8 backgrounds, at most 8 MB each: pictures (`.png`, `.jpg`, `.webp`,
+`.gif`) or short videos (`.mp4`, `.webm`). For a [listed
+plugin](README.md#two-places-a-plugin-can-come-from), the index check takes only
+`.png`, `.jpg` and `.webp` for now. Big screens
 show them up to 3840 pixels wide; a 2560 × 1440 WebP of 300-800 KB is a good
 size. People can darken and blur the picture, but calm pictures without bright
 spots in the middle work best.
@@ -353,6 +368,8 @@ Glyph's own class names can change in any version. These stay:
 | `[data-kind="playlist"]` | a list or library card by kind. Examples include `album`, `liked`, `recent` and `downloads`. |
 | `[data-active="true"]` | the current timed lyric line in the player or phone lyrics view |
 | `[data-expanded]` | the full lyrics screen on a phone |
+| `html[data-playing="true"]` | while a song plays (`"false"` when paused or stopped) |
+| `html[data-song-action="play"]` | for a moment after the listener does something: `play`, `pause`, `next`, `prev`, `like`, `unlike` or `seek`. Use it to start an animation |
 | `[data-part="titlebar"]` | the bar at the top with search |
 | `[data-part="sidebar"]` | the left sidebar |
 | `[data-part="page"]` | the page in the middle |
@@ -383,14 +400,15 @@ These additional `data-part` values let you style individual pieces.
 | Home | `home`, `home-cards`, `home-section`, `home-block`, `hero`, `hero-title`, `hero-art`, `hero-actions`, `block-rows`, `heading`, `section-title`, `section-accent`, `shelf` |
 | Cards | `mix-card` (with `data-index` and `--mix-hue`), `mix-art` and `mix-label` with track covers, `song-card`, `list-card`, `artist-card`, `release-card`, `card-art`, `card-title`, `card-subtitle` |
 | Songs | `song-row`, `song-index`, `song-cover`, `song-meta`, `song-title`, `song-artist`, `song-album`, `song-duration`, `song-like`, `song-more` |
-| Search | `search`, `search-field`, `search-popup`, `search-filters`, `filter`, `kind-label`, `search-history`, `search-recent`, `search-suggestions`, `search-suggestion`, `search-results`, `search-artist`, `search-album`, `search-mix`, `search-lyrics` |
+| Search | `search`, `search-field`, `search-popup`, `search-filters`, `filter`, `kind-label`, `search-history`, `search-recent`, `search-suggestions`, `search-suggestion`, `search-results`, `search-artist`, `search-album`, `search-mix`, `search-lyrics`, `search-albums`, `search-show-all` |
 | Library | `library`, `library-header`, `library-actions`, `library-filters`, `library-grid`, `library-card`, `library-artists` |
 | Playlists and albums | `list`, `list-header`, `list-summary`, `list-cover`, `list-info`, `list-kind`, `list-title`, `list-meta`, `list-actions`, `list-primary`, `list-secondary`, `play-button`, `local-search`, `local-search-field`, `list-sticky`, `list-columns`, `list-rows` |
 | Artists | `artist`, `artist-header`, `artist-photo`, `artist-info`, `artist-name`, `artist-meta`, `artist-actions`, `artist-about`, `artist-body`, `artist-popular`, `artist-tracks`, `artist-liked`, `artist-releases`, `artist-similar` |
-| Queue | `queue`, `panel-scroll`, `queue-title`, `queue-current`, `queue-group`, `queue-row` |
+| Queue | `queue`, `panel-scroll`, `queue-title`, `queue-current`, `queue-group`, `queue-row`, `side-panel-content` |
 | Playback | `player-tint`, `player-track`, `player-open`, `player-center`, `transport`, `timeline`, `player-actions`, `player-tools`, `player-title`, `player-artist`, `player-time`, `player-volume`, `slider-track`, `slider-fill`, `slider-thumb` |
 | Expanded player | `player-backdrop`, `now-playing-toolbar`, `now-playing-body`, `now-playing-controls`, `now-playing-cover`, `now-playing-meta`, `lyrics`, `lyrics-scroll`, `lyrics-line`, `lyrics-plain` |
 | Phones | `mobile-pane`, `mobile-header`, `mobile-dock`, `side-rail`, `mobile-drawer`, `drawer-profile`, `drawer-item`, `devices` |
+| More pages and panels | `settings-screen` (phones), `home-settings`, `account-setup`, `playlist-check`, `playlist-scrollframe`, `artist-upcoming`, `mini-toggle`, `music-dock` |
 | Plugin content | `plugin-slot` with `data-place`. Target individual frames by `data-plugin` and `data-slot`. |
 
 The song decorations are made by plugins with the `songs` permission (see

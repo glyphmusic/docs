@@ -24,7 +24,7 @@ The module exports:
 
 | Export | Required | Called |
 | --- | --- | --- |
-| `memory` | yes | – |
+| `memory` | yes | none |
 | `glyph_start()` | no | once, after the module was loaded |
 | `glyph_event(len: i32)` | no | for each event; the event (JSON, `len` bytes) is pending: read it first |
 
@@ -97,9 +97,9 @@ last search results.
 
 | Function | Arguments | Answer |
 | --- | --- | --- |
-| `app.info` | – | `{ "version", "platform" ("windows", "macos", "linux", "android"), "lang", "theme", "plugin": { "id", "version" } }` |
+| `app.info` | none | `{ "version", "platform" ("windows", "macos", "linux", "android"), "lang", "theme", "plugin": { "id", "version" } }` |
 | `app.text` | `key` | the text in Glyph's language: one of your `strings` (`<id>.…`) or one of Glyph's; the key itself when unknown |
-| `app.now` | – | the time as Unix milliseconds |
+| `app.now` | none | the time as Unix milliseconds |
 
 ## Your settings and the UI
 
@@ -109,19 +109,19 @@ Glyph keeps their values; your code reads and changes them.
 | Function | Arguments | Answer |
 | --- | --- | --- |
 | `ui.get` | `id` | the row's value; for secret rows only `{ "configured": bool }` |
-| `ui.values` | – | `{ "<id>": value }` for every non-secret toggle, slider, select and text row |
+| `ui.values` | none | `{ "<id>": value }` for every non-secret toggle, slider, select and text row |
 | `ui.set` | `id`, `value` | `null`. Sets a non-secret value as if the user did; sends no `setting` event. Sliders are clamped and snapped to their step. |
 | `ui.update` | `id` and any of `label`, `desc`, `status`, `hidden`, `disabled`, `options` | `null`. Changes how a row looks until the plugin restarts. `status` is a second line under the label; `value` updates a progress row (0-1); credential controls cannot be patched; `options` replaces a select's options (`[{ "value", "label" }]`). |
 | `ui.toast` | `text` (up to 200 characters), `error` (bool) | `null`. Shows `<plugin name>: text`. |
-| `ui.open` | – | `null`. Opens your plugin's settings page. |
-| `ui.search` | `query`, `filter` ("all", "tracks", "albums", "artists"), `run` (bool, default `true`) | `null`. Runs a search in Glyph, as if typed, and picks the filter. With `run: false` it only fills the search field. `filter` and `run` need Glyph 0.16.2. |
+| `ui.open` | none | `null`. Opens your plugin's settings page. |
+| `ui.search` | `query`, `filter` ("all", "tracks", "albums", "artists"), `run` (bool, default `true`) | `null`. Runs a search in Glyph, as if typed, and picks the filter. With a `filter` the full list opens, without one only the best matches show. With `run: false` it only fills the search field. `filter` and `run` need Glyph 0.16.2. |
 | `ui.navigate` | `to`: "home", "search", "library", "now_playing", "queue", "lyrics", "stats", "releases", "liked", "recent", "downloads" or "playlist" (with `id`, one of the user's playlists) | `null`. Opens that page in Glyph. Needs Glyph 0.16.2. |
 | `ui.slot` | `id` (one of your `slots`), `html` (64 KB at most; `null` empties it) | `null`. Shows your HTML in that slot, in a locked box. See [Slots](slots.md). Needs Glyph 0.16.2. |
 | `ui.open_artist` | `name` | `null`. Opens the artist's page. |
 | `ui.open_url` | `url` (https) | `null`. Glyph asks the user first, naming your plugin and the site; the link opens only if they say yes. |
 | `ui.copy` | `text` (up to 10 000 characters) | `null`. Puts the text on the clipboard and shows a short note. |
 | `ui.page` | `title`, `text`, `empty`, `rows` (500 at most), `html` (64 KB at most) | `null`. Fills your own page (manifest `page`). Each row: `id`, `title`, `subtitle`, `value`, `actions` (4 at most, `[{ "id", "label" }]`). Rows are plain text. `html` adds free content, see [Page HTML](#page-html). Pressing a button sends a `page` event. |
-| `ui.open_page` | – | `null`. Opens your own page. |
+| `ui.open_page` | none | `null`. Opens your own page. |
 | `ui.status` | `text`, or `{ "text", "icon", "color", "tip" }`; `null` or empty clears it | `null`. Sets what shows beside your title bar button: `text` looks like a tag (24 characters at most), `icon` is a Glyph icon name, `color` is `#rgb`, `#rrggbb`, `#rrggbbaa` or `"accent"`, `tip` (200 characters) shows on hover. Needs `"page": { "topbar": true }` in the manifest. |
 
 ### Page HTML
@@ -153,8 +153,8 @@ Storage is a JSON object per plugin, kept in `<data>/plugins/<id>/storage.json`
 | `storage.get` | `key` | the value, or `null` |
 | `storage.set` | `key` (1-200 characters), `value` (any JSON) | `null`, or an error when storage would exceed 1 MiB |
 | `storage.delete` | `key` | `null` |
-| `storage.keys` | – | `["key", …]` |
-| `storage.clear` | – | `null` |
+| `storage.keys` | none | `["key", …]` |
+| `storage.clear` | none | `null` |
 | `timer.set` | `id` (1-60 characters), `ms` (50 ms to 24 h, default 1000), `repeat` (bool; at least 250 ms) | `null`. A timer with the same `id` is replaced. 32 timers at most. |
 | `timer.clear` | `id` | `null` |
 
@@ -162,19 +162,19 @@ Storage is a JSON object per plugin, kept in `<data>/plugins/<id>/storage.json`
 
 | Function | Arguments | Answer |
 | --- | --- | --- |
-| `player.state` | – | `{ "song", "playing", "loading", "position_s", "duration_s", "volume" (0-100), "shuffle", "repeat" ("off", "all", "one"), "queue_length", "playing_from" }` |
-| `player.play` | – | starts or resumes |
-| `player.pause` | – | pauses |
-| `player.toggle` | – | play / pause |
-| `player.next` | – | next song |
-| `player.previous` | – | previous song |
+| `player.state` | none | `{ "song", "playing", "loading", "position_s", "duration_s", "volume" (0-100), "shuffle", "repeat" ("off", "all", "one"), "queue_length", "playing_from" }` |
+| `player.play` | none | starts or resumes |
+| `player.pause` | none | pauses |
+| `player.toggle` | none | play / pause |
+| `player.next` | none | next song |
+| `player.previous` | none | previous song |
 | `player.seek` | `seconds` | jumps in the current song |
 | `player.volume` | `volume` (0-100) | sets the volume |
 | `player.shuffle` | `on` (bool), `style` ("random", "smart") | |
 | `player.repeat` | `mode` ("off", "all", "one") | |
 | `player.play_song` | `ref`, or `query` (plays the best hit) | `{ "playing": song }` |
 | `player.play_artist` | `name`, `shuffle` | plays up to 40 songs by the artist |
-| `queue.get` | – | `{ "up_next": [song], "next_from", "later": [song] (50 at most), "total" }` |
+| `queue.get` | none | `{ "up_next": [song], "next_from", "later": [song] (50 at most), "total" }` |
 | `queue.add` | `ref` or `query`, `next` (bool: play next instead of last) | `{ "queued": song, "next" }` |
 | `queue.remove` | `index` | removes one upcoming song, zero-based |
 | `queue.move` | `from`, `to` | reorders upcoming songs, zero-based |
@@ -192,7 +192,7 @@ Storage is a JSON object per plugin, kept in `<data>/plugins/<id>/storage.json`
 
 | Function | Arguments | Answer |
 | --- | --- | --- |
-| `library.playlists` | – | `{ "playlists": [{ "id", "name", "songs" }] }`; the first is `liked` |
+| `library.playlists` | none | `{ "playlists": [{ "id", "name", "songs" }] }`; the first is `liked` |
 | `library.playlist` | `id` (`liked`, `recent` or a playlist id) | `{ "id", "name", "songs": [song] (500 at most), "total" }` |
 | `library.play_playlist` | `id`, `shuffle` | |
 | `library.create_playlist` | `name`, `refs` (optional) | `{ "id", "name", "songs" }` |
@@ -210,7 +210,7 @@ Storage is a JSON object per plugin, kept in `<data>/plugins/<id>/storage.json`
 | --- | --- | --- |
 | `library.download` | `ref` or `refs` (500 at most), or `playlist` (one of the user's playlist ids); none: the playing song | `{ "started" }`: how many songs started saving (songs already saved are skipped). Saves them for offline listening, like the user's own *Download*; the downloads show in Glyph as usual and the user can cancel them. Needs Glyph 0.16.2. |
 | `library.like` / `library.unlike` | `ref` (default: the current song) | `{ "song", "liked" }` |
-| `lyrics.get` | – | `{ "title", "artist", "source", "lyrics" }` of the current song |
+| `lyrics.get` | none | `{ "title", "artist", "source", "lyrics" }` of the current song |
 | `stats.get` | `range` ("this_month", "last_month", "year", "all") | `{ "minutes", "plays", "skips", "top_artists": [{ "artist", "minutes", "plays" }], "top_songs": [{ "title", "artist", "minutes", "plays" }] }`; an error while statistics are off |
 
 ## Settings · `settings`
@@ -272,10 +272,10 @@ title, their own text, a colour, or hide the song. Needs `"min_app": "0.16.0"`.
 | Function | Arguments | Answer |
 | --- | --- | --- |
 | `songs.info` | `ref`, or `refs` (a list, 500 at most) | for `ref`: the [song](#songs), or `null` when Glyph does not know it; for `refs`: `{ "songs": [song or null] }`. Glyph knows the songs it showed or played lately. |
-| `songs.shown` | – | `{ "songs": [song] }`: the songs Glyph showed last |
+| `songs.shown` | none | `{ "songs": [song] }`: the songs Glyph showed last |
 | `songs.mark` | `ref` or `refs`, and `deco` | `null`. Puts a [decoration](#decorations) on those songs. `deco: null` takes it away again. Up to 5000 marked songs per plugin. |
 | `songs.rules` | `rules`: `[{ "when", "deco" }]` (50 at most), or `null` to clear them | `null`. Marks every song that fits a rule, now and later. |
-| `songs.clear` | – | `null`. Removes all your marks and rules. |
+| `songs.clear` | none | `null`. Removes all your marks and rules. |
 
 In a script: `glyph.songs.info(ref)`, `glyph.songs.mark([ref1, ref2], deco)`,
 `glyph.songs.rules([…])` and `glyph.onSongs(f)`.

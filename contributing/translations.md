@@ -9,6 +9,9 @@ Glyph's texts live in `assets/i18n/<code>.toml` in the
 one `"key" = "text"` per line. English (`en.toml`) is the reference; a missing
 key falls back to English.
 
+Glyph has English, Afrikaans, German, Spanish, French, Italian, Polish,
+Portuguese, Russian, Turkish and Ukrainian.
+
 ## Improve a language
 
 Edit the file and open a pull request. Keep placeholders such as `{n}`, `{name}`

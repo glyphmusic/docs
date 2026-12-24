@@ -14,7 +14,8 @@ including Liquid Glass and Apple Music style, use local app storage instead.
 | Linux | `~/.config/glyph/config.toml` |
 
 Environment variables such as `GLYPH_SERVER_URL` override the file and are
-never written back. Some options exist only in the file:
+never written back. `GLYPH_CONFIG` points Glyph to another settings file. Some
+options exist only in the file:
 
 ```toml
 [audio]
@@ -23,8 +24,8 @@ download_adaptive = true   # follow your connection speed
 ```
 
 Shortcuts, mouse wheel steps, text size, performance and animation modes,
-notification preferences, music folders and the download folder stay on
-the device where you set them.
+notification preferences, saved A-B loop sections, music folders and the
+download folder stay on the device where you set them.
 
 When signed in, the background selection, darkening, blur and text contrast
 sync by default. You can [keep them local](accounts.md#choose-what-syncs).
@@ -44,7 +45,7 @@ bg_blur = 0.4              # blur background picture (0.0 .. 1.0)
 app_updates = true
 new_releases = true
 invites = true
-activity = true           # someone joined your shared playlist
+activity = true            # new followers, friends and people joining you
 bell = true               # bell at the top right
 center_invites = true     # what shows in the notification center
 center_activity = true
@@ -55,7 +56,7 @@ center_updates = true
 wheel_seek_s = 5          # seek bar: seconds per wheel notch, 0 = off
 wheel_volume_pct = 5      # volume: percent per wheel notch, 0 = off
 np_lyrics = true          # lyrics next to the cover in Now Playing
-np_download = true        # download button in Now Playing
+np_bg = "cover"           # Now Playing background: "cover", "artist" or "off"
 np_lyric_line = true      # phones: lyric line under the cover
 shake_feedback = true     # phones: shake to send feedback
 reveal_downloads = true   # "Show in folder" after a download
@@ -64,6 +65,10 @@ text_scale = 1.0          # 0.9 .. 1.3
 [ui.keys]                 # changed shortcuts; "" = no key
 zen = "f11"
 download = ""
+
+[updates]
+auto_install = false       # install new versions automatically
+channel = "stable"         # "stable" or "prerelease" (Latest)
 
 [taste]                    # see Taste, Daily Mixes and Drift
 enabled = true

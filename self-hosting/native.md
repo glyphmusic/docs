@@ -18,6 +18,15 @@ Let's Encrypt. `glyph serve` runs in the foreground. To start at boot,
 stop the foreground process with Ctrl+C and run `glyph service install`.
 Install yt-dlp and FFmpeg for YouTube. Glyph uses r-dlp when available.
 
+## YouTube and downloads
+
+A native server has no accounts. It searches YouTube and imports playlists, but
+since server 0.19.0 it does not stream YouTube audio or video or serve
+downloads: those need a signed-in account. Apps connected to it use your other
+sources first, else play the song in the official YouTube player, and cannot
+download songs. For YouTube streaming and downloads through a server, use
+[Cloudflare](cloudflare.md) with a [companion](companion.md).
+
 ## Change options
 
 ```bash
@@ -45,7 +54,7 @@ URL and available updates.
 | `cache_dir`, `cache_entries` | memory, 10000 | response cache |
 | `trust_proxy` | false | read client IPs from a reverse proxy |
 | `rate_limit_per_min` | 60 | anonymous requests per minute and IP |
-| `require_account` | false | only signed-in apps |
+| `require_account` | false | only signed-in apps; leave it off here, a native server has no accounts and would refuse everyone |
 | `proxy_audio` | true | stream audio through the server |
 | `ytdlp_path` | PATH | yt-dlp executable |
 | `web_dir` | - | folder of a built [web player](../using-glyph/web-player.md) to serve at `/web` (env `GLYPH_WEB_DIR`) |

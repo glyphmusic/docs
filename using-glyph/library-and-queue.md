@@ -1,5 +1,5 @@
 ---
-description: Liked songs, playlists, sorting, sharing codes, the three-part queue, radio, shuffle styles and the sleep timer.
+description: Liked songs, library views, playlists, smart playlists, playlist check, the three-part queue, radio, shuffle styles and the sleep timer.
 ---
 
 # Library, playlists and queue
@@ -18,6 +18,16 @@ to local files, transfer music, your taste profile and stats. Inside a folder,
 right-clicking lets you play it, create a playlist directly inside it, or
 rename and delete the folder.
 
+Three buttons at the top change the view: **Tiles** (large covers), **Cards**
+and **List**. Phones start with *List*, larger windows with *Tiles*. The choice
+stays on this device.
+
+*Recently played* has a clock button, **Listening timeline on this device**. It
+shows your listening day by day, grouped into sessions (a break of more than 30
+minutes starts a new one). Click a session to see its songs. It needs
+[listening statistics](accounts.md#listening-stats) switched on and covers your
+last 500 plays on this device.
+
 **Local files** (button at the top of the Library) plays music files from
 folders on your computer. See [Local files](local-files.md).
 
@@ -28,6 +38,9 @@ folders on your computer. See [Local files](local-files.md).
   right-click menu, or drag music files from your computer into a playlist
   (Glyph copies them; to play files where they are, use
   [Local files](local-files.md)).
+* **Add songs** in a playlist's menu opens a panel with a search field and the
+  tabs **Suggested**, **Liked**, **Recent** and **Import** (paste a playlist link
+  or songs copied in Spotify). On a phone, drag the panel down to close it.
 * **Right-click a heart** (on a phone: press and hold it) to save the song
   where you want: *Liked Songs* and every playlist get a round tick. A filled
   tick means the song is in there; click to add or take it out. The menu stays
@@ -48,13 +61,76 @@ folders on your computer. See [Local files](local-files.md).
 
 ### Playlist check
 
-Open the playlist check and select a finding to jump to the song without
-starting playback. On desktop the check stays beside the playlist. On a
-phone, reopen the check from the top bar to return to the same finding.
+The playlist check looks for songs worth a second look. Open one of your
+playlists and press the **Playlist check** button (the pulse line).
 
-Use the thumbs to rate a finding. When you are signed in, your rating can
-help rank findings for other listeners. Open the three-dot menu to hide a
-finding, search for the song or remove it from the playlist.
+| Finding | Meaning |
+| --- | --- |
+| Possible duplicate | the same recording seems to be in the list twice |
+| Check this version | maybe another version (live, remix, sped up, ...) than you meant |
+| Reported unavailable | the song is known not to play |
+
+*No known issues* means nothing was found. These are hints only: a live version
+can be on purpose.
+
+Select a finding to jump to the song without starting playback. On a computer
+the check stays beside the playlist. On a phone, reopen it from the top bar to
+return to the same finding.
+
+Each finding has thumbs to rate it and a three-dot menu to hide it, search for
+the song or remove it (with **Undo**). Hidden findings collect under **Hidden
+findings** at the bottom, where **Show again** restores them.
+
+The thumbs say *Rate for everyone* or *Only for you*. Shared ratings need a
+sign-in, *Music taste & Daily Mixes* with the server Taste engine, **Data
+saver** off and a playlist that syncs. They are not sent for local or imported
+files. They help order findings for other listeners once at
+least three accounts have rated one and two thirds agree. Ratings marked *Only
+for you* and hidden findings stay on this device.
+
+### Go back to an earlier version
+
+The desktop and Android apps keep earlier versions of your playlists.
+Right-click a playlist (on a phone: press and hold it), choose **More ›
+Previous versions** and pick a date with **Restore version**. The entry shows
+once there is a saved version.
+
+Glyph keeps up to 10 versions of a playlist, or 4 when it has more than 150
+songs. After you delete a playlist, **Undo** shows for a few seconds. The
+deleted playlist and its versions are removed for good after 7 days.
+
+## Smart playlists
+
+A smart playlist fills itself from your library (liked songs, downloads,
+playlists and recently played songs) with everything that matches your rules.
+
+Create one with **Library › More › New smart playlist** (on a phone: **Library**,
+then **+**). Give it a name, and a picture if you like. A song count shows what
+matches while you set the rules. All rules must match.
+
+| Rule | Keeps |
+| --- | --- |
+| Artist | songs whose artist contains this text |
+| Liked Songs | only liked songs |
+| Downloads (under **Advanced**) | only downloaded songs |
+| Clean only (under **Advanced**) | only songs rated clean; unrated ones are left out |
+| Skip recently played (under **Advanced**) | leaves out songs in *Recently played* |
+| Energy: Any, Low, High (under **Advanced**) | needs [audio analysis](taste.md#audio-intelligence): songs Glyph has not analysed yet are left out |
+
+Songs you are not interested in, hidden artists, paused and unavailable songs
+are left out too. To change or delete a smart playlist, press the pencil on its
+page or right-click it and choose **Edit**.
+
+The rules stay **on this device**. To have the songs on your other devices or on
+your profile, sign in and switch on **Public playlist**: Glyph then keeps a
+normal playlist up to date from this device. Songs that still match after a
+change keep their original date, and duplicates are removed.
+
+## Smart downloads
+
+**Settings › Cache & Storage › Smart downloads** (desktop and Android) saves
+songs you play often for offline use. See
+[Smart downloads](downloads-and-quality.md#smart-downloads).
 
 ## Folders
 
@@ -80,10 +156,12 @@ The queue has three parts:
 Click any song in the queue to continue from there, drag a song to move it, or
 right-click any song (including *Now playing*) for its song menu. Right-click
 empty space in the queue to save it as a playlist, toggle shuffle or radio, or
-clear it. **Save queue as playlist**
-(the button at the top of the queue) makes a new playlist from it. When the queue ends, radio
-can continue with similar songs (needs a Last.fm key on the server or in your
-settings), or [Glyph Drift](taste.md#glyph-drift-beta) if you turned it on (with **Advanced** on). They are based on the last few songs, join the end of the queue (so
+clear it. After **Clear queue** an **Undo** shows,
+which works as long as the queue and playback have not changed.
+**Save queue as playlist** (the button at the top of the queue) makes a new
+playlist from it. When the queue ends, radio
+can continue with similar songs (if Settings shows radio as unavailable, the
+server has no working Last.fm key: add your own), or [Glyph Drift](taste.md#glyph-drift-beta) if you turned it on (with **Advanced** on). They are based on the last few songs, join the end of the queue (so
 *Previous* still goes back into the list) and leave out what just played.
 
 A song that cannot play is skipped with a short note; after five in a row Glyph

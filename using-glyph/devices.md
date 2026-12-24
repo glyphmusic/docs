@@ -21,9 +21,10 @@ Songs that only exist on your computer (downloads, imported files,
 [local files](local-files.md)) are sent to
 the device by Glyph itself, so the computer must stay on while they play.
 YouTube and SoundCloud songs that play in their embedded player cannot go to a
-device; they keep playing on the computer and Glyph tells you so.
+device; they keep playing on the computer and Glyph tells you so. Without an
+account, that includes all YouTube songs.
 
-Turn the search off under **Settings › Playback › Network devices**.
+Turn the search off under **Settings › Playback › General › Network devices**.
 
 ### AirPlay
 
@@ -56,7 +57,8 @@ search is involved, so they can be anywhere.
 While a song plays, the panel has a section **Download on a device** with all
 your other Glyph devices, also the ones that are offline. Tap one to download
 the playing song there. An offline device gets it as soon as it is online
-again. More ways to do this: [Download on another
+again. The web player, Wear OS watches, Glyph ID and Glyph Browser are not
+listed. More ways to do this: [Download on another
 device](downloads-and-quality.md#download-on-another-device).
 
 ## Your device is not showing?
@@ -97,8 +99,9 @@ device](downloads-and-quality.md#download-on-another-device).
 ## Play on another computer (MPD)
 
 MPD servers that announce themselves (Zeroconf) appear in the Connect panel.
-Others can be entered by hand under **Settings › Playback › Play on MPD** (with **Advanced** on)
-(`host:port` or `password@host:port`).
+Others can be entered by hand under **Settings › Playback › General › Play on
+MPD** (with **Advanced** on, not on phones) as `host:port` or
+`password@host:port`.
 
 ## Related error codes
 

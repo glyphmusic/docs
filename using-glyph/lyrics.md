@@ -5,10 +5,9 @@ description: Synced lyrics that follow each word, choosing another version, fixi
 # Lyrics
 
 Synced lyrics come from LRCLIB, lrc.red and LyricsPlus (versions from Apple
-Music, Musixmatch and Spotify). Glyph loads all lyric sources in parallel when
-a song loads and always prefers a word-synced source (Apple Music word-synced
-first, then any other word-synced source), followed by line-synced lyrics and
-plain text. The current line stays in the middle of the view and lights up as
+Music, Musixmatch and Spotify). Glyph asks all sources at the same time and
+prefers a word-synced version (Apple Music first), then line-synced lyrics,
+then plain text. The current line stays in the middle of the view and lights up as
 it is sung. When a version has a time for each word (*word-synced*), each word
 lights up on its own; when it only knows when each line starts, the whole line
 lights up at once.
@@ -16,12 +15,25 @@ lights up at once.
 The lyrics options (the source button above the lyrics) show where the lyrics
 come from and whether they are *word-synced*, *synced* or *plain text*.
 
+Right-to-left scripts fill from right to left.
+
+## When lyrics appear
+
+* Lyrics you have seen before show at once, also without internet.
+* For a new song, Glyph does not wait for the slowest source. If a better
+  version arrives a moment later, it replaces the first one.
+* [Downloaded songs](downloads-and-quality.md) keep their lyrics for offline
+  use.
+* Glyph looks for better versions again about once a day. With
+  [Data saver](downloads-and-quality.md#data-saver) on, it does not.
+
+A version you picked or edited yourself stays.
+
 ## Wrong lyrics?
 
 Open the lyrics options and pick another **version**. Glyph lists every
 candidate it finds, word-synced, synced and plain, and remembers your choice
-for that song. Because all lyric sources are loaded when the song loads, the
-list is ready right away and refreshed once a day.
+for that song. A saved list opens at once.
 
 ## Timing
 
@@ -44,8 +56,6 @@ An AI assistant connected to Glyph can also write lyrics for a song, see
 
 ## Views
 
-*Song + lyrics* shows the cover next to the lyrics; *Lyrics* fills the window;
-*Video* plays the music video;
-*Zen* shows only the cover and the player bar. `Ctrl+L` hides or shows the
-lyrics, and Glyph keeps that choice. See
+*Song + lyrics* shows the cover next to the lyrics, *Lyrics* fills the window.
+`Ctrl+L` hides or shows the lyrics, and Glyph keeps that choice. See
 [Now Playing and the player bar](now-playing.md).

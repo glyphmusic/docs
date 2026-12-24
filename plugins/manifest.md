@@ -305,10 +305,12 @@ colours. All fields are optional, but give at least one.
 | `radii` | corner roundness of single parts, like `radius`: `covers`, `buttons`, `fields`, `cards`, `menus`, `dialogs`, `player`. Parts not named follow `radius`. Glyph 0.14.0 or newer. |
 | `spacing` | space between and inside things: `0.5` (tight) over `1` (Glyph's) to `2` (airy). It scales all padding, margins and gaps. Glyph 0.16.0 or newer. |
 | `spacings` | space of single parts, like `spacing` (each 0.5 to 2): `page`, `rows`, `grids`, `cards`, `sidebar`, `player`, `menus`, `dialogs`, `buttons`, `fields`, `settings`. Parts not named follow `spacing`. A part Glyph does not know needs a newer Glyph. Glyph 0.16.0 or newer. |
-| `backgrounds` | up to 8 backgrounds (`.png`, `.jpg`, `.webp`, `.gif`, `.mp4`, `.webm`, at most 8 MB each), paths in the repository. They show up in **Settings › Appearance › Background**. |
+| `backgrounds` | up to 8 backgrounds (`.png`, `.jpg`, `.webp`, `.gif`, `.mp4`, `.webm`, at most 8 MB each; listed plugins only `.png`, `.jpg` and `.webp` for now), paths in the repository. They show up in **Settings › Appearance › Background**. |
 | `css` | path of a style sheet (`.css`, at most 128 KB) for the whole interface. |
 | `assets` | up to 40 files the style sheet may use with `url()`: fonts (`.woff2`, `.woff`, `.ttf`, `.otf`) and pictures (`.png`, `.jpg`, `.webp`, `.gif`, `.svg`), at most 2 MB each. |
 | `icons` | Glyph icons to replace, up to 400: `{"heart": "icons/heart.svg"}`. Each `.svg` at most 32 KB. |
+| `icons_hover` | a second `.svg` per icon, shown on hover, same rules as `icons`. Glyph 0.17.8 or newer. |
+| `icon_hover` | a hover movement per icon: `none`, `hop`, `wiggle`, `grow`, `spin`, `turn`, `swing`, `sparkle`, `shake`, `lid`, `glow`, `ring`, `scan` or `gears`. See [Looks](looks.md#icons-on-hover). Glyph 0.17.8 or newer. |
 
 All files of one look together may have 32 MB.
 
@@ -445,7 +447,7 @@ The complete list, with the message `validate.mjs` and the index CI print:
 | `schema` is 1, 2 or 3 (or missing) | `schema must be 1, 2 or 3` |
 | `id` format | `id must be 2-40 characters of a-z, 0-9 and single dashes (not at the start or end)` |
 | `id` is not the template's | `give the plugin its own id ("change-me" is the template's)` |
-| `name` 1–40 characters | `name must be 1-40 characters` |
+| `name` 1 to 40 characters | `name must be 1-40 characters` |
 | `author`, `license`, `description` are text | `author must be text` (and so on) |
 | `author`, `license` ≤ 40 characters | `author may have at most 40 characters` |
 | `description` ≤ 200 characters | `description may have at most 200 characters` |

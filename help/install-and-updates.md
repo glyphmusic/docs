@@ -58,6 +58,29 @@ in the web player. Update to 0.13.5 or newer: download it from the
 not get far enough to update itself. The web player updates when you reload the
 page.
 
+## How updates work
+
+Glyph checks for a new version at most once a day by itself. **Settings ›
+About › Check for updates** checks now. A small update button appears at the
+top, and **What's new** shows the release notes, marked *Stable* or *Latest*.
+
+| Install | How it updates |
+| --- | --- |
+| Windows installer or zip, macOS, Linux archive, AppImage | press **Install**, then **Restart**, or turn on **Install updates automatically** to have it done in the background |
+| Android | Glyph downloads the APK and Android asks you to confirm |
+| `.deb`, `.rpm`, package manager, Flatpak | Glyph tells you; update the way you installed it |
+
+**Show update window** on the same page turns off the small window that opens
+for a new version. The badge stays.
+
+### Go back to Stable
+
+Set **Settings › About › Channel** (with **Advanced** on) to **Stable**. If you
+run a newer *Latest* version, the page offers **Install Stable** with its
+version number. This never happens by itself. Android cannot install an older
+version over a newer one: wait for the next Stable, or uninstall Glyph first,
+which deletes its data.
+
 ## "Update Glyph" covers the whole app
 
 When the Glyph server introduces a change that older app versions can no longer
@@ -95,8 +118,9 @@ with `Get-FileHash` (Windows) or `shasum -a 256` (macOS, Linux).
 [minisign](https://jedisct1.github.io/minisign/) signature by the Glyph
 release key. Its trusted comment names the repository and the version
 (`glyph-release repo=glyphmusic/apps tag=v1.2.3`), so a signature for one
-release does not fit another. The app, `glyph update`, the npm installer and
-the companion's r-dlp updater install nothing without it; access to the GitHub
+release does not fit another. The app (also when it installs r-dlp),
+`glyph update`, the npm installer and the companion's r-dlp updater install
+nothing without it; access to the GitHub
 account alone is not enough to ship code to your devices.
 
 Check a download yourself with the public key from `release-key.pub` in each

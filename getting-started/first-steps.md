@@ -4,7 +4,8 @@ description: Search, play, like and collect songs, and the right-click menus of 
 
 # First steps
 
-On a fresh install, Glyph opens with a short **first start**. It asks which
+On a fresh install, Glyph opens with a short **first start**. It asks where
+Glyph runs (with the Glyph server, or fully on its own on this device) and which
 artists or songs you like, then helps you make your first playlist right away
 (give it a name, tick songs Glyph picked for you or search for others), then
 lets you pick speed (full effects or performance mode) and a colour theme. It
@@ -20,6 +21,7 @@ About › Guided tooltips** shows them again.
 1. **Search.** Press `Ctrl+K` (or click Search) and type a song, an artist or
    even a line of the lyrics. Pasting a playlist or song link adds or imports it.
    Coming from another service? [Transfer your library](../using-glyph/transfer-music.md).
+   Heard a song somewhere else? [Identify music](../using-glyph/identify-music.md).
 2. **Play.** Click a song. Right-click it for more: play next, add to the
    queue, add to a playlist, download, go to the artist.
 3. **Like and collect.** The heart saves a song to *Liked songs*; right-click a
@@ -29,7 +31,9 @@ About › Guided tooltips** shows them again.
 4. **Now playing.** Open the full-screen view for the cover, synced lyrics and the
    queue. Press `Z` for zen mode: only the cover and the player bar. See
    [Now Playing](../using-glyph/now-playing.md).
-5. **Make it yours.** Change any [keyboard shortcut](keyboard-shortcuts.md),
+5. **Find your way around [Home](../using-glyph/home.md):** your mixes, charts,
+   people and new releases, in the order you choose.
+6. **Make it yours.** Change any [keyboard shortcut](keyboard-shortcuts.md),
    the [text size and background](../using-glyph/appearance.md), or scroll
    over the seek and volume bars with the mouse wheel.
 

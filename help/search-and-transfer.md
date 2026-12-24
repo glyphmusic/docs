@@ -23,7 +23,7 @@ description: Fixes when search finds nothing, a link does not open, a transfer m
 ## A pasted link does nothing
 
 * Glyph opens links from Spotify, Deezer, SoundCloud, YouTube, Apple Music,
-  Bandcamp and Last.fm, see [the list](../using-glyph/transfer-music.md#single-playlists-by-link).
+  Bandcamp, Last.fm and Liner, see [the list](../using-glyph/transfer-music.md#single-playlists-by-link).
   Other services (Tidal, Amazon Music) need a [playlist file](../using-glyph/transfer-music.md#playlist-files).
 * **Private playlists** cannot be read by anyone but the owner. Make it public
   for a moment, or use Google Takeout (YouTube) or copying the songs (Spotify).
@@ -65,6 +65,12 @@ server without that limit.
 * The link opens the browser: click **Open in Glyph** on the page. If nothing
   happens, start Glyph once (it registers itself for `glyph://` links) and try
   again.
+
+## Identify music finds nothing
+
+*On this device* only knows your local files and downloads. Switch to
+**Shazam** for other songs, or try a clearer part. See
+[Identify music](../using-glyph/identify-music.md#messages) for each message.
 
 ## Related error codes
 

@@ -19,7 +19,8 @@ npm --prefix glyph-ui run build
 cargo build --release -p glyph-tauri
 ```
 
-Requires Rust 1.85 or newer and Node.js 22 or newer. Linux also needs these
+Requires a current stable Rust (the server needs 1.85 or newer) and Node.js 22
+or newer. Linux also needs these
 development packages (Debian/Ubuntu names):
 
 ```bash
@@ -35,6 +36,8 @@ sudo apt-get install libwebkit2gtk-4.1-dev libsoup-3.0-dev librsvg2-dev libayata
 | `crates/glyph-core` | sources, search, library, settings, E2E sync |
 | `crates/glyph-audio` | playback, crossfade, equalizer, loudness, spatial |
 | `crates/glyph-protocol` | types shared with the server |
+| `crates/glyph-errors` | error code catalog |
+| `mobile/glyph-wear` | Wear OS watch app |
 | `assets/` | fonts, icons, [translations](translations.md) |
 
 Quick feedback without linking: `cargo check -p glyph-tauri` and
@@ -47,6 +50,8 @@ On Windows, `./scripts/run-dev.ps1` builds and opens the dev app,
 ### Web player
 
 To work on the UI in a browser with sample data, run `npm --prefix glyph-ui run dev`.
+To run the web player with real data from a server, run
+`npm --prefix glyph-ui run dev:web` and open `/web/` at the address it prints.
 To build the production web player bundle served at `/web`:
 
 ```bash

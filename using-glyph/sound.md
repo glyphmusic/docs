@@ -5,7 +5,11 @@ description: Slowed and sped up sound, crossfade, volume levels, normalization, 
 # Sound
 
 Everything here applies to songs Glyph plays itself, not to the embedded
-YouTube or SoundCloud players.
+YouTube or SoundCloud players. Without an account, YouTube songs play in
+YouTube's own player, so these settings do not change them.
+
+Crossfade and volume settings are under **Settings › Playback › General**, the
+equalizer under **Settings › Equalizer**.
 
 | Setting | What it does |
 | --- | --- |
@@ -66,7 +70,7 @@ on.
 
 ## Mono, stereo and spatial
 
-**Settings › Playback › Sound** (with **Advanced** on, or right-click the volume button):
+**Settings › Playback › General › Sound** (with **Advanced** on, or right-click the volume button):
 
 * **Mono** plays everything on both sides.
 * **Stereo** plays songs as they are.
@@ -98,8 +102,9 @@ before playing it.
 
 Glyph can send songs to a [Music Player Daemon](https://www.musicpd.org) on
 another computer and act as its remote. Enter `host:port` (or
-`password@host:port`) under **Settings › Playback** (with **Advanced** on). Sources that only work in an
-embedded player keep playing on this computer.
+`password@host:port`) under **Settings › Playback › General › Play on MPD** (with
+**Advanced** on, not on phones). Songs that only work in an embedded player keep
+playing on this computer.
 
 ## Background animation
 

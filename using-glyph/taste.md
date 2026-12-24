@@ -1,5 +1,5 @@
 ---
-description: How Glyph learns your music taste, Daily Mixes, the taste profile page, Glyph Drift radio, and how to keep it all on your device.
+description: How Glyph learns your music taste, Daily Mixes, the taste profile page, pausing songs, Taste Match, Glyph Drift radio, and how to keep it all on your device.
 ---
 
 # Taste, Daily Mixes and Drift
@@ -24,6 +24,11 @@ The mixes stay the same all day; only *Right now* follows the time of day. The
 mixes, or for "Weekly Mix". Search for a style or mood like "chill jazz" and
 Glyph makes a mix for it at once from your music; it stays the same that day.
 
+Glyph also learns from mixes and radio lists: songs you remove from a saved mix
+or song radio, or skip early, count against them. If you prefer a certain
+version of a song (live, remix, ...), mixes take that into account. In a
+[Jam](jam.md), only the songs you add yourself shape your recommendations.
+
 ## Good or not?
 
 **Your taste** opens in the **Easy** view. Press **Start**: Glyph plays songs
@@ -31,7 +36,8 @@ one after another and you answer **Good**, **Not for me** or **Skip**. Good
 songs only shape your taste; they land in no playlist. Every 5th song is from a
 genre you never play, so Glyph can find new things you like, and every 7th card
 is an artist to get to know, with three of their songs: tap **More of this** or
-**Less of this**. Everything described below is under **Advanced**.
+**Less of this**. The profile described below is on the **Advanced** tab of that
+page (not the Advanced switch in Settings).
 
 ## Your taste profile
 
@@ -49,15 +55,47 @@ Open **Your taste** from *Made for you* on Home, from the Library, or with
   tap one to *Prefer*, *Avoid* or reset it,
 * **What you like** and **What you avoid**, with *Restore* for an artist you
   want back,
-* picks *From similar listeners*.
+* picks *From similar listeners*,
+* **How your taste changed**: compare months by top artists and genres (needs
+  listening statistics),
+* [Audio Intelligence](#audio-intelligence).
 
 **Tune taste** lets you pick three or more favourite artists or songs, so Glyph
 knows you from the start. The same picker is the first step of the first start; it
 is optional. **Reset taste profile** forgets what Glyph learned (skips, picks,
 disliked songs, genre choices); your liked songs and playlists stay.
 
-**Not interested in this song** in a song's menu keeps it out of your mixes and
-suggestions. *Allow this song again* undoes it.
+## Steer recommendations
+
+Open a song's menu and choose **Recommendations**:
+
+| Entry | Effect |
+| --- | --- |
+| Why this song? | a short reason at the top, when Glyph has one |
+| Skip for a day, Pause for 7 days, Pause for 30 days | takes a break from this song; **Recommend again** ends it |
+| Not interested in this song | keeps it out of mixes and suggestions; *Allow this song again* undoes it |
+| More from this artist, Less from this artist | shifts how often the artist comes up |
+| Do not recommend this artist | keeps the artist out |
+| Reset artist preference | forgets your choice for the artist |
+
+A song you have had on heavy rotation and then skip again and again gets a
+three-day break on its own. This does not count against the artist.
+
+## Audio Intelligence
+
+While you play music, Glyph estimates tempo, energy, dynamics, bass, percussion
+and vocal-like tones from a short part of the song. The estimates stay on this
+device. You see them on the **Advanced** tab of **Your taste**, and they help
+Smart Shuffle, Drift and the *Energy* rule of
+[smart playlists](library-and-queue.md#smart-playlists).
+
+**Similar sound** lists songs from your library that sound like the one shown,
+and you can save that list as a playlist. **Clear sound profiles** deletes the
+estimates.
+
+It works with *Music taste & Daily Mixes* on and *Performance mode* off. Not
+every song can be analysed: previews and embedded players cannot, and nothing is
+analysed while sound effects are on.
 
 ## Taste Match
 
@@ -65,16 +103,17 @@ Open another person's profile to see how closely your tastes match. Glyph
 shows one percentage. You can discover songs from their top songs or save a
 mix of both people's favourites as a playlist.
 
-To get a match with a friend, you both need a public profile, the **Top
-songs** card turned on and Taste match not set to *Nobody*. With *Mutual
-follows*, you also follow each other. Under **Settings › Account › Profile**,
-a short checklist below Taste match shows what is still missing, with a
-button to turn it on. Then play a few songs, so you both have top songs.
+To get a match, you both need a public profile and Taste match not set to
+*Nobody*. With *Mutual follows* (the default), you also follow each other. Your
+top songs and artists can stay private: others only see the percentage. Under
+**Settings › Account › Profile**, a short checklist below Taste match shows what
+is still missing, with a button to turn it on. Then play a few songs, so there
+is a taste to compare.
 
-Choose **Settings › Account › Profile › Taste match** to let everyone,
-mutual follows (the default) or nobody compare with you. Your profile and
-top songs must be public. Blocking someone hides both profiles from each
-other. You can unblock them in your profile settings.
+Choose **Settings › Account › Profile › Taste match** to let *Everyone*,
+*Mutual follows* or *Nobody* compare with you. Discovering songs and the shared
+mix use the other person's top songs, so they need those to be shared.
+[Blocking](home.md#find-people) someone hides both profiles from each other.
 
 **Share** on the Taste Match card makes a link to the picture with both
 profile pictures and the score, like `https://glyph.my/m/AbC123xy`. Chat apps
@@ -83,12 +122,10 @@ picture and a button to your profile. Sharing again with the same person
 keeps the link and puts in the new picture. The link is deleted with your
 account.
 
-When both profiles share Taste Match and use the server Taste engine, Glyph
-sends the server the relative shares of favourite genres, moods and decades
-with the top songs. The server compares genres (45%), moods (25%), decades
-(15%) and artists on the top songs (15%). It counts only categories available
-for both listeners. Other listeners receive just the overall score. If a
-taste summary is missing, Glyph compares the artists on the songs instead.
+The score compares your favourite genres (weighted most), moods and decades.
+Only categories that both of you have are counted. To make it work, Glyph sends
+the server the shares of your favourite genres, moods and decades, which needs
+the server Taste engine. Others receive only the score.
 
 ## Server or only this device
 
@@ -123,6 +160,16 @@ Last.fm key.
 In the apps and the [web player](web-player.md), enable **Advanced** in
 Settings. Open **Playback › Content**, turn on **Music taste & Daily Mixes**,
 then switch on **Glyph Drift (beta)**.
+
+While Drift fills the queue, four buttons in the queue steer what comes next.
+Songs you added yourself stay.
+
+| Button | What it does |
+| --- | --- |
+| Stay here | keeps close to the current song; press again to let Drift wander |
+| Go deeper | same kind of sound, with rarer and newer finds; press again to stop |
+| Switch vibe | moves to something different |
+| Surprise me | swaps in one surprise as the next suggestion |
 
 ## Settings file
 

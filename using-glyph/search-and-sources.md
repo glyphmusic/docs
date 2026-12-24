@@ -1,11 +1,13 @@
 ---
-description: Which legal sources Glyph searches, search tips and operators, YouTube resolvers and artist pages.
+description: Which legal sources Glyph searches, search tips and operators, playlist results, YouTube resolvers and artist pages.
 ---
 
 # Search and sources
 
 Glyph only plays legal, free sources. A search asks all enabled sources at once
-and merges the answers into one list, ranked by what you listen to.
+and merges the answers into one list. The song that fits your words best and
+that most people know comes first; what you listen to decides between equally
+good matches.
 
 | Source | What you get |
 | --- | --- |
@@ -21,9 +23,9 @@ The **Online search via** setting on that page chooses **Glyph server**
 from your device, including when the Glyph server is rate-limited or blocked by
 a provider. Providers that require API keys use your own configured keys. This
 choice stays on this device and applies to further result pages too. When
-search, YouTube playback or recommendations run on this device, a blue monitor
-mark sits next to your profile picture (signed in). Tap it, or the status dot,
-to see what runs where and what of Glyph is down. Results
+search, YouTube playback or recommendations run on this device, the
+[playback mode button](notifications.md#buttons-at-the-top-right) shows at the
+top right of the apps. Click it to see what runs where. Results
 use the normal playback and library actions. YouTube playback is configured
 separately: select **Local** for YouTube as well to resolve its audio without
 the Glyph server.
@@ -52,8 +54,34 @@ This setting is about online sources. Music files on your computer are under
   can be switched right there with `Enter`; the others open Settings on their
   row.
 * Paste a playlist, album or profile link from Spotify, Deezer, SoundCloud,
-  YouTube, Apple Music, Bandcamp or Last.fm to import it. See
+  YouTube, Apple Music, Bandcamp, Last.fm or Liner to import it. See
   [Transfer music](transfer-music.md).
+* To search without leaving a trace in your history, use
+  [private listening](accounts.md#private-listening).
+* To name a song from a file, a video or a recording, use
+  [Identify music](identify-music.md).
+* Add a version to find it: `wake me up remix`, `mr brightside live`,
+  `blinding lights slowed`. Without it, the original comes first and radio
+  edits, remixes, live versions and covers follow further down.
+
+## Best matches, filters and playlist results
+
+A new search shows only the best matches: enough songs to fill the screen, the
+artist, a row of albums and a fitting mix or playlist. **Show all** opens the full list with the filters. The
+filters stay while you refine the same search; a different search starts with
+the best matches again.
+
+Above the full list, switch between **All**, **Tracks**, **Albums**, **Artists**,
+**People**, **Playlists** and, when there are any, **Plugins**.
+
+Playlist results can come from your own library, from public Glyph playlists
+(signed in) and from Deezer. Deezer playlists need the Deezer source switched on, at least three
+characters, and do not show with *Online search via: This device* or *Use
+YouTube only*.
+
+Public Glyph and Deezer playlists show how many Glyph listeners saved them. Each
+signed-in listener counts once. When names match equally well, the most saved
+ones come first.
 
 ## Search operators
 
@@ -99,15 +127,24 @@ uses its explicit or clean rating; a **?** means no rating was found.
 
 Artist pages show popular songs, the full discography (albums, EPs and singles),
 the full song catalog from the server with the real song count, genre tags,
-external links, similar artists and a verified badge next to verified names. Playing an artist
-adds the artist itself to *Recently played*.
+external links, similar artists and a verified badge next to verified names.
+**About** opens the biography when one is found. Playing an artist adds the
+artist itself to *Recently played*. When a song has several artists, click a
+name to open that artist.
+
+On a computer, **Show the whole photo** at the top right of an artist page
+grows a large artist photo to fill the page. Press the button again, click the
+photo or press `Esc` to make it small. On a phone, pull the page down.
+
+**Coming soon** lists singles, EPs and albums with an announced release date.
+Press **Notify me** to get a reminder on this device; see
+[Notifications](notifications.md).
 
 Popular songs are the search results credited to the artist, also as a
 featured artist or as a YouTube *Artist - Topic* channel. When the search finds
 none (for example for names in another script), the page shows the songs of
 the artist's latest releases instead.
 
-Follow an artist with the button on their page. **Home** then shows *New from
-artists you follow*: their albums, EPs and singles from the last eight weeks
-(Deezer catalog), newest first. The radio button on an artist page plays songs
+Follow an artist with the button on their page. **Home** then shows their
+[new releases](home.md#new-from-artists-you-follow). The radio button on an artist page plays songs
 similar to theirs.

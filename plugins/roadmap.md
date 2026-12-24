@@ -7,22 +7,21 @@ description: Current extension points, their limits, and how to propose the next
 The plugin implementation includes themes, schema-2 extensions and schema-3
 plugins and bundles. Extensions and plugins can replace texts, hide settings
 rows, add settings sections, menu entries, commands, their own page and a title
-bar button, mark songs in lists, and run code as a script or WebAssembly. See
+bar button, mark songs in lists, show their own HTML in [slots](slots.md), and run
+code as a script or WebAssembly. See
 [Extensions](extensions.md), [Scripts](scripts.md),
 [Settings, menus and texts](settings-ui.md) and the [API reference](api.md)
 for the supported contract.
 
-These pages describe the source implementation. Availability in an installed
-Glyph release depends on that release including the extension runtime; a
-manifest with schema 2 or 3 shows as **Needs a newer Glyph** in older versions.
+A manifest that needs a newer Glyph than the one installed shows as
+**Needs a newer Glyph**.
 
 ## Where new APIs are needed
 
-The current API exposes specific app actions, declarative settings controls and
-[Looks](looks.md) to restyle the interface. A plugin cannot mount arbitrary
-custom UI components (its own page shows rows, buttons and a small set of
-safe HTML tags), draw a custom canvas, process raw audio or register a
-music catalog provider. Spectrum analysis, local equalizer control, live
+The current API exposes specific app actions, declarative settings controls,
+[Looks](looks.md) to restyle the interface and [slots](slots.md) for your own
+HTML in fixed places. A plugin cannot run scripts inside that HTML, draw a
+custom canvas, process raw audio or register a music catalog provider. Spectrum analysis, local equalizer control, live
 progress rows and song-scoped lyrics candidates are available through the
 [current API](api.md).
 

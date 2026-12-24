@@ -22,6 +22,19 @@ description: Manage your @handle, signed-in devices, connected apps, AI assistan
 * **Storage:** shows combined account usage (`used_bytes` of `limit_bytes`) across synced music library data, browser bookmarks, profile images, and synced plugin files.
 * **Sync & privacy:** summarizes active end-to-end encryption across Glyph Music, Glyph Browser, and Glyph Web.
 
+## Delete synced data and keep your account
+
+The **Apps & data** page on [id.glyph.my](https://id.glyph.my) shows the Glyph
+apps on your Glyph ID.
+
+* **Delete data** next to Glyph Music removes your synced library, playlists,
+  likes, settings, pictures and plugins on every device. Your Glyph ID stays.
+* **Delete all data** removes everything your Glyph apps synced and also keeps
+  the Glyph ID.
+
+Type your `@handle` to confirm. To remove the account itself, see
+[Security and account deletion](#security-and-account-deletion).
+
 ## Signed-in devices
 
 * Lists every device signed in to your Glyph ID with its app type (**Music**, **Browser**, **Glyph ID**), platform, last seen time and approximate region. The device limit counts per app: Music and Browser each show `X of Y`; the Glyph ID page has no limit.

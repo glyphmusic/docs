@@ -14,6 +14,7 @@ keys.
 | Windows | media overlay, lock screen, taskbar buttons (like, previous, play, next) and the taskbar jump list (right-click: recently played songs, play/pause, next, previous) |
 | macOS | Now Playing in Control Center |
 | Linux | MPRIS, used by GNOME, KDE and most panels |
+| Android | media notification and lock screen; choose the extra buttons under **Settings › Playback › Content › Media player buttons** (under **More options**) |
 
 While Glyph is in the background, the window title follows the playing song.
 
@@ -21,7 +22,7 @@ While Glyph is in the background, the window title follows the playing song.
 
 **Settings › Integrations › Discord Rich Presence** shows the song, artist,
 album and cover in your Discord profile, along with **Listen on Glyph** and
-**Download Glyph** buttons. On desktop you can choose **Local Discord** (uses
+**Download Glyph** buttons. Pausing clears the activity. On desktop you can choose **Local Discord** (uses
 the locally installed Discord app, no token needed) or **Direct** (connects
 directly to Discord with your Discord token, without needing the local Discord
 app, at your own risk). While you are in a Jam, Discord shows that you are
@@ -45,7 +46,8 @@ Glyph account, so the web player can use it without pasting it again.
 ## Stream Deck
 
 Control Glyph with an Elgato Stream Deck on the same computer (Windows and
-macOS). Turn on **Settings › Integrations › Stream Deck**, then download
+macOS). Turn on **Settings › Integrations › Stream Deck › Control with Stream
+Deck**, then download
 `glyph-<version>-stream-deck.streamDeckPlugin` from the
 [Glyph releases](https://github.com/glyphmusic/apps/releases), open it and drag its keys onto your device: the playing
 song with its cover, play and pause, next, previous, like, volume, mute, shuffle,
@@ -58,7 +60,7 @@ computer, not through the Glyph server.
 
 A small window that stays on top. Right-click its button in the player bar to
 open it as a **card** with a big cover or as a slim **bar**. The default style is
-under **Settings › Appearance › Mini player**. Right-click the mini player
+under **Settings › Appearance › General › Mini player**. Right-click the mini player
 itself to switch between card and bar, or to close it.
 
 ## AI assistants

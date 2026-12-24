@@ -18,7 +18,8 @@ home connections. No port has to be opened; the tunnel connects out.
 {% endhint %}
 
 You only need the companion with a [Cloudflare server](cloudflare.md). A
-[native server](native.md) resolves YouTube itself.
+[native server](native.md) cannot use it and
+[streams no YouTube](native.md#youtube-and-downloads).
 
 ## What it contains
 
@@ -78,9 +79,15 @@ You only need the companion with a [Cloudflare server](cloudflare.md). A
 
 ## How it behaves
 
-* Three [r-dlp](../components/r-dlp.md) workers are started in advance and resolve
-  different songs at the same time. yt-dlp handles search, metadata and anything
-  r-dlp cannot resolve.
+* One [r-dlp](../components/r-dlp.md) process is started in advance and resolves
+  several songs at the same time. yt-dlp handles metadata and anything r-dlp
+  cannot resolve.
+* Since companion 0.6.8, searches go straight to YouTube's web search and take
+  about half a second.
+  yt-dlp steps in when that fails.
+* The Worker streams YouTube audio and downloads to
+  [signed-in accounts](limits.md#what-always-needs-an-account) only. Guests hear
+  YouTube in its official player.
 * Resolved URLs are cached in memory; audio is streamed, not stored.
 * The Worker can keep audio in R2, so cached songs play even while the companion
   is off.
@@ -91,8 +98,9 @@ You only need the companion with a [Cloudflare server](cloudflare.md). A
 
 ## Playback recovery
 
-Companion 0.6.0 bundles Server 0.18.0 and r-dlp 0.3.3. If a YouTube audio
-or video transfer breaks, the server requests the first missing byte. It
+Companion 0.6.8 bundles Server 0.20.0 and r-dlp 0.3.4. If a YouTube audio
+or video transfer breaks, the server requests the first missing byte (since
+companion 0.6.0). It
 checks the stream identity, offset and size before joining the parts. This
 also works during transcoding. The Worker retries failed cache reads and can
 refill missing chunks.
@@ -155,10 +163,9 @@ docker compose exec companion glyph-server companion on
 
 ## r-dlp updates
 
-On every start, and then once an hour, the companion fetches the latest stable
-r-dlp release, checks its SHA-256 and version and installs it in the cache
-volume. It also updates `cloudflared` (since companion 0.5.1). Offline starts use the
-cached or bundled copy. To pick up a new release:
+On every start, the companion fetches the latest stable r-dlp release, checks
+its signature, SHA-256 and version and installs it in the cache volume. Offline
+starts use the cached or bundled copy. To pick up a new release:
 
 ```bash
 docker compose restart companion
@@ -166,13 +173,14 @@ docker compose restart companion
 
 | Variable | Effect |
 | --- | --- |
-| `GLYPH_RDLP_VERSION=0.1.1` | pin a version |
+| `GLYPH_RDLP_VERSION=0.3.4` | pin a version |
 | `GLYPH_RDLP_AUTO_UPDATE=0` | keep the local copy, do not check GitHub |
 | `GLYPH_RDLP_PATH` | use this binary instead; empty falls back to yt-dlp only |
 
 ## Updates
 
-Watchtower pulls new images automatically. By hand:
+Watchtower checks every hour and pulls new companion and `cloudflared` images
+automatically. By hand:
 
 ```bash
 docker compose pull && docker compose up -d

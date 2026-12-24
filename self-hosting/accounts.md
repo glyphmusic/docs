@@ -69,7 +69,7 @@ glyph accounts show alice --json
 For a single account, use the exact handle with or without `@`. The detail
 view shows storage use, registered devices, follower and following counts,
 badges and whether the account can use the companion. Older servers can
-omit the two follow counts. See [paging and shortcuts](cli.md#shortcuts).
+omit the two follow counts. See [paging and short forms](cli.md#short-and-long-forms).
 
 ## Device limit
 
@@ -92,14 +92,24 @@ the user remove a device first.
 ## Admins in the app
 
 `glyph accounts admin alice` lets `@alice` open the **Server** dashboard
-in the app sidebar while signed in. The dashboard shows all accounts with their
-storage, how much space the server uses, charts over time and the Jam rooms
-running right now (listeners, queue length, how long they run). Admins can
-change limits, sign out one device or all of them, see each device's Glyph
-version, ban people, remove a profile picture or banner, and see and lift
-**API blocks** (abuse blocks, rate limits, YouTube daily limits and login
-lockouts, with the time left). Keys, updates, logs and handing out the role
-stay with you (the admin password). An admin cannot touch another admin's account.
+in the app sidebar while signed in. It has six pages:
+
+| Page | What you can do there |
+| --- | --- |
+| Overview | see what needs attention (YouTube helper not answering, database or account limit almost full, people locked out, paused sources), the server version and the state of every source, accounts, active people, devices, used space, charts over time, how many people were online again a day, a week or a month after joining (also by month of joining), and how many Jam rooms are running and for how long (no code, people or songs). A tile estimates how many devices used the server signed out in the last 24 hours |
+| People | search a handle, sort or filter the list, for example by people active today, inactive for 3 or more days, active only on day one, admins or banned. Open a person to change their device limit and badges, to switch YouTube through the companion off for that account only, to lift the automatic limits for a while, or to ban the account or one device |
+| Protection | see and lift automatic limits (abuse blocks, rate limits, YouTube daily limits), see admin login lockouts, ban an address or range, lift bans, and give or end [exceptions](cli.md#grace-no-automatic-limits-for-testers-and-agents) |
+| Badges | add and edit [badges](#badges) |
+| Settings | change the [live limits](limits.md), the default device limit, the companion and AI assistant access, and clear the cache |
+| App versions | pick the versions the **Stable** and **Latest** update channels offer, and the oldest version allowed |
+
+Admins can also
+sign out one device or all of them, see each device's Glyph
+version, and remove a profile picture or banner. A ban can end on its own, carry
+a note for admins, and leave out addresses or devices; the dashboard shows what
+it covers before you confirm. Keys, updates, logs and handing out the role
+stay with you (the admin password); the dashboard shows those
+commands ready to copy. An admin cannot touch another admin's account.
 `--off` takes the role away; banning the account does too.
 
 ## Delete an account
@@ -144,7 +154,7 @@ a new badge shows in Glyph without an app update. Built in are **team**,
 **plugin**, **supporter**, **bugcatcher** (given by an admin) and **early**
 (accounts made before 16 December 2026).
 
-In the app, open the server dashboard, then **People**. Under **Badges** you can:
+In the app, open the server dashboard, then **Badges**. There you can:
 
 - add a badge with an id (`a-z`, `0-9`, `-`) and a name per language,
 - upload its picture (shown next to the name),
@@ -170,9 +180,12 @@ glyph limits --require-account true
 Every `/v1/*` route then needs a valid account token; guests get HTTP 401
 `account_required`. Sign-in, health and public share pages stay reachable.
 
+Even without this switch, music downloads and YouTube streamed through the
+server [need an account](limits.md#what-always-needs-an-account).
+
 ## How sign-in works
 
-* **Handle**: `@name`, 3–20 characters `a-z 0-9 _`, unique, changeable once per
+* **Handle**: `@name`, 3 to 20 characters `a-z 0-9 _`, unique, changeable once per
   30 days. A released handle stays blocked for 30 days.
 * **Password**: the device computes `Argon2id(password, salt)`; the server only
   stores the salt and a hash of that key. The password never reaches the server.

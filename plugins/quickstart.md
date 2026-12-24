@@ -44,7 +44,7 @@ browser) and change it:
 What matters:
 
 - **`id`** is your plugin's permanent name: lowercase letters, digits and
-  single dashes, 2–40 characters. Glyph stores the plugin under it, links use
+  single dashes, 2 to 40 characters. Glyph stores the plugin under it, links use
   it (`glyph.my/plugins/midnight-coral`), and it must be unique across all
   plugins. Pick something specific; `blue` is probably taken.
 - **`version`** starts at `1.0.0`. Raise it whenever you change something, or

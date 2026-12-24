@@ -48,29 +48,99 @@ that only makes sense to read your data, for example handing out a sign-in salt
 that would reveal a key, changing encrypted entries or replacing your library's
 key.
 
+## Set up your account
+
+When you create an account in the app, Glyph walks you through three short
+steps while the account is being made:
+
+1. Profile picture, banner, **Display name** and profile colour.
+2. **Public profile**, top songs and top artists.
+3. Which sections show on [Home](home.md).
+
+You can skip it, and your profile then stays private. In the setup of a new
+account **Public profile** is already switched on, so switch it off before you
+save if you want a private one. Open the setup
+again under **Settings › Account › Overview › Set up account**, which is also
+where you change your display name.
+
 ## Profile
 
-You can add a photo and a banner and choose which playlists and recently played
-songs others see. Profiles are only visible to signed-in users, and private by
-default.
+Set up your profile under **Settings › Account › Profile**: profile picture,
+banner, profile colour and links (Discord, website, GitHub, X and Instagram).
+Guests can find public profiles by handle in **Search › People** or open a
+profile link. If you have blocked anyone, guests cannot find or open your
+profile. This keeps a blocked person from viewing it by signing out.
 
-Your profile can also show a *Listening now* card (the song you play right
-now) and your top artists. Each has its own switch under **Settings › Account › Profile**,
-and you can move every section up or down. Other people see your section order.
-A *Top songs* card shows your most played songs; it has its own switch under
-**Settings › Account › Profile**, too.
+With **Public profile** off, guests cannot open your profile. Other signed-in
+users still see your picture, banner and handle.
+
+**Profile colour** tints the top of your profile. By default Glyph takes it from
+your banner or profile picture. Click it to choose **From banner**, **From
+profile picture** or another colour.
+
+You choose what else shows, each with its own switch:
+
+| Section | What others see |
+| --- | --- |
+| Your playlists | The playlists you pick. |
+| Top songs | Your most played songs (**Show top songs**). |
+| Listening now | The song you play right now (**Show what I'm listening to**). |
+| Top artists | Your top artists (**Show top artists**). |
+| Recently played | Your latest songs (**Show recently played**). |
+
+Drag the sections up or down. Other people see your order. **Taste match** has
+its own setting, see [Taste Match](taste.md#taste-match).
+
+### Followers and follow requests
 
 People can follow each other from a profile, and a profile shows followers and
 following. People who follow each other are friends; on someone else's profile
 you see which of your friends are friends with them too (*Mutual friends*).
+
 Turn on **Follow requests** under **Settings › Account › Profile** to decide who
-may follow you: new followers then only ask, and you accept or decline them in
-your notifications or under **Settings › Account › Requests**. That page also
-lists the requests you sent, so you can take them back. Turning it off again accepts everyone who is
-still waiting. Admins can award **Glyph team**, **plugin maker**, **supporter** and
-**Bugcatcher** badges. Bugcatcher recognizes people who find and report bugs
-in Glyph. A small ladybug also appears on their profile picture. Accounts made
-before 16 December 2026 get the **early user** badge automatically.
+may follow you. New followers then only ask. Accept or decline them in your
+[notifications](notifications.md) or under **Settings › Account › Requests**,
+which also lists the requests you sent so you can withdraw them. Turning it off
+accepts everyone who is still waiting.
+
+### Block someone
+
+Open their profile or their menu and choose **Block**. You no longer see each
+other's profiles or invite each other to playlists, and you both stop following
+each other. Unblock under **Settings › Account › Profile › Blocked accounts**.
+
+### Badges
+
+| Badge | Who has it |
+| --- | --- |
+| Glyph team, plugin maker | Given by admins. |
+| Bugcatcher | People who find and report bugs. A small ladybug also shows on their profile picture. |
+| Supporter | People who support Glyph. |
+| Early user | Accounts made before 16 December 2026, automatically. |
+
+Admins can add further badges.
+
+### Supporter code
+
+If you support Glyph with a donation or through GitHub Sponsors, you get a
+one-time code. Enter it under **Settings › Account › Overview › Supporter code**
+and click **Redeem** to get a crown on your picture and the supporter badge.
+**Get supporter code** there is for GitHub Sponsors; donations send the code by
+email. The crown grows with the total you have given:
+
+| Crown | From |
+| --- | --- |
+| Bronze | any donation |
+| Silver | 15 EUR |
+| Gold | 30 EUR |
+| Glyph | 50 EUR, or a monthly membership |
+
+### Glyph charts
+
+Your plays and saved songs count, without your name, towards the
+[Glyph charts](home.md) such as **Most played on Glyph**. To stop, turn off
+**Settings › Account › Overview › Count toward Glyph charts**; your earlier
+counts are then removed. Private listening never counts.
 
 ## Choose what syncs
 
@@ -89,15 +159,16 @@ and **Updates and other apps** separately.
 On by default (**Settings › Playback › Content**). Glyph counts
 listening time, plays and skips and shows your top artists and songs per month,
 year or all time, plus when you listen. Signed in, all your devices add up.
-Turning stats off deletes them. The choice syncs by default. If an older
-account had statistics disabled, signing in after the 0.19.9 update may
-reenable them once. You can turn them off again.
+Turning stats off deletes them. The choice syncs by default.
+
+If you were in [Jams](jam.md), statistics also show **Jam friends**: how long you
+listened together and with whom.
 
 ### Private listening
 
 Choose **Search privately** in the search list or **Private listening** in
 the player's more menu or **Settings › Playback › Content**. Pick **Next song**,
-**30 minutes**, **1 hour** or **3 hours**. Private activity stays out of search
+**30 min**, **1 hour**, **3 hours** or **Until I turn it off**. Private activity stays out of search
 history, recently played, statistics, Taste and community charts. Choose
 **Stop private listening** to finish early. Restarting Glyph also ends the
 session. It applies only to this device.
@@ -111,8 +182,8 @@ share them as a link.
 
 ## Delete your account
 
-Open **Settings › Account › Security › Delete account** and confirm your
-`@handle`. Deletion is permanent across Glyph Music and Glyph Browser.
+Open **Settings › Account › Security › Delete account**. **Delete in browser**
+opens a page where you confirm your `@handle`. Deletion is permanent across Glyph Music and Glyph Browser.
 It removes synced data, your profile, incoming and outgoing follows and
 artist follows. Local libraries remain on your devices. See
 [Export and delete](../privacy.md#export-and-delete) for what happens to

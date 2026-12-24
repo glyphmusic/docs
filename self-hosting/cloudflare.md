@@ -58,8 +58,7 @@ sign up; password sign-in keeps working after a change.
 | `RATE_LIMIT_PER_MIN` | anonymous requests per minute and IP (60) |
 | `YOUTUBE_DAILY_BUDGET_UNITS` | YouTube Data API units per day (9000) |
 | `REQUIRE_ACCOUNT` | only signed-in apps may use the API |
-| `YOUTUBE_REQUIRE_ACCOUNT` | keep YouTube audio and downloads for signed-in accounts only |
-| `ACCOUNT_MAX_MB` | space per account in MB: synced data and pictures (1–10000, default 50) |
+| `ACCOUNT_MAX_MB` | space per account in MB: synced data and pictures (1 to 10000, default 50) |
 | `MAX_ACCOUNTS` | maximum total accounts allowed on this server (`0` = no limit) |
 | `MIN_APP_VERSION` | oldest app version still accepted (older apps receive `426 app_outdated` and show *Update Glyph*) |
 | `PUBLIC_ORIGIN` | the HTTPS origin of your server |
@@ -92,7 +91,8 @@ for more commands.
 ## YouTube
 
 Workers cannot run yt-dlp. Run the [companion](companion.md)
-in Docker on any machine, then:
+in Docker on any machine. Signed-in listeners get YouTube audio and downloads
+through it; guests hear YouTube in its official player. Then:
 
 ```bash
 glyph cloudflare set YTDLP_SERVICE_URL https://companion.example.com

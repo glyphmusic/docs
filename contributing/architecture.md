@@ -30,12 +30,14 @@ platform shells:
 
 | Path | Role |
 | --- | --- |
+| `crates/glyph-errors` | The `GX-AREA-NNN` error code catalog used by the apps and the server |
 | `crates/glyph-protocol` | Shared request, response, sync, Jam, MCP and trust types used by both apps and server |
 | `crates/glyph-core` | Providers, search, library, settings, E2E encryption, sync, downloads, local files and server client |
 | `crates/glyph-audio` | Native audio playback, gapless preloading, crossfade, loudness levelling, 10-band equalizer and spatial (HRTF) rendering |
 | `crates/glyph-app` | Shared application controller, commands, Jam, Connect, plugins (QuickJS for scripts, wasmi for WebAssembly), MCP server and Android notification checks |
 | `crates/glyph-tauri` | Desktop shell (Windows, macOS, Linux): Tauri 2 window, mini player, tray, media keys, Discord Rich Presence, `glyph://` links |
 | `crates/glyph-android` + `mobile/android` | Android shell: native `PlaybackService`, WebView bridge, share sheet, photo/file picker and background notification job |
+| `mobile/glyph-wear` | Wear OS watch app that controls Glyph on a phone or computer |
 | `glyph-ui` | Svelte 5 + TypeScript frontend shared across desktop, Android and the browser web player (`/web`) |
 
 At start-up, `glyph-ui/src/lib/api/backend.ts` selects one of three backends:

@@ -43,7 +43,9 @@ Shortcuts belong to this device: they are not synced or shared.
 | `Alt+2` | A-B loop: set the end; playback jumps back to the start from here |
 | `Alt+0` | A-B loop off |
 
-The A-B loop repeats one part of a song, for example to learn a passage. On a phone, pick A-B loop in the Now Playing menu (top right) to set the start, then tap the loop button under the seek bar to set the end. To keep the loop for a song, tap the pin (phone) or pick "Save for this song" in the seek bar's right-click menu (desktop): the song then always plays only that part until you remove it with the x or "A-B loop off".
+The A-B loop repeats one part of a song, for example to learn a passage. How to
+set it on a phone and how to save it for a song:
+[A-B loop](../using-glyph/now-playing.md#a-b-loop).
 
 ## Navigation
 
@@ -90,8 +92,10 @@ See [Plugins](../using-glyph/plugins.md).
 | `Up` / `Down` | move through the song list |
 | `Enter` | play the selected song |
 | `Delete` / `Backspace` | remove the selected song from the playlist or queue |
-| `Ctrl+1` … `Ctrl+9` | open the sidebar entries from top to bottom |
-| `Esc` | close the open dialog, menu, zen mode or full-screen view |
+| `Ctrl+1` … `Ctrl+4` | open Home, Search, Library, Now Playing |
+| `Alt+Left` / `Alt+Right` | go back / forward |
+| `F5` | [refresh](../using-glyph/home.md#refresh) the current page; music keeps playing |
+| `Esc` | close the open dialog, menu or zen mode, otherwise go back |
 
 Keys without `Ctrl`, `Alt` or `Cmd` only work while no text field is focused.
 
@@ -102,6 +106,7 @@ Keys without `Ctrl`, `Alt` or `Cmd` only work while no text field is focused.
 | Wheel over the seek bar | jump forward (up) or back (down), 5 seconds per notch |
 | Wheel over the volume | louder (up) or quieter (down), 5 % per notch |
 | Right-click a player button | more options, see [First steps](first-steps.md#handy-controls) |
+| Back / forward side buttons | go back / forward |
 
 Change the wheel steps, or switch them off, under **Settings › About ›
 Shortcuts** (with **Advanced** on).

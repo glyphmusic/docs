@@ -17,9 +17,13 @@ Opening a `glyph.my/p/...` link in a browser opens the
 [web player](web-player.md) (`/web/p/<id>`) with the song, album or playlist
 ready to play, save to your library or open in the app (link previews in chat
 apps still show the rich card). The card shows your playlist's own picture in
-big and the colour of your theme (with server 0.13.3 or newer). Its songs are also plain audio files:
-`yt-dlp <link>` downloads them, and other players can add them. Whoever opens
-the link needs no account. Turn Glyph links off under
+big and the colour of your theme. Whoever opens the link needs no account. Without
+one, songs from open sources play in full and songs that only YouTube has play in
+YouTube's official player.
+
+Songs that Glyph finds on an open source are also plain audio files: `yt-dlp
+<link>` downloads them, and other players can add them. Songs that only play from
+YouTube cannot be downloaded this way. Turn Glyph links off under
 **Settings › Account › Overview › Glyph links when sharing**.
 
 A shared playlist opens as a preview. Nothing is added to your library until you
@@ -85,11 +89,15 @@ encrypted.
 In Search, playlists that people show on their public profile appear under
 **All** and under the **Playlists** filter (when you are signed in).
 
-## Profile
+## Profiles and Taste Match
 
-Signed-in users see each other's picture and banner under `@handle`. Playlists
-and recently played songs are visible only when you switch them on under
-**Settings › Account › Profile**. See [Accounts](accounts.md#profile).
+Guests can open public profiles by link or search for `@handle`. You choose
+which playlists and recently played songs appear on your profile. See
+[Accounts](accounts.md#profile). To copy a link to someone's profile, use the
+menu on their card under **Find people** on [Home](home.md).
+
+**Share** on a [Taste Match](taste.md#taste-match) card makes a link to a picture
+with both profile pictures and the score.
 
 ## Settings
 

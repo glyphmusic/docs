@@ -19,6 +19,11 @@ to download the APK and keep it updated.
 * **Queue swipes:** in the queue, swipe a song to the **right** to add it to
   the queue again, or to the **left** to remove it. Songs you added yourself
   show a small queue mark in the accent colour before the artist name.
+* **Create from the Library tab:** press and hold **Library** at the bottom for
+  **New playlist**, **New smart playlist** and **New folder**.
+* **Vibration:** the phone buzzes briefly when a swipe is far enough to act and
+  when a long press opens a menu. This follows your phone's own touch vibration
+  setting.
 * **Jump to the current list:** in the full-screen player, tap **Playing from …**
   at the top to open that playlist, album, Liked Songs or artist.
 * **Bulk remove:** in Liked Songs or your own playlists, tap the select button
@@ -30,11 +35,11 @@ to download the APK and keep it updated.
   Glyph. Say "play my favourite songs by … on Glyph", "play … on Glyph", "play
   songs like … on Glyph" or "search for … on Glyph". Pause, play and next work
   by voice too.
-* **Song credits:** open **Song info** in the player to see writers, producers
-  and performers when MusicBrainz has credits. Tap **Show all** for the full
-  list grouped by role.
-* **Lyrics under cover:** the menu of the full-screen player switches the
-  lyric line below the cover on or off.
+* **Zoom in:** press and hold the cover in the full-screen player to see it
+  large. Profile pictures and banners zoom too.
+* **Full-screen player:** [Song info](now-playing.md#song-info), the
+  [background](now-playing.md#background), the **Lyrics under cover** switch and
+  the [A-B loop](now-playing.md#a-b-loop) are explained on the Now Playing page.
 * **Swipe the player bar:** swipe left or right on the mini player bar to skip
   a song, or swipe up to open Now Playing and the lyrics.
 * **Collapse the player:** with [Liquid Glass](appearance.md#liquid-glass-and-apple-music-style) active and the tabs at the bottom, drag the mini player
@@ -57,6 +62,12 @@ to download the APK and keep it updated.
   The **Add to Glyph** sheet opens right over the app you are in, so you can
   pick Liked Songs, one or more playlists, **Save as playlist** or **Play**,
   then go straight back where you were. Nothing is added without asking.
+  **Search in Glyph** opens the app with a search for the song.
+* **Find the song in a video:** share a TikTok, Instagram or YouTube link and
+  tap **Search with Shazam**. Glyph loads the video, sends only an audio
+  fingerprint to Shazam and shows the first song it finds in the same sheet.
+  YouTube videos need a signed-in Glyph server. See
+  [Identify music](identify-music.md).
 * **Open with Glyph:** opening an MP3, FLAC, OGG, M4A, AAC, WAV or MKA file
   with Glyph opens the same sheet. Songs added this way keep playing from the
   file.
@@ -86,16 +97,15 @@ Glyph can notify you on Android when:
   card in the side drawer takes you to Settings › About.
 * an **artist you follow** puts out a new album, EP or single (several releases
   at once are grouped into one notification; tap to open the release).
+* someone **follows you** or you become friends (tap to open that profile).
 
-Glyph checks about twice a day in the background, even while the app is closed.
+Glyph checks in the background, even while the app is closed: about every 15
+minutes for new followers and friends, about twice a day for the rest.
 Switch each kind off under **Settings › Notifications**, or manage the channels
 directly in Android's app notification settings.
 
-The notification center behind the bell is fuller: it also shows **activity**
-(when someone joins your shared playlist or your Jam) and **Jam requests**
-(when someone wants to join your Jam), and it keeps everything on every device.
-Turn the bell off under **Settings › Notifications**, or click a notification
-to open what it is about.
+The list behind the bell shows more, such as activity and Jam requests. See
+[Notifications](notifications.md).
 
 ## Background playback and offline mode
 
@@ -103,21 +113,65 @@ to open what it is about.
   with the screen off and responds to lock-screen, Bluetooth and headphone
   controls. The Glyph note icon appears in the status bar while music plays.
 * Drag the bar in the media player to jump in the song. Under **Settings ›
-  Playback**, **Media player buttons** swaps "Add to Liked Songs" for Shuffle
-  and Repeat.
+  Playback › Content › Media player buttons** (with **Advanced** on), pick up to
+  two extra buttons: *Add to Liked Songs*, *Save for offline*, *Shuffle*,
+  *Repeat* or *Playback speed*.
+* **Pause when other apps play** under **Settings › Playback › Content** pauses
+  Glyph when another app starts playing sound, such as a video or a voice
+  message.
 * When you lose your connection, the offline bar links straight to
   **Downloads**, and a sheet lists Downloads and every playlist with downloaded
   songs, ready to play. The library shows Recently played, Downloads and pinned
   lists, like on the computer. Downloaded songs, local files and cached audio keep playing;
   previously opened artist pages and albums still show their cached copy.
 
+## Android Auto
+
+Glyph works on your car's screen with Android Auto, built like the phone app:
+**Home** with recently played songs, your mixes, new releases and
+recommendations, **Library** with your playlists, albums and downloads, search,
+the queue, like, shuffle and repeat. Android Auto draws the pages itself, so
+they look a little different from car to car.
+
+Glyph does not come from the Play Store, so Android Auto hides it at first.
+Allow it once on your phone:
+
+1. Open Android Auto's settings (**Settings › Connected devices › Connection
+   preferences › Android Auto** on most phones).
+2. Tap **Version** at the bottom until Android Auto offers its developer
+   settings, and allow them.
+3. Open the menu at the top right, tap **Developer settings** and turn on
+   **Unknown sources**.
+4. Reconnect the phone to the car. Glyph is in the list of apps.
+
+Sign in to Glyph before you drive. Without an account, songs that only play in
+the YouTube player need the open app on your phone and do not play in the car.
+
+## Battery and heat
+
+The background moves slowly on phones to save power. When Android reports that
+the phone is getting hot, Glyph pauses animated backgrounds and the sound
+analysis it does for recommendations until the phone cools down. Music keeps
+playing. [Performance mode](appearance.md#performance-mode) saves more.
+
+## Updates
+
+Glyph updates itself from **Settings › About**; Android asks you to confirm the
+installation. Some Xiaomi phones with a rear screen and Vivo phones with
+OriginOS have their own APK, and Glyph offers it there. See
+[Install](../getting-started/install.md#android-preview).
+
 ## What stays desktop-only
 
-A few desktop system features do not apply on phones: local music folder
-scanning, autostart / system tray, Discord Rich Presence, MPD output and
-rebindable desktop keyboard shortcuts. Everything else (including end-to-end
-encrypted sync, Connect, Jam, equalizer, crossfade, volume levelling, downloads
-and plugins) works on Android too.
+These do not apply on phones: the mini player window, system tray and
+autostart, Play on MPD, keyboard shortcut settings, choosing the download
+folder or the YouTube extractor, and Stream Deck. [Identify
+music](identify-music.md) works with a file, a TikTok or Instagram link and, when
+you are signed in, a YouTube link;
+recording from the microphone or the system is only on computers. Local music folders and Discord Rich Presence work on
+Android (see [Local files](local-files.md) and
+[Integrations](integrations.md)), as do sync, Connect, Jam, equalizer,
+crossfade, volume levelling, downloads and plugins.
 
 ## Related error codes
 

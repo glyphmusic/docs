@@ -6,6 +6,12 @@ description: How Glyph separates Music, Browser, Glyph ID, Docs, Errors, and API
 
 Official Glyph runs each product and reference surface on its own subdomain under `glyph.my`, served from the same `glyph-server` Worker and storage bindings. Self-hosted servers and `localhost` automatically fall back to local relative paths so no extra DNS setup is required.
 
+{% hint style="info" %}
+Glyph Browser is not shown on the official site until its release: there is no
+`browser.glyph.my`, no Browser download, and `/browser` answers 404. The Browser
+rows below apply once it is shown (Worker variable `SITE_BROWSER = "1"`).
+{% endhint %}
+
 ## Official subdomain map
 
 Every site has its own ASCII vector mark in the top-left titlebar, a matching muted product label (`glyph | Music`, `glyph | Browser`, `glyph | ID`, `glyph | Docs`, `glyph | Errors`), and its own SVG favicon so open browser tabs are easy to tell apart.
@@ -66,18 +72,17 @@ When a user clicks **Password or passkey** or **Manage sign-in** on `id.glyph.my
 
 ## Configuring subdomains on Cloudflare
 
-In `crates/glyph-server-worker/wrangler.toml`, every subdomain attaches to the same Worker via `custom_domain = true` (Cloudflare provisions DNS records and TLS certificates automatically):
+In `crates/glyph-server-worker/wrangler.toml`, every subdomain attaches to the same Worker. Subdomains use `custom_domain = true` (Cloudflare provisions DNS records and TLS certificates automatically); `glyph.my` and `www.glyph.my` use zone routes and need proxied DNS records:
 
 ```toml
 routes = [
   { pattern = "api.glyph.my", custom_domain = true },
-  { pattern = "glyph.my", custom_domain = true },
-  { pattern = "www.glyph.my", custom_domain = true },
-  { pattern = "music.glyph.my", custom_domain = true },
-  { pattern = "browser.glyph.my", custom_domain = true },
   { pattern = "id.glyph.my", custom_domain = true },
+  { pattern = "music.glyph.my", custom_domain = true },
   { pattern = "docs.glyph.my", custom_domain = true },
   { pattern = "errors.glyph.my", custom_domain = true },
+  { pattern = "glyph.my/*", zone_name = "glyph.my" },
+  { pattern = "www.glyph.my/*", zone_name = "glyph.my" },
 ]
 ```
 

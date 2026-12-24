@@ -1,23 +1,32 @@
 ---
-description: Layout, Liquid Glass, Apple Music style, themes, backgrounds, text size and performance settings.
+description: Layout, Liquid Glass, Apple Music style, themes, fonts, backgrounds, text size and performance settings.
 ---
 
 # Appearance
 
-Everything here is under **Settings › Appearance**.
+Everything here is under **Settings › Appearance**, which has three tabs:
+*General*, *Home* and *Beta*. Settings marked "With **Advanced** on" are also
+behind **More options** on their page.
 
 | Setting | What it does |
 | --- | --- |
 | Language | the interface language; empty follows your system |
-| Text size | Small, Normal, Large or Extra large text in lists, headings and bars |
+| Text size | Compact, Standard or Enlarged text in lists, headings and bars; with **Advanced** on, finer steps from 90 to 130 % |
 | Motion | **System** follows your device setting, **Reduced** keeps animations short, **Normal** always plays them. Only on this device |
 | Background visualizer | the shape of the glow behind the app (see below) |
-| Glow strength | how strongly the glow shows behind the interface |
-| Music reaction | how strongly the glow moves with the music |
+| Glow strength | how strongly the glow shows behind the interface. With **Advanced** on. |
+| Music reaction | how strongly the glow moves with the music. With **Advanced** on. |
 | Show covers as ASCII art | draws covers through the ASCII ramp: in lists, folders and Now Playing |
 | Colour theme | accent colour and background while no song brings its own colours; [plugins](plugins.md) add more |
 | ASCII effects | text and pictures decode in, loading placeholders shimmer as ASCII; off by default with reduced motion |
-| Mini player | a slim bar or a card with a big cover |
+| Mini player | a slim bar or a card with a big cover (computer apps) |
+| Now Playing background | **Off**, **Moving cover** or **Artist image** (**Cover fullscreen** on phones), see [Now Playing](now-playing.md#background) |
+| Always show connection quality | keeps the connection bars at the top right, not only when the connection is slow or lost |
+| Always show playback mode | shows at the top right where search and playback run |
+| Font | Figtree, Onest or Inter. With **Advanced** on. |
+| Icons | filled or outline icons. With **Advanced** on. |
+| Color at the top of lists | tints the top of playlists, albums and mixes with their cover colour. With **Advanced** on. |
+| Cover accent color | tints the phone player and mini bar with the song's cover colour. With **Advanced** on. |
 | Performance | **Full effects** or **Performance mode** (see below) |
 | Animations | **Graphics card (GPU)** or **Processor (CPU)** draws the background (see below). With **Advanced** on. |
 | Save power in the background | pauses the glow and background videos when you switch windows, and reduces background memory use on Windows. With **Advanced** on. |
@@ -31,17 +40,20 @@ moves your picture and its menu to either side of the top bar.
 
 Under **Settings › Appearance › Home**, drag sections to reorder them or
 switch individual sections off. On phones the greeting stays in the header.
+More about the page itself: [Home](home.md).
 
 ## Liquid Glass and Apple Music style
 
-Open **Settings › Appearance › Beta**. Both choices stay on this device.
+Open **Settings › Appearance › Beta**. Liquid Glass and Apple Music style stay
+on this device. Signed in, you also find the **Video mode** switch there, see
+[Music videos](now-playing.md#music-videos).
 
 * **Liquid Glass** changes navigation, menus and player controls. Start with
   **Clear**, **Regular** or **Thick**. Adjust **Blur**, **Tint**, **Edge light**,
   **Saturation** and, where supported, **Refraction**. **Liquidity** sets
   how far controls stretch as you use them. Switching presets keeps that value.
-* **Apple Music style** changes the layout on wide screens, with or without
-  glass. It temporarily hides plugin styles and embedded plugin panels. Switch
+* **Apple Music style** (not on phones) changes the layout on wide screens,
+  with or without glass. It temporarily hides plugin styles and embedded plugin panels. Switch
   it off to see them again.
 
 Performance mode, reduced transparency and forced colours pause glass effects.
@@ -67,26 +79,32 @@ any colour you like.
 
 ## Background picture
 
-Put your own picture behind Glyph instead of the glow:
+Under **Background**, put your own picture, GIF or short video behind Glyph
+instead of the glow:
 
-- **Add picture** picks a PNG, JPEG or WebP file. Glyph makes big pictures
-  smaller (at most 3840 pixels wide) and keeps a copy, so the original file can
-  move or go away.
-- Click a picture to show it, or **Glow** to go back to the glow. Picking a
+- **Add media** picks a PNG, JPEG, WebP, GIF, MP4 or WebM file. Glyph makes big
+  still pictures smaller (at most 3840 pixels on the longest side). GIFs and
+  videos stay as they are and can be up to 12 MB. Glyph keeps a copy, so the
+  original file can move or go away.
+- Click a tile to show it, or **Glow** to go back to the glow. Picking a
   glow shape also brings the glow back.
 - **Darken** makes the picture darker so text stays easy to read. **Blur**
   makes it soft (40 % at the start).
-- Hover a picture and click **×** to remove it. Up to 40 pictures.
+- Hover one of your own tiles and click **×** to remove it. Up to 40 files.
 - [Plugins](plugins.md) can bring pictures too; they show the plugin's name
   below them and go away with the plugin.
 
-- **Text contrast**: *Auto* switches the text between light and dark to fit
-  how bright the picture is; *Light* and *Dark* keep one.
+- **Text contrast** (with **Advanced** on): *Auto* switches the text between
+  light and dark to fit how bright the picture is; *Light* and *Dark* keep one.
 
-Signed in, your pictures are saved with your account (needs server 0.13.2 or
-newer) and show up on all your devices. They count toward your account
-storage, up to 4 MB per picture. Signed out, they stay on this device; in the
-browser player they are kept in the browser. To keep a different picture
+**Darken** and **Text contrast** appear while a picture or video is picked.
+
+Signed in on a computer or Android app, your pictures are saved with your
+account (needs server 0.13.2 or newer), and the one you pick shows up on your
+other devices. They count toward your account storage. A file over 4 MB, such
+as a large GIF or video, stays on the device where you added it. Signed out,
+pictures stay on this device; in the browser player they are kept in the
+browser. To keep a different picture
 selected on one device, turn off **Background picture** in its
 [account sync settings](accounts.md#choose-what-syncs).
 
@@ -101,7 +119,8 @@ their size. Each device keeps its own text size; it is not synced.
 laptops on battery and phones. The glow and its ASCII characters move together
 at a target of 60 fps with **Full effects** and 24 fps in **Performance mode**.
 On phones the background always moves at a much lower rate, so the phone stays
-cool and the battery lasts longer.
+cool and the battery lasts longer. When Android reports that the phone is
+getting hot, Glyph pauses animated backgrounds until it cools down.
 
 * Glyph draws the background on a coarser grid.
 * Text and pictures appear without the decode effect. ASCII loading placeholders stay still.

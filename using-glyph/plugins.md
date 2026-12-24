@@ -78,6 +78,17 @@ install. The link behind it is `glyph://plugin/<id>`, so you can share it too.
   the same repository publishes one. Glyph checks when it starts and when you
   open the page, at most once an hour. Turned off, **Update to …** appears next
   to the plugin instead.
+- **Check for updates** loads the catalog fresh, and **Update all** installs
+  every waiting update.
+- A plugin's **Versions** page shows which versions fit your Glyph and lets you
+  install an earlier one. **Keep this version** stops automatic updates for it;
+  it turns on by itself when you go back to an earlier version.
+- A plugin that needs a newer Glyph stays installed but paused until an update
+  fits.
+- Plugins made by Glyph are marked **By Glyph** and install without the warning.
+  What they may do is still listed.
+- Now and then Glyph installs an official plugin by itself for a limited time,
+  such as a seasonal theme. A notice tells you, with **Keep** and **Remove**.
 - Plugins are stored in the `plugins` folder of Glyph's data folder
   (**Settings › About › Support › Data folder**).
 - **Sync across devices** (on a plugin's page, on by default when signed in)
@@ -108,6 +119,24 @@ the result.
   repository). It can't load anything from the internet.
 - The plugin's page lists what its look changes under **What it does**.
 
+### Keep some of your own settings
+
+A plugin can replace settings such as your font, corners, icons, layout, texts
+or startup animation. Open the plugin under **Installed** and unfold **Replaces
+your own settings**:
+
+- **Reset** next to a part brings your own setting back while the plugin stays
+  on. **Use the plugin's** undoes that.
+- **Reset all** takes every part back at once.
+
+If two plugins change the same thing, their pages show **Plugin conflict** and
+say which one wins. Press **Use this one** to choose the other.
+
+A **bundle** installs several plugins together. Its page lists them under **In
+this bundle**.
+
+### Make your own
+
 Want to change Glyph yourself? A look is a folder with a
 `glyph-plugin.json` and a style sheet; put it into the plugins folder and it
 works without publishing anything. See [Looks](../plugins/looks.md).
@@ -132,6 +161,10 @@ Last.fm, change settings.
   until you switch it on; its settings stay.
 - **Updates** that want new permissions wait until you open the plugin and
   agree, even with automatic updates on.
+- **Hide parts:** right-click (long press on a phone) a plugin's sidebar entry,
+  title bar button or search result and pick **Hide**. Bring it back from the
+  menu of another part of that plugin, or under **Hidden parts** on the
+  plugin's page.
 - **Stopped?** If a plugin's code keeps failing, Glyph stops it and says so.
   Switching it off and on starts it again.
 - Anything a plugin adds says where it comes from: its sections carry its
