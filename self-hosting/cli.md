@@ -123,6 +123,11 @@ For more context, use the [Markdown reference](https://docs.glyph.my/self-hostin
 | Lift a ban | `glyph unban somehandle` (or the ban id, IP, hash) |
 | No rate limits for this computer while testing | `glyph grace me --for 2h` |
 | See who has a grace, and for how long | `glyph grace list` |
+| Send a message to every open app | `glyph announce send "Back in 5 minutes"` |
+| Also show it to people who open Glyph later | `glyph announce send "Text" --title "News" --keep --days 14` |
+| See or remove kept messages | `glyph announce list`, `glyph announce remove <id>` |
+| Change a short link without a deploy | `glyph links set discord --to https://discord.gg/abc` |
+| Hide a link in the apps | `glyph links hide tiktok` |
 | Sign out the devices of an account | `glyph accounts revoke somehandle` |
 | Preview permanent account deletion | `glyph accounts delete somehandle --dry-run` |
 | List every matching account | `glyph accounts list -q alex --all` |
@@ -435,6 +440,27 @@ Add `--yes` in scripts.
 Admin API: `GET /admin/v1/grace`, `POST /admin/v1/grace` with
 `{"target": "me" | "ip" | "account", "value": "...", "minutes": 120, "note": "..."}`
 and `POST /admin/v1/grace/remove` with `{"target": "..."}`.
+
+### Links: change them without a deploy
+
+The short links (`glyph.my/x`, ...) and the list under **Settings > About** in
+the apps are built into the server. `glyph links` changes them while it runs.
+It works on servers with accounts (Cloudflare).
+
+| Command | Does |
+| --- | --- |
+| `glyph links list` | every link, where it goes and whether the apps show it |
+| `glyph links set <name> --to <https address>` | adds `/<name>` or changes where it goes |
+| `glyph links set <name> --label <text> --icon <icon> --position <n>` | how and where the apps show it; a new link needs a label to be listed there |
+| `glyph links hide <name>`, `glyph links show <name>` | takes it out of the apps' list or puts it back; the address keeps working |
+| `glyph links reset <name>` | back to the built-in link; removes one you added |
+
+Apps and browsers show a change within about 5 minutes. The update feeds
+(`/updates/...`) and `/status` cannot be changed this way.
+
+Admin API (owner only for changes): `GET /admin/v1/links`, `PUT /admin/v1/links` with
+`{"name": "discord", "to": "https://...", "label": "Discord", "icon": "discord", "position": 4, "hidden": false}`
+(only the fields you send change) or `{"name": "discord", "reset": true}`.
 
 More: [limits and protection](limits.md), [YouTube companion](companion.md),
 [own computer or VPS](native.md), [Cloudflare](cloudflare.md),

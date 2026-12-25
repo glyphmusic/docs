@@ -55,7 +55,7 @@ else HTTP 401 `account_required`.
 | POST | `/v1/community/likes` | `{ tracks }` (300 at most): sync the whole liked list of this listener; answer `{ "count" }` |
 | POST | `/v1/community/play` | `{ track }`: count one play for this listener (capped per day) |
 | POST | `/v1/community/clear` | clears this listener's community chart counts (opt out) |
-| POST | `/v1/import/spotify` | `{url}` of a public Spotify, Deezer or YouTube playlist, a SoundCloud link (set, likes, tracks, song) or a Last.fm profile |
+| POST | `/v1/import/spotify` | `{url, offset}` of a public Spotify, Apple Music, Deezer or YouTube playlist, a SoundCloud link (set, likes, tracks, song) or a Last.fm profile. The first page has the list's own picture in `cover`, if there is one |
 | POST | `/v1/cover` | track → `{ url, album }` (cover URL from allowed image hosts plus cached album name) |
 | POST | `/v1/cover/img?size=low\|medium\|high` | track → the cover as a JPEG (200, 512 or 1000 px). The server downloads the big picture once, makes all three sizes and keeps them cached; album in `x-glyph-album` |
 | POST | `/v1/youtube/hint` | share a found YouTube video id for a song, so other apps find it faster (`youtube_hints`) |
@@ -199,6 +199,8 @@ Other owner routes, all behind the same login. The [CLI](cli.md) uses them.
 | --- | --- |
 | `/admin/v1/bans`, `/bans/remove` | [bans](cli.md#bans) |
 | `/admin/v1/grace`, `/grace/remove` | [grace](cli.md#grace-no-automatic-limits-for-testers-and-agents) |
+| `/admin/v1/announcements`, `/announcements/remove` | messages every app shows as a dialog; needs a status service (`status.<your domain>`) and its token as `STATUS_ADMIN_TOKEN` |
+| `/admin/v1/links` | [short links and the links in the apps](cli.md#links-change-them-without-a-deploy) |
 | `/admin/v1/blocks`, `/blocks/clear` | running automatic blocks |
 | `/admin/v1/limits`, `/keys`, `/keys/test`, `/account-defaults` | live settings and API keys |
 | `/admin/v1/stats`, `/history`, `/jams`, `/logs`, `/me` | numbers, charts, running Jams, log lines |

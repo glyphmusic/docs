@@ -161,7 +161,7 @@ Related guide: [Playback help](playback.md) · Agent endpoints: [errors.glyph.my
 
 - **What happened:** You are offline and this track has not been downloaded to this device.
 - **What you can do:** Reconnect to the internet or play songs from your Downloads.
-- **When to open an issue:** Open an issue if a downloaded track shows this error while offline.
+- **When to open an issue:** Open an issue if a downloaded track shows this error while offline, or if it appears while your internet connection works.
 
 ### GX-PLAY-016
 
@@ -349,9 +349,9 @@ Related guide: [Search and sources](../using-glyph/search-and-sources.md) · Age
 
 **YouTube audio could not be loaded on this device**
 
-- **What happened:** Local and server YouTube audio resolution failed for this track.
-- **What you can do:** Wait a moment and try again. In Settings > Sources, check that yt-dlp is installed and up to date.
-- **When to open an issue:** Open an issue if every YouTube track fails even after updating Glyph and yt-dlp.
+- **What happened:** Neither this device nor the Glyph server could load the YouTube audio of this song. In local mode on a computer only this device tries.
+- **What you can do:** Wait a moment and try again. If it stays, set YouTube playback to Server in Settings > Playback > Sources. To use Local on a computer, check there that r-dlp or yt-dlp is installed and up to date.
+- **When to open an issue:** Open an issue if YouTube songs still fail after updating Glyph. Include the song and whether you use a phone or a computer.
 
 ### GX-SRC-004
 

@@ -31,11 +31,18 @@ description: Fixes when search finds nothing, a link does not open, a transfer m
   followed to their service only. If one fails, open it in the browser and
   paste the long address.
 
-## A Spotify playlist stops at 100 songs
+## Importing a playlist with more than 100 songs
 
-Through a link Spotify only shows the first 100 songs to other apps. Open the
-playlist in the Spotify app, click a song, press `Ctrl+A` (`Cmd+A`), `Ctrl+C`,
-and press **Paste** in *Transfer music*. Every song comes over.
+* **In the apps** the Glyph server reads lists of up to 100 songs. Longer ones
+  are read by your device, which can take a little longer: about a minute for
+  every 150 songs of a Spotify playlist. Keep Glyph open until it is done. If
+  Spotify stops answering, try again after a few minutes: songs that were
+  already read are kept.
+* **In the web player** a playlist can have up to 100 songs. Import longer ones
+  in the app.
+* **Songs do not play on your computer?** r-dlp and yt-dlp are not part of the
+  app download. Press **Install r-dlp** in the import window or under
+  **Settings › Playback › Sources**.
 
 ## "No song or playlist links on the clipboard."
 

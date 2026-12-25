@@ -17,7 +17,8 @@ Work through these in order and try the song again after each step.
    that **Use YouTube and SoundCloud** is on. Without an account, YouTube songs
    play in YouTube's official player. Signed in, **YouTube playback** chooses
    where the audio is looked up: *Local* on this device, or *Server*; when the
-   server finds nothing, this device tries itself. On a computer, **YouTube
+   server finds nothing, this device tries itself. When *Local* finds nothing,
+   the server tries, except in local mode on a computer. On a computer, **YouTube
    extractor** switches between [r-dlp](../components/r-dlp.md) and yt-dlp.
    Glyph ships neither: on a computer, install one on the same page for *Local*
    or for this fallback.

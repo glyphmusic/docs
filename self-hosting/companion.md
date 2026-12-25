@@ -114,6 +114,8 @@ status and that the service tokens match.
 
 The companion tries YouTube directly first. If a lookup fails or YouTube
 rejects a refreshed media link, it can retry through a local HTTP proxy.
+When YouTube refuses the whole network (a fresh link is denied, or it asks to
+"confirm you're not a bot"), all songs use the proxy first for five minutes.
 This is separate from the Cloudflare Tunnel that carries Worker requests.
 
 1. On the Docker Desktop host, connect Cloudflare One in **Local proxy** mode.
@@ -185,6 +187,17 @@ automatically. By hand:
 ```bash
 docker compose pull && docker compose up -d
 ```
+
+## Read the logs
+
+```bash
+docker compose logs --since 1h companion
+```
+
+Every request from the Worker is one line with its kind, status and the time
+to the first byte, for example `companion GET /internal/audio -> 200 in 412 ms`.
+Errors (5xx) are warnings. These lines contain no videos, addresses or
+accounts.
 
 ## Related error codes
 

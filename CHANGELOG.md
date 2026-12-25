@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.6 - 2026-12-25
+
+- Importing playlists: links work for lists of any length in the apps and for up to 100 songs in the web player, and covers come along.
+- What to do when songs do not play: r-dlp and yt-dlp are not part of the app download.
+- Companion: how to read its request log, and when it uses WARP first.
+- CLI: `glyph announce` sends a message to every app and `glyph links` changes the short links.
+- Match the error code pages with Glyph 0.21.4.
+
 ## 0.12.5 - 2026-12-24
 
 - Search: how results are ranked, how to find a certain version, and the best matches with **Show all**.

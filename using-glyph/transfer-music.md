@@ -26,6 +26,9 @@ Pick what should come over, then **Transfer**. It runs in the background while
 you keep listening, and continues after a restart (*Unfinished › Continue*). A
 list you transfer twice only gets its new songs.
 
+The cover of a playlist comes along when it has one of its own. If not, Glyph
+makes one of its songs. A cover you picked in Glyph is never replaced.
+
 When it is done, Glyph shows **unsure matches** (found, but maybe a live or
 remastered version) and songs **not found yet**. Both stay in your lists.
 
@@ -52,11 +55,11 @@ remastered version) and songs **not found yet**. Both stay in your lists.
 
 Copied songs become your **Liked Songs**, every playlist link its own playlist.
 
-{% hint style="warning" %}
-Through a playlist link Spotify shows other apps only the first 100 songs
-(unless your Glyph server has a Spotify key). For longer playlists copy the
-songs themselves as above. Spotify's own mixes (Discover Weekly, Daily Mix)
-work the same way: open them and copy the songs.
+{% hint style="info" %}
+Playlist links work for lists of any length in the apps. With more than 100
+songs your device reads the list itself, which can take a little longer. The
+web player imports up to 100 songs per list. Private lists and Spotify's own
+mixes (Discover Weekly, Daily Mix): open them and copy the songs as above.
 {% endhint %}
 
 You can also paste the copied songs straight into the search bar: Glyph opens
