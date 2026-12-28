@@ -159,6 +159,8 @@ and **Updates and other apps** separately.
 On by default (**Settings › Playback › Content**). Glyph counts
 listening time, plays and skips and shows your top artists and songs per month,
 year or all time, plus when you listen. Signed in, all your devices add up.
+The share button next to a chart or top list makes a picture of it to save, copy
+or share.
 Turning stats off deletes them. The choice syncs by default.
 
 If you were in [Jams](jam.md), statistics also show **Jam friends**: how long you

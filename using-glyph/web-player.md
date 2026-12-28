@@ -59,6 +59,19 @@ Glyph shows the steps:
 * **Appearance:** colour themes, background visualizer, background pictures
   (stored in the browser), performance mode and GPU/CPU animations.
 
+## Playing in the background on a phone
+
+On iPhone, iPad and Android, music goes on when you lock the screen or open
+another app, and the lock screen has the controls. This works in the browser
+and as an installed web app.
+
+* **Signed in:** all full songs. YouTube songs come as audio through the Glyph
+  server, because phones stop the YouTube player in the background. If the
+  server cannot deliver a song, the YouTube player takes over, and that one only
+  plays while Glyph is on the screen.
+* **Without an account:** songs from direct sources (Audius, Jamendo, Internet
+  Archive). YouTube songs stop when you leave Glyph.
+
 ## When your browser blocks YouTube
 
 Direct sources stream straight from the provider, and YouTube songs play in the

@@ -39,9 +39,11 @@ there), so no token is needed. On the computer, **Relay from other devices**
 (on by default) shows songs from your phone while the computer is idle or
 paused. **Share Jam join button** is there on the phone too: with Desktop
 relay, the computer shows your phone's Jam (and its **Join Jam** button when
-this is on). **Direct** mode is also there: sign in with Discord on Android or paste
-a token, at your own risk. You can keep the token end-to-end encrypted in your
-Glyph account, so the web player can use it without pasting it again.
+this is on). **Direct** mode is also there: on Android it uses Discord's
+official Social SDK with the installed Discord app (no user token needed), and
+in the web player or on desktop you can paste a token at your own risk. You can
+keep the token end-to-end encrypted in your Glyph account, so the web player can
+use it without pasting it again.
 
 ## Stream Deck
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.7 - 2026-12-28
+
+- Web player: explain background playback on iPhone, iPad and Android when signed in and without an account.
+- Stats, Taste and server dashboard: note the share button that exports charts and top lists as pictures.
+- Integrations: update Android Discord Direct mode for Discord's official Social SDK.
+
 ## 0.12.6 - 2026-12-25
 
 - Importing playlists: links work for lists of any length in the apps and for up to 100 songs in the web player, and covers come along.
