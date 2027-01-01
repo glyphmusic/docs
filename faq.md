@@ -70,7 +70,10 @@ desktop and Android app.
 <summary>Should I use the app or the web player?</summary>
 
 The [web player](using-glyph/web-player.md) needs no install and runs in your
-browser. The apps add more, such as downloads, the equalizer and local files.
+browser. The apps add more, such as downloads and the equalizer. Local files
+are on the desktop and Android apps. On iPhone and iPad, install the IPA
+([iPhone and iPad app](using-glyph/ios.md)) or add the web player to the Home
+Screen.
 </details>
 
 <details>

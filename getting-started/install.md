@@ -1,5 +1,5 @@
 ---
-description: Download Glyph for Windows, macOS, Linux or Android, use it in your browser, keep it updated, or build it from source.
+description: Download Glyph for Windows, macOS, Linux, Android, iPhone or iPad, use it in your browser, keep it updated, or build it from source.
 ---
 
 # Install
@@ -19,6 +19,7 @@ or listen straight in your browser at **[glyph.my/web](https://glyph.my/web)**.
 | Android for Xiaomi phones with a rear screen | `glyph-<version>-android-hyperos.apk` | |
 | Android for Vivo phones with OriginOS | `glyph-<version>-android-originos.apk` | |
 | Wear OS (preview) | `glyph-<version>-wearos.apk` | |
+| iPhone and iPad (preview) | `glyph-<version>-ios.ipa` | |
 | Stream Deck plugin (optional) | `glyph-<version>-stream-deck.streamDeckPlugin` | |
 | Google Play bundles | `glyph-<version>-play-aab.zip` (signed phone and watch `.aab` files) | |
 
@@ -74,6 +75,21 @@ installer. The first time, Android asks you to allow Glyph to install apps.
 You can also install the APK of the new version over the old one by hand; your
 library and settings stay. See [Android app](../using-glyph/mobile.md) for
 phone gestures, sharing and notifications.
+
+## iPhone and iPad (preview)
+
+Glyph runs on iOS 16 or newer. Download `glyph-<version>-ios.ipa` and install
+it with a sideload tool such as AltStore or Sideloadly, using your Apple ID.
+Glyph is not in the App Store. After install, open **Settings › General ›
+VPN & Device Management** and trust the developer profile if iOS asks.
+
+The IPA is unsigned. The sideload tool signs it with your Apple ID. A free
+Apple ID install lasts seven days; install the same IPA again to keep using
+it. Music keeps playing with the screen locked. See
+[iPhone and iPad app](../using-glyph/ios.md).
+
+The [web player](../using-glyph/web-player.md) on the Home Screen remains
+available if you prefer the browser.
 
 ## Updates
 

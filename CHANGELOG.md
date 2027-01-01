@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- iPhone and iPad: install the IPA with a sideload tool, with background playback and lock screen controls. The Web App on the Home Screen stays available.
+
 ## 0.12.7 - 2026-12-28
 
 - Web player: explain background playback on iPhone, iPad and Android when signed in and without an account.

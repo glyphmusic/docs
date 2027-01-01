@@ -30,6 +30,7 @@
 * [Notifications](using-glyph/notifications.md)
 * [Web player](using-glyph/web-player.md)
 * [Android app](using-glyph/mobile.md)
+* [iPhone and iPad app](using-glyph/ios.md)
 * [AI assistants (MCP)](using-glyph/ai-assistants.md)
 * [Integrations](using-glyph/integrations.md)
 * [Plugins](using-glyph/plugins.md)
