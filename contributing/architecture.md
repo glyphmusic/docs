@@ -4,7 +4,7 @@ description: How the repositories, crates and web UI of Glyph fit together acros
 
 # Architecture
 
-Glyph is split into several small repositories. The desktop, Android and web editions
+Glyph is split into several small repositories. The desktop, Android, iPhone, iPad and web editions
 of Glyph Music share a Svelte interface. The server and music apps share
 their protocol types.
 
@@ -12,7 +12,7 @@ their protocol types.
 
 | Repository | Role |
 | --- | --- |
-| [glyphmusic/apps](https://github.com/glyphmusic/apps) | Desktop app (Tauri 2), Android app, web player (`glyph-ui`) and shared Rust core |
+| [glyphmusic/apps](https://github.com/glyphmusic/apps) | Desktop app (Tauri 2), Android app, iPhone and iPad app, web player (`glyph-ui`) and shared Rust core |
 | [glyphmusic/browser](https://github.com/glyphmusic/browser) | Native [Glyph Browser](../browser/README.md), bookmark sync and music handoff |
 | [glyphmusic/framework](https://github.com/glyphmusic/framework) | Rust SDK for other apps with search, a background player, queue management, crossfade and embedded players |
 | [glyphmusic/server](https://github.com/glyphmusic/server) | Self-hostable native server, Cloudflare Worker, `glyph` CLI and npm package |
@@ -37,8 +37,9 @@ platform shells:
 | `crates/glyph-app` | Shared application controller, commands, Jam, Connect, plugins (QuickJS for scripts, wasmi for WebAssembly), MCP server and Android notification checks |
 | `crates/glyph-tauri` | Desktop shell (Windows, macOS, Linux): Tauri 2 window, mini player, tray, media keys, Discord Rich Presence, `glyph://` links |
 | `crates/glyph-android` + `mobile/android` | Android shell: native `PlaybackService`, WebView bridge, share sheet, photo/file picker and background notification job |
+| `crates/glyph-ios` + `mobile/ios` | iPhone and iPad shell: WKWebView bridge, background audio and lock screen controls |
 | `mobile/glyph-wear` | Wear OS watch app that controls Glyph on a phone or computer |
-| `glyph-ui` | Svelte 5 + TypeScript frontend shared across desktop, Android and the browser web player (`/web`) |
+| `glyph-ui` | Svelte 5 + TypeScript frontend shared across desktop, Android, iPhone, iPad and the browser web player (`/web`) |
 
 At start-up, `glyph-ui/src/lib/api/backend.ts` selects one of three backends:
 

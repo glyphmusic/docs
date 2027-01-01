@@ -67,6 +67,17 @@ The Android APK is built from `mobile/android` with the Rust library from
 `crates/glyph-android` (`./scripts/build-android.ps1` on Windows or the
 `.github/workflows/android.yml` workflow steps on Linux/macOS).
 
+### iPhone and iPad
+
+The IPA is built on a Mac with Xcode, XcodeGen and the Rust targets
+`aarch64-apple-ios` and `aarch64-apple-ios-sim`:
+
+```bash
+./scripts/build-ios.sh              # simulator
+./scripts/build-ios.sh --run        # install and launch on the booted simulator
+./scripts/build-ios.sh --device     # unsigned IPA in target/ios/
+```
+
 ### Rules
 
 * Every desktop feature must work on Linux, macOS and Windows; no platform-only

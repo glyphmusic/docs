@@ -1,5 +1,5 @@
 ---
-description: Open-source music player, native browser, and private Glyph ID across desktop, Android, and the web.
+description: Open-source music player, native browser, and private Glyph ID across desktop, Android, iPhone, iPad, and the web.
 ---
 
 # Welcome to Glyph
@@ -7,13 +7,14 @@ description: Open-source music player, native browser, and private Glyph ID acro
 Glyph is a free, open-source family of native Rust apps: **Glyph Music** ([music.glyph.my](https://music.glyph.my), plus [glyph.my/web](https://glyph.my/web)), **Glyph Browser** (not released yet), and **Glyph ID** ([id.glyph.my](https://id.glyph.my)). Glyph Music searches many legal music sources at the same time, merges the results into one list, and keeps your library, playlists, lyrics, and downloads in one fast app.
 
 {% hint style="info" %}
-Glyph's core and audio engine are written in Rust, with a shared design across desktop, Android, and the web player. There are no ads, no subscriptions, and no telemetry. A Glyph ID account is optional.
+Glyph's core and audio engine are written in Rust, with a shared design across desktop, Android, iPhone, iPad, and the web player. There are no ads, no subscriptions, and no telemetry. A Glyph ID account is optional.
 {% endhint %}
 
 ## Where to start
 
-* [Install Glyph](getting-started/install.md) on desktop or Android, open the
-  [web player](using-glyph/web-player.md) and take the [first steps](getting-started/first-steps.md).
+* [Install Glyph](getting-started/install.md) on desktop, Android, iPhone or
+  iPad, open the [web player](using-glyph/web-player.md) and take the
+  [first steps](getting-started/first-steps.md).
 * Manage your optional account, devices, connected apps, and OAuth 2.1 access in the
   [Glyph ID](glyph-id/README.md) docs ([id.glyph.my](https://id.glyph.my)).
 * Look up any option in the [settings reference](using-glyph/settings-reference.md), any key in
@@ -32,7 +33,7 @@ Glyph's core and audio engine are written in Rust, with a shared design across d
 
 | Part | What it does | Repository |
 | --- | --- | --- |
-| Glyph Music & Web | Desktop app, Android app, and `/web` browser player | [glyphmusic/apps](https://github.com/glyphmusic/apps) |
+| Glyph Music & Web | Desktop app, Android app, iPhone and iPad app, and `/web` browser player | [glyphmusic/apps](https://github.com/glyphmusic/apps) |
 | Glyph Browser | Native desktop and Android browser with Glyph ID bookmark sync and music handoff ([docs](browser/README.md)) | not released yet |
 | Server and CLI | Search, Glyph ID, OAuth 2.1, sync, sharing, subdomains, docs/errors MCP; the `glyph` command | [glyphmusic/server](https://github.com/glyphmusic/server) |
 | Companion | Optional helper that gives a Cloudflare server YouTube | [glyphmusic/companion](https://github.com/glyphmusic/companion) |
